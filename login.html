@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk | Warung Salem</title>
+<meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
+<meta name="theme-color" content="#2C406A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232C406A'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+:root{
+  --accent:#2C406A;--on-accent:#fff;--bg:#F7F3EE;--surface:#fff;--surface-2:#F2E9E1;
+  --ink:#1F2937;--text:#374151;--muted:#6B7280;--line:#E5DED5;
+  --c1:#2C406A;--c2:#6E7120;--c3:#A34C42;--c4:#C9A227;--radius:12px;
+  --f-head:'Archivo Black',system-ui,sans-serif;--f-body:'Archivo',system-ui,sans-serif;
+  --f-mono:'Space Mono',ui-monospace,monospace;--f-num:'Archivo',system-ui,sans-serif;
+}
+body{background:var(--bg)}
+.sb{background:#fff}
+.brand .mk{background:var(--accent)}
+.notice{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13.5px}
+.notice strong{color:var(--ink)}
+.receipt{max-width:440px;margin:0 auto;font-family:var(--f-mono);font-size:13px}
+.receipt h2{font-family:var(--f-mono);font-size:15px;letter-spacing:.02em}
+.receipt table{font-size:12.5px}
+.receipt td,.receipt th{padding:6px 0;border:0;white-space:normal}
+.receipt .tot{border-top:1px dashed var(--line);padding-top:8px}
+.receipt .big{font-size:18px;font-weight:700;color:var(--ink)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:
+  radial-gradient(circle at 20% 10%, #F2E9E1 0, transparent 45%),
+  radial-gradient(circle at 90% 90%, #E8EDF6 0, transparent 40%), var(--bg)}
+.login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(31,41,55,.08)}
+.login-card .brand{padding:0 0 18px}
+.login-card .btn{width:100%;justify-content:center}
+@media print{
+  .sb,.tb,.ph,.no-print{display:none!important}
+  .app{display:block}.ct{padding:0;max-width:none}
+  .card{border:0;box-shadow:none;padding:0}
+  body{background:#fff}
+}
+</style>
+
+</head>
+<body data-app="warung-salem">
+<div class="app">
+<aside class="sb" aria-label="Navigasi utama">
+<a class="brand" href="index.html"><span class="mk">WS</span><span>Warung Salem<small>Sistem Pesanan dan Rekap</small></span></a>
+<nav class="nav"><div class="lbl">Warung Salem</div><a href="index.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Ringkasan</span></a><a href="orders.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a><a href="orders-form.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Input pesanan</span></a><a href="menu.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Menu</span></a><a href="sales-report.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a><a href="receipt.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a></nav>
+<div class="foot">Prototype UAS ADS<br><a href="login.html">Keluar</a></div>
+</aside>
+<div class="main">
+<header class="tb">
+<button class="ib burger" data-burger aria-label="Buka menu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<label class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari</span><input type="search" placeholder="Cari pesanan atau menu"></label>
+<span class="sp"></span>
+<button class="ib" data-theme-toggle aria-label="Ganti tema"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+<a class="av" href="login.html" aria-label="Keluar">BS</a>
+</header>
+<main class="ct" id="main">
+
+<div class="login-wrap"><div class="login-card">
+  <a class="brand" href="index.html"><span class="mk">WS</span><span>Warung Salem<small>Sistem Pesanan dan Rekap</small></span></a>
+  <h1 style="font-size:24px;margin:0 0 6px">Masuk</h1>
+  <p style="color:var(--muted);margin:0 0 20px">Prototype UAS ADS. Gunakan akun demo di bawah.</p>
+  <form id="loginForm" class="form" style="grid-template-columns:1fr">
+    <div class="field"><label for="username">Username</label><input id="username" value="pemilik" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" value="salem123" autocomplete="current-password" required></div>
+    <div class="field"><button class="btn pri" type="submit">Masuk</button></div>
+  </form>
+  <div id="loginStatus" class="notice" style="display:none;margin-top:14px" role="status"></div>
+  <p style="color:var(--muted);font-size:12.5px;margin:18px 0 0">Demo: pemilik / salem123. Data prototype, bukan data asli.</p>
+</div></div>
+
+</main>
+</div>
+</div>
+<script src="assets/js/app.js"></script>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const st = document.getElementById('loginStatus');
+  st.style.display = 'block';
+  st.innerHTML = '<strong>Berhasil masuk.</strong> Mengalihkan ke ringkasan...';
+  setTimeout(() => { window.location.href = 'index.html'; }, 700);
+});
+</script>
+
+</body>
+</html>

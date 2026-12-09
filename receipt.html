@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota | Warung Salem</title>
+<meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
+<meta name="theme-color" content="#2C406A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232C406A'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+:root{
+  --accent:#2C406A;--on-accent:#fff;--bg:#F7F3EE;--surface:#fff;--surface-2:#F2E9E1;
+  --ink:#1F2937;--text:#374151;--muted:#6B7280;--line:#E5DED5;
+  --c1:#2C406A;--c2:#6E7120;--c3:#A34C42;--c4:#C9A227;--radius:12px;
+  --f-head:'Archivo Black',system-ui,sans-serif;--f-body:'Archivo',system-ui,sans-serif;
+  --f-mono:'Space Mono',ui-monospace,monospace;--f-num:'Archivo',system-ui,sans-serif;
+}
+body{background:var(--bg)}
+.sb{background:#fff}
+.brand .mk{background:var(--accent)}
+.notice{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13.5px}
+.notice strong{color:var(--ink)}
+.receipt{max-width:440px;margin:0 auto;font-family:var(--f-mono);font-size:13px}
+.receipt h2{font-family:var(--f-mono);font-size:15px;letter-spacing:.02em}
+.receipt table{font-size:12.5px}
+.receipt td,.receipt th{padding:6px 0;border:0;white-space:normal}
+.receipt .tot{border-top:1px dashed var(--line);padding-top:8px}
+.receipt .big{font-size:18px;font-weight:700;color:var(--ink)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:
+  radial-gradient(circle at 20% 10%, #F2E9E1 0, transparent 45%),
+  radial-gradient(circle at 90% 90%, #E8EDF6 0, transparent 40%), var(--bg)}
+.login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(31,41,55,.08)}
+.login-card .brand{padding:0 0 18px}
+.login-card .btn{width:100%;justify-content:center}
+@media print{
+  .sb,.tb,.ph,.no-print{display:none!important}
+  .app{display:block}.ct{padding:0;max-width:none}
+  .card{border:0;box-shadow:none;padding:0}
+  body{background:#fff}
+}
+</style>
+
+</head>
+<body data-app="warung-salem">
+<div class="app">
+<aside class="sb" aria-label="Navigasi utama">
+<a class="brand" href="index.html"><span class="mk">WS</span><span>Warung Salem<small>Sistem Pesanan dan Rekap</small></span></a>
+<nav class="nav"><div class="lbl">Warung Salem</div><a href="index.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Ringkasan</span></a><a href="orders.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a><a href="orders-form.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Input pesanan</span></a><a href="menu.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Menu</span></a><a href="sales-report.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a><a href="receipt.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a></nav>
+<div class="foot">Prototype UAS ADS<br><a href="login.html">Keluar</a></div>
+</aside>
+<div class="main">
+<header class="tb">
+<button class="ib burger" data-burger aria-label="Buka menu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<label class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari</span><input type="search" placeholder="Cari pesanan atau menu"></label>
+<span class="sp"></span>
+<button class="ib" data-theme-toggle aria-label="Ganti tema"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+<a class="av" href="login.html" aria-label="Keluar">BS</a>
+</header>
+<main class="ct" id="main">
+
+<div class="ph no-print"><div><h1>Nota</h1><p>Contoh nota pesanan #WS-1042.</p></div><div class="row"><a class="btn" href="orders.html">Kembali</a><button class="btn pri" onclick="window.print()">Cetak nota</button></div></div>
+
+<div class="receipt card">
+  <div style="text-align:center;margin-bottom:14px">
+    <div style="font-family:var(--f-head);font-size:22px;color:var(--ink)">WARUNG SALEM</div>
+    <div>Beuteng wareg awak jagjag</div>
+    <div>Jl. Tegal Mulya, belakang gerbang UMP</div>
+    <div>Ledug, Kembaran, Banyumas</div>
+  </div>
+  <div style="border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:8px 0;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between"><span>No. pesanan</span><b>#WS-1042</b></div>
+    <div style="display:flex;justify-content:space-between"><span>Waktu</span><span>10 Des 2026, 11.42</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Kanal</span><span>Situs</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Cara layanan</span><span>Antar</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Pelanggan</span><span>Anisa (dummy)</span></div>
+  </div>
+  <table style="width:100%"><tbody>
+    <tr><td>Nasi Tutug Oncom Ayam<br><small>2 x Rp 14.000</small></td><td style="text-align:right">Rp 28.000</td></tr>
+    <tr><td>Magelangan<br><small>2 x Rp 12.000</small></td><td style="text-align:right">Rp 24.000</td></tr>
+    <tr><td>Es Milo<br><small>2 x Rp 5.000</small></td><td style="text-align:right">Rp 10.000</td></tr>
+  </tbody></table>
+  <div class="tot" style="margin-top:10px">
+    <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>Rp 62.000</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Ongkir</span><span>Rp 6.000</span></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px"><b>Total</b><b class="big">Rp 68.000</b></div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Tunai</span><span>Rp 70.000</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Kembalian</span><span>Rp 2.000</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Status bayar</span><span>Lunas</span></div>
+  </div>
+  <div style="text-align:center;margin-top:18px;font-size:12px;color:var(--muted)">Terima kasih. Pesanan diterima 11.42 WIB.<br>Struk digital bisa dikirim lewat WhatsApp.</div>
+</div>
+
+</main>
+</div>
+</div>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

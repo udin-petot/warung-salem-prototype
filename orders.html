@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesanan | Warung Salem</title>
+<meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
+<meta name="theme-color" content="#2C406A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232C406A'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+:root{
+  --accent:#2C406A;--on-accent:#fff;--bg:#F7F3EE;--surface:#fff;--surface-2:#F2E9E1;
+  --ink:#1F2937;--text:#374151;--muted:#6B7280;--line:#E5DED5;
+  --c1:#2C406A;--c2:#6E7120;--c3:#A34C42;--c4:#C9A227;--radius:12px;
+  --f-head:'Archivo Black',system-ui,sans-serif;--f-body:'Archivo',system-ui,sans-serif;
+  --f-mono:'Space Mono',ui-monospace,monospace;--f-num:'Archivo',system-ui,sans-serif;
+}
+body{background:var(--bg)}
+.sb{background:#fff}
+.brand .mk{background:var(--accent)}
+.notice{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13.5px}
+.notice strong{color:var(--ink)}
+.receipt{max-width:440px;margin:0 auto;font-family:var(--f-mono);font-size:13px}
+.receipt h2{font-family:var(--f-mono);font-size:15px;letter-spacing:.02em}
+.receipt table{font-size:12.5px}
+.receipt td,.receipt th{padding:6px 0;border:0;white-space:normal}
+.receipt .tot{border-top:1px dashed var(--line);padding-top:8px}
+.receipt .big{font-size:18px;font-weight:700;color:var(--ink)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:
+  radial-gradient(circle at 20% 10%, #F2E9E1 0, transparent 45%),
+  radial-gradient(circle at 90% 90%, #E8EDF6 0, transparent 40%), var(--bg)}
+.login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(31,41,55,.08)}
+.login-card .brand{padding:0 0 18px}
+.login-card .btn{width:100%;justify-content:center}
+@media print{
+  .sb,.tb,.ph,.no-print{display:none!important}
+  .app{display:block}.ct{padding:0;max-width:none}
+  .card{border:0;box-shadow:none;padding:0}
+  body{background:#fff}
+}
+</style>
+
+</head>
+<body data-app="warung-salem">
+<div class="app">
+<aside class="sb" aria-label="Navigasi utama">
+<a class="brand" href="index.html"><span class="mk">WS</span><span>Warung Salem<small>Sistem Pesanan dan Rekap</small></span></a>
+<nav class="nav"><div class="lbl">Warung Salem</div><a href="index.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Ringkasan</span></a><a href="orders.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a><a href="orders-form.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Input pesanan</span></a><a href="menu.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Menu</span></a><a href="sales-report.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a><a href="receipt.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a></nav>
+<div class="foot">Prototype UAS ADS<br><a href="login.html">Keluar</a></div>
+</aside>
+<div class="main">
+<header class="tb">
+<button class="ib burger" data-burger aria-label="Buka menu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<label class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari</span><input type="search" placeholder="Cari pesanan atau menu"></label>
+<span class="sp"></span>
+<button class="ib" data-theme-toggle aria-label="Ganti tema"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+<a class="av" href="login.html" aria-label="Keluar">BS</a>
+</header>
+<main class="ct" id="main">
+
+<div class="ph"><div><h1>Pesanan</h1><p>Semua pesanan dari situs, WhatsApp, dan kasir dalam satu daftar.</p></div><div class="row"><a class="btn pri" href="orders-form.html">+ Input pesanan</a></div></div>
+
+<div class="toolbar">
+  <label class="inp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari pesanan</span><input data-search="orders" placeholder="Cari pesanan, pelanggan, atau menu"></label>
+  <div class="chips" aria-label="Filter kanal">
+    <button class="chip" data-chip="orders" data-value="all" aria-pressed="true">Semua</button>
+    <button class="chip" data-chip="orders" data-value="Situs" aria-pressed="false">Situs</button>
+    <button class="chip" data-chip="orders" data-value="WhatsApp" aria-pressed="false">WhatsApp</button>
+    <button class="chip" data-chip="orders" data-value="Langsung" aria-pressed="false">Langsung</button>
+  </div>
+  <select id="bayarFilter" aria-label="Filter status bayar"><option value="all">Semua status bayar</option><option value="Belum">Belum dibayar</option><option value="Lunas">Lunas</option></select>
+</div>
+
+<div class="card"><div class="tw"><table data-table="orders"><thead><tr><th data-sort>Pesanan</th><th data-sort>Waktu</th><th>Kanal</th><th>Cara layanan</th><th>Pelanggan</th><th class="num" data-sort>Total</th><th>Status pesanan</th><th>Status bayar</th></tr></thead><tbody id="ordersBody">
+<tr data-status="Situs" data-bayar="Lunas"><td><a class="t" href="orders-detail.html">#WS-1042</a></td><td class="mono">11.42</td><td>Situs</td><td>Antar</td><td>Anisa</td><td class="num" data-v="68000">Rp 68.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+<tr data-status="WhatsApp" data-bayar="Belum"><td><a class="t" href="orders-detail.html">#WS-1041</a></td><td class="mono">11.30</td><td>WhatsApp</td><td>Bawa pulang</td><td>Rizki</td><td class="num" data-v="32000">Rp 32.000</td><td><span class="pill p-info">Diproses</span></td><td><span class="pill p-warn">Belum</span></td></tr>
+<tr data-status="Langsung" data-bayar="Lunas"><td><a class="t" href="orders-detail.html">#WS-1040</a></td><td class="mono">11.15</td><td>Langsung</td><td>Makan di tempat</td><td>Umum</td><td class="num" data-v="24000">Rp 24.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+<tr data-status="Situs" data-bayar="Belum"><td><a class="t" href="orders-detail.html">#WS-1039</a></td><td class="mono">10.58</td><td>Situs</td><td>Antar</td><td>Dina</td><td class="num" data-v="45000">Rp 45.000</td><td><span class="pill p-mute">Baru</span></td><td><span class="pill p-warn">Belum</span></td></tr>
+<tr data-status="WhatsApp" data-bayar="Lunas"><td><a class="t" href="orders-detail.html">#WS-1038</a></td><td class="mono">10.40</td><td>WhatsApp</td><td>Antar</td><td>Budi</td><td class="num" data-v="51000">Rp 51.000</td><td><span class="pill p-info">Diproses</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+<tr data-status="Langsung" data-bayar="Lunas"><td><a class="t" href="orders-detail.html">#WS-1037</a></td><td class="mono">10.22</td><td>Langsung</td><td>Bawa pulang</td><td>Umum</td><td class="num" data-v="18000">Rp 18.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+</tbody></table></div>
+<div class="pager"><span>Menampilkan 6 pesanan contoh</span><div class="pg"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a></div></div></div>
+
+<p style="color:var(--muted);font-size:13px;margin:0">Pesanan yang baru disimpan dari form input akan muncul di paling atas daftar ini.</p>
+
+</main>
+</div>
+</div>
+<script src="assets/js/app.js"></script>
+
+<script>
+(function(){
+  const saved = JSON.parse(localStorage.getItem('ws_orders') || '[]');
+  const tbody = document.getElementById('ordersBody');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pill = s => s === 'Lunas' || s === 'Selesai' ? 'p-good' : s === 'Belum' ? 'p-warn' : s === 'Diproses' ? 'p-info' : s === 'Batal' ? 'p-bad' : 'p-mute';
+  saved.forEach(o => {
+    const tr = document.createElement('tr');
+    tr.dataset.status = o.kanal;
+    tr.dataset.bayar = o.statusBayar;
+    tr.innerHTML = `<td><a class="t" href="orders-detail.html">${esc(o.id)}</a></td><td class="mono">${esc(o.waktu)}</td><td>${esc(o.kanal)}</td><td>${esc(o.cara)}</td><td>${esc(o.pelanggan || 'Umum')}</td><td class="num" data-v="${Number(o.total)}">${esc(o.totalRp)}</td><td><span class="pill ${pill(o.statusPesanan)}">${esc(o.statusPesanan)}</span></td><td><span class="pill ${pill(o.statusBayar)}">${esc(o.statusBayar)}</span></td>`;
+    tbody.prepend(tr);
+  });
+  const bayar = document.getElementById('bayarFilter');
+  if (bayar) bayar.addEventListener('change', function(){
+    const v = this.value;
+    document.querySelectorAll('table[data-table="orders"] tbody tr').forEach(tr => {
+      tr.hidden = v !== 'all' && tr.dataset.bayar !== v;
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
