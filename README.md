@@ -2,6 +2,8 @@
 
 Prototype UI untuk Project UAS Analisis dan Desain Sistem, kelompok Cocopandan.
 
+Demo: https://udin-petot.github.io/warung-salem-prototype/
+
 ## Halaman
 
 - `index.html`: ringkasan dan rekap harian
