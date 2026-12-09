@@ -6,6 +6,7 @@ Prototype UI untuk Project UAS Analisis dan Desain Sistem, kelompok Cocopandan.
 
 - `index.html`: ringkasan dan rekap harian
 - `orders.html`: daftar pesanan semua kanal
+- `orders-detail.html`: detail pesanan contoh
 - `orders-form.html`: input pesanan manual dan perhitungan total
 - `menu.html`: daftar menu dan status ketersediaan
 - `sales-report.html`: rekap per kanal, metode bayar, dan status bayar
