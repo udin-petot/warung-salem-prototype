@@ -25,6 +25,20 @@
         return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*dir;});rows.forEach(function(r){tb.appendChild(r)});});});
     run();
   });
+  // topbar search: saring tabel pesanan yang ada, atau buka daftar pesanan
+  var top = document.querySelector('.tb .search input');
+  if (top) {
+    var tq = document.querySelector('[data-search="orders"]');
+    if (tq) {
+      top.addEventListener('input', function(){ tq.value = top.value; tq.dispatchEvent(new Event('input', {bubbles:true})); });
+    } else {
+      top.addEventListener('keydown', function(e){
+        if (e.key === 'Enter') { e.preventDefault(); location.href = 'orders.html?q=' + encodeURIComponent(top.value.trim()); }
+      });
+    }
+  }
+  var qp = new URLSearchParams(location.search).get('q');
+  if (qp) { var qt = document.querySelector('[data-search="orders"]'); if (qt) { qt.value = qp; qt.dispatchEvent(new Event('input', {bubbles:true})); } }
   // select all
   document.querySelectorAll('[data-all]').forEach(function(a){a.addEventListener('change',function(){a.closest('table').querySelectorAll('tbody input[type=checkbox]').forEach(function(c){c.checked=a.checked})});});
   // tabs

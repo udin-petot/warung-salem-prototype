@@ -36,13 +36,16 @@ body{background:var(--bg)}
 .login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(31,41,55,.08)}
 .login-card .brand{padding:0 0 18px}
 .login-card .btn{width:100%;justify-content:center}
+@page{size:80mm 297mm;margin:4mm}
 @media print{
   html,html[data-theme=dark]{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#111827;--text:#374151;--muted:#4B5563;--line:#D1D5DB}
   .sb,.tb,.ph,.no-print{display:none!important}
   .app{display:block}.ct{padding:0;max-width:none}
   .card{border:0;box-shadow:none;padding:0}
   body{background:#fff}
-  .receipt{max-width:none}
+  .receipt{max-width:none;font-size:11px}
+  .receipt table{font-size:10.5px}
+  .receipt td,.receipt th{padding:3px 0}
 }
 </style>
 
@@ -57,7 +60,7 @@ body{background:var(--bg)}
 <div class="main">
 <header class="tb">
 <button class="ib burger" data-burger aria-label="Buka menu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<label class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari</span><input type="search" placeholder="Cari pesanan atau menu"></label>
+<label class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari</span><input type="search" placeholder="Cari pesanan"></label>
 <span class="sp"></span>
 <button class="ib" data-theme-toggle aria-label="Ganti tema"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
 <a class="av" href="login.html" aria-label="Keluar">BS</a>
