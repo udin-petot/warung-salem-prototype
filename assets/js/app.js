@@ -7,17 +7,18 @@
   document.addEventListener('click',function(e){if(document.body.classList.contains('nav-open')&&!e.target.closest('.sb,[data-burger]'))document.body.classList.remove('nav-open')});
   // table search, kanal filter, status bayar filter, and visible row count
   document.querySelectorAll('[data-table]').forEach(function(t){
-    var id=t.dataset.table,q=document.querySelector('[data-search="'+id+'"]'),chips=document.querySelectorAll('[data-chip="'+id+'"]'),bayar=document.querySelector('[data-bayar="'+id+'"]'),st='all';
+    var id=t.dataset.table,q=document.querySelector('[data-search="'+id+'"]'),chips=document.querySelectorAll('[data-chip="'+id+'"]'),bayar=document.querySelector('[data-bayar="'+id+'"]'),stat=document.querySelector('[data-status="'+id+'"]'),st='all';
     function run(){
-      var v=(q&&q.value||'').toLowerCase(),bv=bayar?bayar.value:'all',n=0;
+      var v=(q&&q.value||'').toLowerCase(),bv=bayar?bayar.value:'all',sv=stat?stat.value:st,n=0;
       t.querySelectorAll('tbody tr').forEach(function(r){
-        var ok=(!v||r.textContent.toLowerCase().indexOf(v)>-1)&&(st==='all'||r.dataset.status===st)&&(bv==='all'||r.dataset.bayar===bv);
+        var ok=(!v||r.textContent.toLowerCase().indexOf(v)>-1)&&(sv==='all'||r.dataset.status===sv)&&(bv==='all'||r.dataset.bayar===bv);
         r.hidden=!ok;if(ok)n++;
       });
-      var c=document.querySelector('[data-count="'+id+'"]');if(c)c.textContent='Menampilkan '+n+' pesanan';
+      var c=document.querySelector('[data-count="'+id+'"]');if(c)c.textContent='Menampilkan '+n+(c.dataset.total?' dari '+c.dataset.total:'')+' pesanan';
     }
     if(q)q.addEventListener('input',run);
     if(bayar)bayar.addEventListener('change',run);
+    if(stat)stat.addEventListener('change',run);
     chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');st=c.dataset.value;run();});});
     t.querySelectorAll('th[data-sort]').forEach(function(th,i){th.addEventListener('click',function(){
       var idx=[].indexOf.call(th.parentNode.children,th),tb=t.querySelector('tbody'),rows=[].slice.call(tb.rows),dir=th.dataset.dir==='asc'?-1:1;th.dataset.dir=dir===1?'asc':'desc';
@@ -26,12 +27,12 @@
     run();
   });
   // topbar search: saring tabel pesanan yang ada, atau buka daftar pesanan
-  var top = document.querySelector('.tb .search input');
+  var top = document.querySelector('.topbar .search input, .tb .search input');
   if (top) {
     var tq = document.querySelector('[data-search="orders"]');
-    if (tq) {
+    if (tq && tq !== top) {
       top.addEventListener('input', function(){ tq.value = top.value; tq.dispatchEvent(new Event('input', {bubbles:true})); });
-    } else {
+    } else if (!document.querySelector('[data-table="orders"]')) {
       top.addEventListener('keydown', function(e){
         if (e.key === 'Enter') { e.preventDefault(); location.href = 'orders.html?q=' + encodeURIComponent(top.value.trim()); }
       });

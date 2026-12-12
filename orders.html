@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/app.css?v=20261212c">
 </head>
 <body data-app="warung-salem">
 <div class="shell">
@@ -19,8 +19,10 @@
   <nav class="nav">
     <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Ringkasan</span></a>
     <a class="active" href="orders.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a>
-    <a href="orders-form.html"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Input pesanan</span></a>
+    <a href="orders-detail.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Detail pesanan</span></a>
+    <a href="analytics.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analitik</span></a>
     <a href="menu.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Menu</span></a>
+    <a href="food-detail.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Detail menu</span></a>
     <a href="sales-report.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a>
     <a href="receipt.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a>
   </nav>
@@ -44,8 +46,8 @@
   <label class="search">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <span class="sr">Cari</span>
-    <input type="search" placeholder="Cari pesanan">
-  </label>
+    <input type="search" placeholder="Cari pesanan" data-search="orders">
+      </label>
   <div class="tb-right">
     <button class="ibox blue" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 003 0"/></svg><span class="badge">2</span></button>
     <button class="ibox blue" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="badge">3</span></button>
@@ -58,58 +60,53 @@
 
 <main class="content">
   <div class="page-head">
-    <div><h1>Pesanan</h1><p>Semua pesanan dari situs, WhatsApp, dan input manual dalam satu daftar.</p></div>
-    <div class="row"><a class="btn pri" href="orders-form.html">+ Input pesanan</a></div>
+    <div><h1>Pesanan</h1><p>Daftar pesanan dari situs, WhatsApp, dan input manual.</p></div>
+    <div class="row">
+      <label class="filter-select"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><select data-status="orders" aria-label="Filter status pesanan"><option value="all">Status pesanan</option><option value="Baru">Baru</option><option value="Diproses">Diproses</option><option value="Selesai">Selesai</option></select><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+      <label class="filter-select"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 11h16M9 15l2 2 4-4"/></svg><select data-bayar="orders" aria-label="Filter status bayar"><option value="all">Status bayar</option><option value="Belum">Belum dibayar</option><option value="Lunas">Lunas</option></select><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+      <a class="btn pri" href="orders-form.html">+ Input pesanan</a>
+    </div>
   </div>
 
   <article class="card">
-    <div class="toolbar">
-      <label class="inp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari pesanan</span><input data-search="orders" placeholder="Cari pesanan"></label>
-      <div class="chips" aria-label="Filter kanal">
-        <button class="chip" data-chip="orders" data-value="all" aria-pressed="true">Semua</button>
-        <button class="chip" data-chip="orders" data-value="Situs" aria-pressed="false">Situs</button>
-        <button class="chip" data-chip="orders" data-value="WhatsApp" aria-pressed="false">WhatsApp</button>
-        <button class="chip" data-chip="orders" data-value="Langsung" aria-pressed="false">Langsung</button>
-      </div>
-      <select id="bayarFilter" data-bayar="orders" aria-label="Filter status bayar">
-        <option value="all">Semua status bayar</option>
-        <option value="Belum">Belum dibayar</option>
-        <option value="Lunas">Lunas</option>
-      </select>
-    </div>
-
-    <div class="tw"><table data-table="orders">
-      <thead><tr><th>Pesanan</th><th>Waktu</th><th>Kanal</th><th>Cara layanan</th><th>Pelanggan</th><th class="num">Total</th><th>Status pesanan</th><th>Status bayar</th></tr></thead>
+    <div class="card-head"><div><h2>Semua pesanan</h2><p>6 pesanan terbaru</p></div></div>
+    <div class="tw" style="margin-top:14px"><table class="tbl-green" data-table="orders">
+      <thead><tr><th data-sort>Pesanan</th><th data-sort>Waktu</th><th>Pelanggan</th><th>Lokasi</th><th class="num" data-sort>Total</th><th>Status bayar</th><th>Status</th><th><span class="sr">Aksi</span></th></tr></thead>
       <tbody id="ordersBody">
-        <tr data-status="Situs" data-bayar="Lunas"><td><a class="t" href="orders-detail.html?id=%23WS-1042">#WS-1042</a></td><td class="mono">11.42</td><td>Situs</td><td>Antar</td><td>Anisa</td><td class="num" data-v="68000">Rp 68.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
-        <tr data-status="WhatsApp" data-bayar="Belum"><td><a class="t" href="orders-detail.html?id=%23WS-1041">#WS-1041</a></td><td class="mono">11.30</td><td>WhatsApp</td><td>Bawa pulang</td><td>Rizki</td><td class="num" data-v="32000">Rp 32.000</td><td><span class="pill p-info">Diproses</span></td><td><span class="pill p-warn">Belum</span></td></tr>
-        <tr data-status="Langsung" data-bayar="Lunas"><td><a class="t" href="orders-detail.html?id=%23WS-1040">#WS-1040</a></td><td class="mono">11.15</td><td>Langsung</td><td>Makan di tempat</td><td>Umum</td><td class="num" data-v="24000">Rp 24.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
-        <tr data-status="Situs" data-bayar="Belum"><td><a class="t" href="orders-detail.html?id=%23WS-1039">#WS-1039</a></td><td class="mono">10.58</td><td>Situs</td><td>Antar</td><td>Dina</td><td class="num" data-v="45000">Rp 45.000</td><td><span class="pill p-mute">Baru</span></td><td><span class="pill p-warn">Belum</span></td></tr>
-        <tr data-status="WhatsApp" data-bayar="Lunas"><td><a class="t" href="orders-detail.html?id=%23WS-1038">#WS-1038</a></td><td class="mono">10.40</td><td>WhatsApp</td><td>Antar</td><td>Budi</td><td class="num" data-v="51000">Rp 51.000</td><td><span class="pill p-info">Diproses</span></td><td><span class="pill p-good">Lunas</span></td></tr>
-        <tr data-status="Langsung" data-bayar="Lunas"><td><a class="t" href="orders-detail.html?id=%23WS-1037">#WS-1037</a></td><td class="mono">10.22</td><td>Langsung</td><td>Bawa pulang</td><td>Umum</td><td class="num" data-v="18000">Rp 18.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+        <tr data-status="Selesai" data-bayar="Lunas" data-kanal="Situs"><td><a class="t" href="orders-detail.html?id=%23WS-1042">#WS-1042</a></td><td class="mono">11.42</td><td>Anisa</td><td>Kos area UMP</td><td class="num" data-v="68000">Rp 68.000</td><td><span class="pill p-good">Lunas</span></td><td><span class="pill p-good">Selesai</span></td><td><a class="dots-btn" aria-label="Buka pesanan #WS-1042" href="orders-detail.html?id=%23WS-1042">⋯</a></td></tr>
+        <tr data-status="Diproses" data-bayar="Belum" data-kanal="WhatsApp"><td><a class="t" href="orders-detail.html?id=%23WS-1041">#WS-1041</a></td><td class="mono">11.30</td><td>Rizki</td><td>—</td><td class="num" data-v="32000">Rp 32.000</td><td><span class="pill p-warn">Belum</span></td><td><span class="pill p-info">Diproses</span></td><td><a class="dots-btn" aria-label="Buka pesanan #WS-1041" href="orders-detail.html?id=%23WS-1041">⋯</a></td></tr>
+        <tr data-status="Selesai" data-bayar="Lunas" data-kanal="Langsung"><td><a class="t" href="orders-detail.html?id=%23WS-1040">#WS-1040</a></td><td class="mono">11.15</td><td>Umum</td><td>Warung</td><td class="num" data-v="24000">Rp 24.000</td><td><span class="pill p-good">Lunas</span></td><td><span class="pill p-good">Selesai</span></td><td><a class="dots-btn" aria-label="Buka pesanan #WS-1040" href="orders-detail.html?id=%23WS-1040">⋯</a></td></tr>
+        <tr data-status="Baru" data-bayar="Belum" data-kanal="Situs"><td><a class="t" href="orders-detail.html?id=%23WS-1039">#WS-1039</a></td><td class="mono">10.58</td><td>Dina</td><td>Kos area UMP</td><td class="num" data-v="45000">Rp 45.000</td><td><span class="pill p-warn">Belum</span></td><td><span class="pill p-mute">Baru</span></td><td><a class="dots-btn" aria-label="Buka pesanan #WS-1039" href="orders-detail.html?id=%23WS-1039">⋯</a></td></tr>
+        <tr data-status="Diproses" data-bayar="Lunas" data-kanal="WhatsApp"><td><a class="t" href="orders-detail.html?id=%23WS-1038">#WS-1038</a></td><td class="mono">10.40</td><td>Budi</td><td>Kos area UMP</td><td class="num" data-v="51000">Rp 51.000</td><td><span class="pill p-good">Lunas</span></td><td><span class="pill p-info">Diproses</span></td><td><a class="dots-btn" aria-label="Buka pesanan #WS-1038" href="orders-detail.html?id=%23WS-1038">⋯</a></td></tr>
+        <tr data-status="Selesai" data-bayar="Lunas" data-kanal="Langsung"><td><a class="t" href="orders-detail.html?id=%23WS-1037">#WS-1037</a></td><td class="mono">10.22</td><td>Umum</td><td>—</td><td class="num" data-v="18000">Rp 18.000</td><td><span class="pill p-good">Lunas</span></td><td><span class="pill p-good">Selesai</span></td><td><a class="dots-btn" aria-label="Buka pesanan #WS-1037" href="orders-detail.html?id=%23WS-1037">⋯</a></td></tr>
       </tbody>
     </table></div>
-    <div class="pager"><span data-count="orders">Menampilkan 6 pesanan</span><span>Data contoh</span></div>
+    <div class="pager"><span data-count="orders" data-total="46">Menampilkan 6 dari 46 pesanan</span><span class="pg"><a aria-current="page" href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#" aria-label="Berikutnya">›</a></span></div>
   </article>
 
   <p style="color:var(--muted);font-size:12px;margin:0">Pesanan yang baru disimpan dari form input akan muncul di paling atas daftar ini.</p>
 </main>
 </div>
 </div>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=20261212c"></script>
 <script>
 (function(){
   const saved = JSON.parse(localStorage.getItem('ws_orders') || '[]');
   const tbody = document.getElementById('ordersBody');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pill = s => s === 'Lunas' || s === 'Selesai' ? 'p-good' : s === 'Belum' ? 'p-warn' : s === 'Diproses' ? 'p-info' : s === 'Batal' ? 'p-bad' : 'p-mute';
+  const lokasi = cara => cara === 'Antar' ? 'Kos area UMP' : cara === 'Makan di tempat' ? 'Warung' : '—';
   saved.forEach(o => {
     const tr = document.createElement('tr');
-    tr.dataset.status = o.kanal;
+    tr.dataset.status = o.statusPesanan;
     tr.dataset.bayar = o.statusBayar;
-    tr.innerHTML = `<td><a class="t" href="orders-detail.html?id=${encodeURIComponent(o.id)}">${esc(o.id)}</a></td><td class="mono">${esc(o.waktu)}</td><td>${esc(o.kanal)}</td><td>${esc(o.cara)}</td><td>${esc(o.pelanggan || 'Umum')}</td><td class="num" data-v="${Number(o.total)}">${esc(o.totalRp)}</td><td><span class="pill ${pill(o.statusPesanan)}">${esc(o.statusPesanan)}</span></td><td><span class="pill ${pill(o.statusBayar)}">${esc(o.statusBayar)}</span></td>`;
+    tr.dataset.kanal = o.kanal;
+    const href = 'orders-detail.html?id=' + encodeURIComponent(o.id);
+    tr.innerHTML = `<td><a class="t" href="${href}">${esc(o.id)}</a></td><td class="mono">${esc(o.waktu)}</td><td>${esc(o.pelanggan || 'Umum')}</td><td>${esc(lokasi(o.cara))}</td><td class="num" data-v="${Number(o.total)}">${esc(o.totalRp)}</td><td><span class="pill ${pill(o.statusPesanan)}">${esc(o.statusPesanan)}</span></td><td><span class="pill ${pill(o.statusBayar)}">${esc(o.statusBayar)}</span></td><td><a class="dots-btn" aria-label="Buka pesanan ${esc(o.id)}" href="${href}">⋯</a></td>`;
     tbody.prepend(tr);
   });
+  const cnt = document.querySelector('[data-count="orders"]');
+  if (cnt) cnt.dataset.total = String(46 + saved.length);
   const q = document.querySelector('[data-search="orders"]');
   if (q) q.dispatchEvent(new Event('input', {bubbles:true}));
 })();

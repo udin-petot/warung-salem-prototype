@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/app.css?v=20261212c">
 </head>
 <body data-app="warung-salem">
 <div class="shell">
@@ -18,9 +18,11 @@
   <div class="logo">Warung Salem<i>.</i><small>Sistem Pesanan &amp; Rekap</small></div>
   <nav class="nav">
     <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Ringkasan</span></a>
-    <a class="active" href="orders.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a>
-    <a href="orders-form.html"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Input pesanan</span></a>
+    <a href="orders.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a>
+    <a class="active" href="orders-detail.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Detail pesanan</span></a>
+    <a href="analytics.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analitik</span></a>
     <a href="menu.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Menu</span></a>
+    <a href="food-detail.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Detail menu</span></a>
     <a href="sales-report.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a>
     <a href="receipt.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a>
   </nav>
@@ -44,7 +46,7 @@
   <label class="search">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <span class="sr">Cari</span>
-    <input type="search" placeholder="Cari pesanan">
+    <input type="search" placeholder="Cari pesanan" data-search="orders">
   </label>
   <div class="tb-right">
     <button class="ibox blue" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 003 0"/></svg><span class="badge">2</span></button>
@@ -58,75 +60,137 @@
 
 <main class="content">
   <div class="page-head">
-    <div><h1 id="dTitle">Detail pesanan</h1><p id="dSub">Memuat pesanan...</p></div>
-    <div class="row"><a class="btn" href="orders.html">Kembali</a><a class="btn pri" id="dReceipt" href="receipt.html">Cetak nota</a></div>
+    <div>
+      <p class="crumb" style="margin-bottom:4px"><a href="orders.html">Pesanan</a> / Detail pesanan</p>
+      <h1>Detail pesanan <span id="dTitle" class="mono" style="font-size:18px">#WS-1042</span></h1>
+      <p id="dSub">Anisa · 10 Des 2026, 11.42</p>
+    </div>
+    <div class="row">
+      <a class="btn ghost" href="orders.html">Kembali</a>
+      <a class="btn pri" id="dReceipt" href="receipt.html?id=%23WS-1042">Cetak nota</a>
+    </div>
   </div>
 
-  <article class="card" id="notFound" hidden><h2>Pesanan tidak ditemukan</h2><p style="color:var(--muted);margin:0">Nomor pesanan itu tidak ada di data contoh atau di pesanan yang baru disimpan. <a href="orders.html" style="color:var(--green);font-weight:600">Kembali ke daftar pesanan</a>.</p></article>
+  <div class="detail-grid">
+    <div class="detail-col">
+      <article class="card cust">
+        <div class="avatar-lg" id="dAvatar">A</div>
+        <h3 id="dPelanggan">Anisa</h3>
+        <span class="badge-soft">Pelanggan</span>
+        <p style="color:var(--muted);font-size:11.5px;margin:10px 0 0" id="dKanalText">Situs · Antar</p>
+      </article>
 
-  <section class="row2 a" id="dCards">
-    <article class="card"><div class="card-head"><div><h2>Informasi pesanan</h2><p>Detail kanal, layanan, dan status</p></div></div>
-      <dl class="facts">
-        <div><dt>Kanal</dt><dd id="dKanal"></dd></div>
-        <div><dt>Cara layanan</dt><dd id="dCara"></dd></div>
-        <div><dt>Jenis pesanan</dt><dd id="dJenis"></dd></div>
-        <div><dt>Waktu</dt><dd id="dWaktu"></dd></div>
-        <div><dt>Pelanggan</dt><dd id="dPelanggan"></dd></div>
-        <div><dt>Metode bayar</dt><dd id="dMetode"></dd></div>
-        <div><dt>Status pesanan</dt><dd><span id="dStatusPesanan" class="pill"></span></dd></div>
-        <div><dt>Status bayar</dt><dd><span id="dStatusBayar" class="pill"></span></dd></div>
-      </dl>
-    </article>
-    <article class="card"><div class="card-head"><div><h2>Ringkasan pembayaran</h2><p>Subtotal, ongkir, dan kembalian</p></div></div>
-      <dl class="facts">
-        <div><dt>Subtotal</dt><dd id="dSubtotal"></dd></div>
-        <div><dt>Ongkir</dt><dd id="dOngkir"></dd></div>
-        <div><dt>Total</dt><dd id="dTotal" style="font-size:20px"></dd></div>
-        <div><dt>Dibayar</dt><dd id="dDibayar"></dd></div>
-        <div><dt>Kembalian</dt><dd id="dKembalian"></dd></div>
-      </dl>
-      <p style="color:var(--muted);font-size:12px;margin:14px 0 0">Pembayaran dicatat oleh pemilik. Status bayar terpisah dari status pesanan.</p>
-    </article>
-  </section>
+      <article class="note-card">
+        <h3>Catatan pesanan</h3>
+        <p id="dCatatan">Pedas level 2, tanpa sayur, roti dipanggang setengah.</p>
+      </article>
 
-  <article class="card" id="dItemsCard"><div class="card-head"><div><h2>Rincian menu</h2><p>Item yang dipesan pada nota ini</p></div></div>
-    <div class="tw"><table><thead><tr><th>Menu</th><th class="num">Qty</th><th class="num">Harga</th><th class="num">Subtotal</th><th>Catatan</th></tr></thead><tbody id="dItems"></tbody></table></div>
-  </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Pembayaran</h2><p>Rincian tagihan</p></div></div>
+        <dl class="facts">
+          <div><dt>Subtotal</dt><dd id="dSubtotal">Rp 63.000</dd></div>
+          <div><dt>Ongkir</dt><dd id="dOngkir">Rp 5.000</dd></div>
+          <div class="strong"><dt>Total</dt><dd id="dTotal">Rp 68.000</dd></div>
+          <div><dt>Metode</dt><dd id="dMetode">Tunai</dd></div>
+          <div><dt>Dibayar</dt><dd id="dDibayar">Rp 70.000</dd></div>
+          <div><dt>Kembalian</dt><dd id="dKembalian">Rp 2.000</dd></div>
+          <div><dt>Status pesanan</dt><dd><span class="pill p-good" id="dStatusPesanan">Selesai</span></dd></div>
+          <div><dt>Status bayar</dt><dd><span class="pill p-good" id="dStatusBayar">Lunas</span></dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="detail-col">
+      <article class="card">
+        <div class="card-head"><div><h2>Item pesanan</h2><p id="dItemCount">3 menu</p></div><a class="t" id="dEdit" href="orders-form.html">Ubah pesanan</a></div>
+        <div class="tw" style="margin-top:12px"><table>
+          <thead><tr><th>Menu</th><th class="num">Harga</th><th class="num">Qty</th><th class="num">Subtotal</th></tr></thead>
+          <tbody id="dItems"></tbody>
+        </table></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><div><h2>Info pesanan</h2><p>Asal dan layanan</p></div></div>
+        <dl class="facts two">
+          <div><dt>Kanal</dt><dd id="dKanal">Situs</dd></div>
+          <div><dt>Cara layanan</dt><dd id="dCara">Antar</dd></div>
+          <div><dt>Jenis</dt><dd id="dJenis">Reguler</dd></div>
+          <div><dt>Waktu</dt><dd id="dWaktu">10 Des 2026, 11.42</dd></div>
+          <div><dt>Alamat</dt><dd id="dAlamat">Kos area UMP, Ledug</dd></div>
+          <div><dt>Pembayaran</dt><dd id="dMetode2">Tunai</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><div><h2>Riwayat status</h2><p>Pesanan, bayar, proses, selesai</p></div></div>
+        <ol class="timeline" id="dTimeline"></ol>
+      </article>
+    </div>
+  </div>
 </main>
 </div>
 </div>
-<script src="assets/js/warung-data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/warung-data.js?v=20261212c"></script>
+<script src="assets/js/app.js?v=20261212c"></script>
 <script>
 (function(){
-  var W = window.WARUNG;
-  if (!W) return;
+  var W = window.WARUNG, esc = W.esc;
   var id = new URLSearchParams(location.search).get('id') || '#WS-1042';
-  var o = W.find(id);
-  if (!o) {
-    document.getElementById('notFound').hidden = false;
-    document.getElementById('dCards').hidden = true;
-    document.getElementById('dItemsCard').hidden = true;
-    document.getElementById('dTitle').textContent = 'Pesanan tidak ditemukan';
-    document.getElementById('dSub').textContent = 'Nomor ' + id + ' tidak ada di data contoh.';
-    return;
-  }
-  document.title = 'Detail ' + o.id + ' | Warung Salem';
-  document.getElementById('dTitle').textContent = 'Detail pesanan ' + o.id;
-  document.getElementById('dSub').textContent = o.kanal + ' · ' + o.cara + ' · ' + o.tanggal;
-  document.getElementById('dReceipt').href = 'receipt.html?id=' + encodeURIComponent(o.id);
-  function set(el, v){ document.getElementById(el).textContent = v; }
-  set('dKanal', o.kanal); set('dCara', o.cara); set('dJenis', o.jenis || 'Reguler');
+  var o = W.find(id) || W.find('#WS-1042');
+  if(!o) return;
+  function set(id, val){ var el = document.getElementById(id); if(el) el.textContent = val; }
+  set('dTitle', o.id);
+  set('dSub', o.pelanggan + ' · ' + o.tanggal + ', ' + o.waktu);
+  set('dPelanggan', o.pelanggan);
+  set('dAvatar', (o.pelanggan || 'U').trim().charAt(0).toUpperCase());
+  set('dKanalText', o.kanal + ' · ' + o.cara);
+  set('dKanal', o.kanal);
+  set('dCara', o.cara);
+  set('dJenis', o.jenis || 'Reguler');
   set('dWaktu', o.tanggal + ', ' + o.waktu);
-  set('dPelanggan', o.pelanggan === 'Umum' ? 'Umum' : o.pelanggan + ' (dummy)');
-  var ps = document.getElementById('dStatusPesanan'); ps.className = 'pill ' + W.pillClass(o.statusPesanan); ps.textContent = o.statusPesanan;
-  var sb = document.getElementById('dStatusBayar'); sb.className = 'pill ' + W.pillClass(o.statusBayar); sb.textContent = o.statusBayar;
-  set('dMetode', o.metode || 'Tunai');
-  set('dSubtotal', W.rp(o.subtotal)); set('dOngkir', W.rp(o.ongkir)); set('dTotal', W.rp(o.total));
-  set('dDibayar', o.dibayar > 0 ? W.rp(o.dibayar) : '—');
-  set('dKembalian', o.dibayar > 0 ? W.rp(o.kembalian) : '—');
-  document.getElementById('dItems').innerHTML = o.items.map(function(it){
-    return '<tr><td class="t">' + W.esc(it.nama) + '</td><td class="num">' + it.qty + '</td><td class="num">' + W.rp(it.harga) + '</td><td class="num">' + W.rp(it.harga * it.qty) + '</td><td>' + W.esc(it.catatan || '—') + '</td></tr>';
+  set('dAlamat', o.cara === 'Antar' ? 'Kos area UMP, Ledug, Kembaran' : o.cara === 'Makan di tempat' ? 'Meja warung' : 'Ambil di warung');
+  set('dSubtotal', W.rp(o.subtotal));
+  set('dOngkir', W.rp(o.ongkir));
+  set('dTotal', W.rp(o.total));
+  set('dMetode', o.metode);
+  set('dMetode2', o.metode);
+  set('dDibayar', W.rp(o.dibayar));
+  set('dKembalian', o.dibayar >= o.total ? W.rp(o.kembalian) : 'Kurang ' + W.rp(o.total - o.dibayar));
+  document.getElementById('dReceipt').href = 'receipt.html?id=' + encodeURIComponent(o.id);
+  var sp = document.getElementById('dStatusPesanan'), sb = document.getElementById('dStatusBayar');
+  sp.textContent = o.statusPesanan; sp.className = 'pill ' + W.pillClass(o.statusPesanan);
+  sb.textContent = o.statusBayar; sb.className = 'pill ' + W.pillClass(o.statusBayar);
+  var notes = o.items.map(function(it){ return it.catatan; }).filter(Boolean);
+  set('dCatatan', notes.length ? notes.join(', ') : 'Tanpa catatan tambahan.');
+  var plate = '<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" fill="#D8F3EA"/><circle cx="24" cy="24" r="11" fill="#fff"/><path d="M15 24c2-5 6-7 9-7s7 2 9 7" stroke="#00B074" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="22" r="1.4" fill="#00B074"/><circle cx="27" cy="21" r="1.2" fill="#C34A32"/><path d="M19 27c3 2 7 2 10 0" stroke="#00B074" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  var tb = document.getElementById('dItems');
+  tb.innerHTML = o.items.map(function(it){
+    var sub = Number(it.harga) * Number(it.qty);
+    return '<tr><td><div class="item-row"><div class="item-thumb">' + plate + '</div><div class="item-name"><b>' + esc(it.nama) + '</b><small>' + esc(it.catatan || 'Tanpa catatan') + '</small></div></div></td><td class="num">' + W.rp(it.harga) + '</td><td class="num">' + it.qty + '</td><td class="num">' + W.rp(sub) + '</td></tr>';
+  }).join('');
+  set('dItemCount', o.items.length + ' menu');
+  var donePay = o.statusBayar === 'Lunas';
+  var doneProses = o.statusPesanan === 'Diproses' || o.statusPesanan === 'Selesai';
+  var doneSelesai = o.statusPesanan === 'Selesai';
+  function addMin(t, m){
+    var p = String(t || '00.00').split('.');
+    var total = (Number(p[0]) * 60 + Number(p[1] || 0) + m) % (24 * 60);
+    return String(Math.floor(total / 60)).padStart(2, '0') + '.' + String(total % 60).padStart(2, '0');
+  }
+  var t0 = o.waktu, t1 = addMin(t0, 2), t2 = addMin(t0, 8), t3 = addMin(t0, 25);
+  var steps = [
+    ['Pesanan dibuat', o.tanggal + ', ' + t0, true],
+    ['Pembayaran ' + (donePay ? 'diterima' : 'belum diterima'), donePay ? o.tanggal + ', ' + t1 : 'Menunggu pembayaran', donePay],
+    ['Pesanan diproses', doneProses ? o.tanggal + ', ' + t2 : 'Menunggu pembayaran', doneProses],
+    ['Pesanan ' + (doneSelesai ? 'selesai' : 'belum selesai'), doneSelesai ? o.tanggal + ', ' + t3 : 'Menunggu proses', doneSelesai]
+  ];
+  if(doneSelesai){
+    var ed = document.getElementById('dEdit');
+    ed.textContent = 'Cetak nota';
+    ed.href = 'receipt.html?id=' + encodeURIComponent(o.id);
+  }
+  document.getElementById('dTimeline').innerHTML = steps.map(function(s){
+    return '<li class="' + (s[2] ? '' : 'todo') + '"><b>' + s[0] + '</b><small>' + s[1] + '</small></li>';
   }).join('');
 })();
 </script>

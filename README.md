@@ -12,7 +12,9 @@ Tampilan mengikuti arah visual template **Sedap – Modern Restaurant Admin Dash
 | `/orders.html`                      | Daftar dan filter pesanan            |
 | `/orders-detail.html?id=%23WS-1042` | Detail satu nota                     |
 | `/orders-form.html`                 | Catat pesanan baru                   |
+| `/analytics.html`                   | Analitik penjualan dan menu          |
 | `/menu.html`                        | Papan menu dan ketersediaan          |
+| `/food-detail.html?item=magelangan`  | Detail satu menu                     |
 | `/sales-report.html`                | Rekap penjualan dan nota belum lunas |
 | `/receipt.html?id=%23WS-1042`       | Nota siap cetak 80 mm                |
 | `/login.html`                       | Masuk pemilik                        |
@@ -35,7 +37,9 @@ Data pesanan disimpan di `localStorage` dengan key `ws_orders`. Tidak ada backen
 ## Fitur
 
 - Tema terang dan gelap, tersimpan per browser.
-- Filter pesanan: cari, kanal, dan status bayar bisa digabung; jumlah baris ikut berubah.
+- Filter pesanan: pencarian, status pesanan, dan status bayar bisa digabung; jumlah baris dan teks pager ikut berubah.
+- Analitik: ringkasan penjualan, menu terlaris, tren menu, pendapatan enam bulan, dan menu favorit.
+- Detail menu membaca `?item=` (delapan menu), lengkap dengan pendapatan, info gizi, dan ulasan.
 - Detail pesanan dan nota membaca `?id=` dari satu sumber data (`assets/js/warung-data.js`).
 - Form menghitung subtotal, ongkir, total, dan kembalian; pesanan tersimpan muncul di atas daftar.
 - Cetak nota 80 mm (Chrome, `prefersCSSPageSize`), tetap putih walau tema gelap.
@@ -48,7 +52,7 @@ assets/css/app.css      tema Sedap (light/dark) + komponen
 assets/js/app.js        tema, filter tabel, pencarian, drawer
 assets/js/charts.js     grafik SVG (area, garis, batang)
 assets/js/warung-data.js data contoh pesanan + lookup
-*.html                  delapan halaman statis
+*.html                  sepuluh halaman statis
 ```
 
 ## Build

@@ -50,11 +50,11 @@
       svg.appendChild(el('circle', {cx:p[0], cy:p[1], r:3.5, 'class':'dot-hollow'}));
       svg.appendChild(label(p[0], H-6, labels[i]));
     });
-    [0,10,20,30,40,50].forEach(function(v){
+    (opts.yticks || [0,10,20,30,40,50]).forEach(function(v){
       var y = T + ih - ih*v/max;
       if(y < T-2 || y > T+ih+2) return;
       var t = el('text', {x:L-8, y:y+3, 'text-anchor':'end', 'class':'ax'});
-      t.textContent = v; svg.appendChild(t);
+      t.textContent = opts.yfmt ? opts.yfmt(v) : v; svg.appendChild(t);
     });
     if(opts.mark !== undefined){
       var mp = pts[opts.mark];
