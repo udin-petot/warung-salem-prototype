@@ -20,7 +20,7 @@
   --f-mono:'Space Mono',ui-monospace,monospace;--f-num:'Archivo',system-ui,sans-serif;
 }
 body{background:var(--bg)}
-.sb{background:#fff}
+.sb{background:var(--surface)}
 .brand .mk{background:var(--accent)}
 .notice{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13.5px}
 .notice strong{color:var(--ink)}
@@ -31,16 +31,18 @@ body{background:var(--bg)}
 .receipt .tot{border-top:1px dashed var(--line);padding-top:8px}
 .receipt .big{font-size:18px;font-weight:700;color:var(--ink)}
 .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:
-  radial-gradient(circle at 20% 10%, #F2E9E1 0, transparent 45%),
-  radial-gradient(circle at 90% 90%, #E8EDF6 0, transparent 40%), var(--bg)}
+  radial-gradient(circle at 20% 10%, var(--surface-2) 0, transparent 45%),
+  radial-gradient(circle at 90% 90%, var(--surface-2) 0, transparent 40%), var(--bg)}
 .login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(31,41,55,.08)}
 .login-card .brand{padding:0 0 18px}
 .login-card .btn{width:100%;justify-content:center}
 @media print{
+  html,html[data-theme=dark]{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#111827;--text:#374151;--muted:#4B5563;--line:#D1D5DB}
   .sb,.tb,.ph,.no-print{display:none!important}
   .app{display:block}.ct{padding:0;max-width:none}
   .card{border:0;box-shadow:none;padding:0}
   body{background:#fff}
+  .receipt{max-width:none}
 }
 </style>
 
@@ -62,7 +64,7 @@ body{background:var(--bg)}
 </header>
 <main class="ct" id="main">
 
-<div class="ph no-print"><div><h1>Nota</h1><p>Contoh nota pesanan #WS-1042.</p></div><div class="row"><a class="btn" href="orders.html">Kembali</a><button class="btn pri" onclick="window.print()">Cetak nota</button></div></div>
+<div class="ph no-print"><div><h1>Nota</h1><p id="rSub">Contoh nota pesanan.</p></div><div class="row"><a class="btn" id="rBack" href="orders.html">Kembali</a><button class="btn pri" onclick="window.print()">Cetak nota</button></div></div>
 
 <div class="receipt card">
   <div style="text-align:center;margin-bottom:14px">
@@ -72,32 +74,53 @@ body{background:var(--bg)}
     <div>Ledug, Kembaran, Banyumas</div>
   </div>
   <div style="border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:8px 0;margin-bottom:10px">
-    <div style="display:flex;justify-content:space-between"><span>No. pesanan</span><b>#WS-1042</b></div>
-    <div style="display:flex;justify-content:space-between"><span>Waktu</span><span>10 Des 2026, 11.42</span></div>
-    <div style="display:flex;justify-content:space-between"><span>Kanal</span><span>Situs</span></div>
-    <div style="display:flex;justify-content:space-between"><span>Cara layanan</span><span>Antar</span></div>
-    <div style="display:flex;justify-content:space-between"><span>Pelanggan</span><span>Anisa (dummy)</span></div>
+    <div style="display:flex;justify-content:space-between"><span>No. pesanan</span><b id="rNo"></b></div>
+    <div style="display:flex;justify-content:space-between"><span>Waktu</span><span id="rWaktu"></span></div>
+    <div style="display:flex;justify-content:space-between"><span>Kanal</span><span id="rKanal"></span></div>
+    <div style="display:flex;justify-content:space-between"><span>Cara layanan</span><span id="rCara"></span></div>
+    <div style="display:flex;justify-content:space-between"><span>Pelanggan</span><span id="rPelanggan"></span></div>
   </div>
-  <table style="width:100%"><tbody>
-    <tr><td>Nasi Tutug Oncom Ayam<br><small>2 x Rp 14.000</small></td><td style="text-align:right">Rp 28.000</td></tr>
-    <tr><td>Magelangan<br><small>2 x Rp 12.000</small></td><td style="text-align:right">Rp 24.000</td></tr>
-    <tr><td>Es Milo<br><small>2 x Rp 5.000</small></td><td style="text-align:right">Rp 10.000</td></tr>
-  </tbody></table>
+  <table style="width:100%"><tbody id="rItems"></tbody></table>
   <div class="tot" style="margin-top:10px">
-    <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>Rp 62.000</span></div>
-    <div style="display:flex;justify-content:space-between"><span>Ongkir</span><span>Rp 6.000</span></div>
-    <div style="display:flex;justify-content:space-between;margin-top:6px"><b>Total</b><b class="big">Rp 68.000</b></div>
-    <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Tunai</span><span>Rp 70.000</span></div>
-    <div style="display:flex;justify-content:space-between"><span>Kembalian</span><span>Rp 2.000</span></div>
-    <div style="display:flex;justify-content:space-between"><span>Status bayar</span><span>Lunas</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span id="rSubtotal"></span></div>
+    <div style="display:flex;justify-content:space-between"><span>Ongkir</span><span id="rOngkir"></span></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px"><b>Total</b><b class="big" id="rTotal"></b></div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px"><span id="rPayLabel">Tunai</span><span id="rPayValue"></span></div>
+    <div style="display:flex;justify-content:space-between"><span>Kembalian</span><span id="rKembalian"></span></div>
+    <div style="display:flex;justify-content:space-between"><span>Status bayar</span><span id="rStatus"></span></div>
   </div>
-  <div style="text-align:center;margin-top:18px;font-size:12px;color:var(--muted)">Terima kasih. Pesanan diterima 11.42 WIB.<br>Struk digital bisa dikirim lewat WhatsApp.</div>
+  <div style="text-align:center;margin-top:18px;font-size:12px;color:var(--muted)" id="rThanks"></div>
 </div>
 
 </main>
 </div>
 </div>
+<script src="assets/js/warung-data.js"></script>
 <script src="assets/js/app.js"></script>
+
+<script>
+(function(){
+  var W = window.WARUNG;
+  if (!W) return;
+  var id = new URLSearchParams(location.search).get('id');
+  var o = (id && W.find(id)) || W.find('#WS-1042');
+  if (!o) { document.getElementById('rSub').textContent = 'Pesanan tidak ditemukan.'; return; }
+  document.title = 'Nota ' + o.id + ' | Warung Salem';
+  document.getElementById('rSub').textContent = 'Nota pesanan ' + o.id + '.';
+  document.getElementById('rBack').href = 'orders-detail.html?id=' + encodeURIComponent(o.id);
+  function set(el, v){ document.getElementById(el).textContent = v; }
+  set('rNo', o.id); set('rWaktu', o.tanggal + ', ' + o.waktu); set('rKanal', o.kanal); set('rCara', o.cara);
+  set('rPelanggan', o.pelanggan === 'Umum' ? 'Umum' : o.pelanggan + ' (dummy)');
+  document.getElementById('rItems').innerHTML = o.items.map(function(it){
+    return '<tr><td>' + W.esc(it.nama) + '<br><small>' + it.qty + ' x ' + W.rp(it.harga) + '</small></td><td style="text-align:right">' + W.rp(it.harga * it.qty) + '</td></tr>';
+  }).join('');
+  set('rSubtotal', W.rp(o.subtotal)); set('rOngkir', W.rp(o.ongkir)); set('rTotal', W.rp(o.total));
+  set('rPayLabel', o.metode || 'Tunai'); set('rPayValue', o.dibayar > 0 ? W.rp(o.dibayar) : '—');
+  set('rKembalian', o.dibayar > 0 ? W.rp(o.kembalian) : '—');
+  set('rStatus', o.statusBayar);
+  document.getElementById('rThanks').innerHTML = 'Terima kasih. Pesanan diterima ' + W.esc(o.waktu) + ' WIB.<br>Struk digital bisa dikirim lewat WhatsApp.';
+})();
+</script>
 
 </body>
 </html>

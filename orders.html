@@ -20,7 +20,7 @@
   --f-mono:'Space Mono',ui-monospace,monospace;--f-num:'Archivo',system-ui,sans-serif;
 }
 body{background:var(--bg)}
-.sb{background:#fff}
+.sb{background:var(--surface)}
 .brand .mk{background:var(--accent)}
 .notice{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13.5px}
 .notice strong{color:var(--ink)}
@@ -72,18 +72,18 @@ body{background:var(--bg)}
     <button class="chip" data-chip="orders" data-value="WhatsApp" aria-pressed="false">WhatsApp</button>
     <button class="chip" data-chip="orders" data-value="Langsung" aria-pressed="false">Langsung</button>
   </div>
-  <select id="bayarFilter" aria-label="Filter status bayar"><option value="all">Semua status bayar</option><option value="Belum">Belum dibayar</option><option value="Lunas">Lunas</option></select>
+  <select id="bayarFilter" data-bayar="orders" aria-label="Filter status bayar"><option value="all">Semua status bayar</option><option value="Belum">Belum dibayar</option><option value="Lunas">Lunas</option></select>
 </div>
 
 <div class="card"><div class="tw"><table data-table="orders"><thead><tr><th data-sort>Pesanan</th><th data-sort>Waktu</th><th>Kanal</th><th>Cara layanan</th><th>Pelanggan</th><th class="num" data-sort>Total</th><th>Status pesanan</th><th>Status bayar</th></tr></thead><tbody id="ordersBody">
-<tr data-status="Situs" data-bayar="Lunas"><td><a class="t" href="orders-detail.html">#WS-1042</a></td><td class="mono">11.42</td><td>Situs</td><td>Antar</td><td>Anisa</td><td class="num" data-v="68000">Rp 68.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
-<tr data-status="WhatsApp" data-bayar="Belum"><td><a class="t" href="orders-detail.html">#WS-1041</a></td><td class="mono">11.30</td><td>WhatsApp</td><td>Bawa pulang</td><td>Rizki</td><td class="num" data-v="32000">Rp 32.000</td><td><span class="pill p-info">Diproses</span></td><td><span class="pill p-warn">Belum</span></td></tr>
-<tr data-status="Langsung" data-bayar="Lunas"><td><a class="t" href="orders-detail.html">#WS-1040</a></td><td class="mono">11.15</td><td>Langsung</td><td>Makan di tempat</td><td>Umum</td><td class="num" data-v="24000">Rp 24.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
-<tr data-status="Situs" data-bayar="Belum"><td><a class="t" href="orders-detail.html">#WS-1039</a></td><td class="mono">10.58</td><td>Situs</td><td>Antar</td><td>Dina</td><td class="num" data-v="45000">Rp 45.000</td><td><span class="pill p-mute">Baru</span></td><td><span class="pill p-warn">Belum</span></td></tr>
-<tr data-status="WhatsApp" data-bayar="Lunas"><td><a class="t" href="orders-detail.html">#WS-1038</a></td><td class="mono">10.40</td><td>WhatsApp</td><td>Antar</td><td>Budi</td><td class="num" data-v="51000">Rp 51.000</td><td><span class="pill p-info">Diproses</span></td><td><span class="pill p-good">Lunas</span></td></tr>
-<tr data-status="Langsung" data-bayar="Lunas"><td><a class="t" href="orders-detail.html">#WS-1037</a></td><td class="mono">10.22</td><td>Langsung</td><td>Bawa pulang</td><td>Umum</td><td class="num" data-v="18000">Rp 18.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+<tr data-status="Situs" data-bayar="Lunas"><td><a class="t" href="orders-detail.html?id=%23WS-1042">#WS-1042</a></td><td class="mono">11.42</td><td>Situs</td><td>Antar</td><td>Anisa</td><td class="num" data-v="68000">Rp 68.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+<tr data-status="WhatsApp" data-bayar="Belum"><td><a class="t" href="orders-detail.html?id=%23WS-1041">#WS-1041</a></td><td class="mono">11.30</td><td>WhatsApp</td><td>Bawa pulang</td><td>Rizki</td><td class="num" data-v="32000">Rp 32.000</td><td><span class="pill p-info">Diproses</span></td><td><span class="pill p-warn">Belum</span></td></tr>
+<tr data-status="Langsung" data-bayar="Lunas"><td><a class="t" href="orders-detail.html?id=%23WS-1040">#WS-1040</a></td><td class="mono">11.15</td><td>Langsung</td><td>Makan di tempat</td><td>Umum</td><td class="num" data-v="24000">Rp 24.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+<tr data-status="Situs" data-bayar="Belum"><td><a class="t" href="orders-detail.html?id=%23WS-1039">#WS-1039</a></td><td class="mono">10.58</td><td>Situs</td><td>Antar</td><td>Dina</td><td class="num" data-v="45000">Rp 45.000</td><td><span class="pill p-mute">Baru</span></td><td><span class="pill p-warn">Belum</span></td></tr>
+<tr data-status="WhatsApp" data-bayar="Lunas"><td><a class="t" href="orders-detail.html?id=%23WS-1038">#WS-1038</a></td><td class="mono">10.40</td><td>WhatsApp</td><td>Antar</td><td>Budi</td><td class="num" data-v="51000">Rp 51.000</td><td><span class="pill p-info">Diproses</span></td><td><span class="pill p-good">Lunas</span></td></tr>
+<tr data-status="Langsung" data-bayar="Lunas"><td><a class="t" href="orders-detail.html?id=%23WS-1037">#WS-1037</a></td><td class="mono">10.22</td><td>Langsung</td><td>Bawa pulang</td><td>Umum</td><td class="num" data-v="18000">Rp 18.000</td><td><span class="pill p-good">Selesai</span></td><td><span class="pill p-good">Lunas</span></td></tr>
 </tbody></table></div>
-<div class="pager"><span>Menampilkan 6 pesanan contoh</span></div></div>
+<div class="pager"><span data-count="orders">Menampilkan 6 pesanan</span></div></div>
 
 <p style="color:var(--muted);font-size:13px;margin:0">Pesanan yang baru disimpan dari form input akan muncul di paling atas daftar ini.</p>
 
@@ -102,16 +102,11 @@ body{background:var(--bg)}
     const tr = document.createElement('tr');
     tr.dataset.status = o.kanal;
     tr.dataset.bayar = o.statusBayar;
-    tr.innerHTML = `<td><a class="t" href="orders-detail.html">${esc(o.id)}</a></td><td class="mono">${esc(o.waktu)}</td><td>${esc(o.kanal)}</td><td>${esc(o.cara)}</td><td>${esc(o.pelanggan || 'Umum')}</td><td class="num" data-v="${Number(o.total)}">${esc(o.totalRp)}</td><td><span class="pill ${pill(o.statusPesanan)}">${esc(o.statusPesanan)}</span></td><td><span class="pill ${pill(o.statusBayar)}">${esc(o.statusBayar)}</span></td>`;
+    tr.innerHTML = `<td><a class="t" href="orders-detail.html?id=${encodeURIComponent(o.id)}">${esc(o.id)}</a></td><td class="mono">${esc(o.waktu)}</td><td>${esc(o.kanal)}</td><td>${esc(o.cara)}</td><td>${esc(o.pelanggan || 'Umum')}</td><td class="num" data-v="${Number(o.total)}">${esc(o.totalRp)}</td><td><span class="pill ${pill(o.statusPesanan)}">${esc(o.statusPesanan)}</span></td><td><span class="pill ${pill(o.statusBayar)}">${esc(o.statusBayar)}</span></td>`;
     tbody.prepend(tr);
   });
-  const bayar = document.getElementById('bayarFilter');
-  if (bayar) bayar.addEventListener('change', function(){
-    const v = this.value;
-    document.querySelectorAll('table[data-table="orders"] tbody tr').forEach(tr => {
-      tr.hidden = v !== 'all' && tr.dataset.bayar !== v;
-    });
-  });
+  const q = document.querySelector('[data-search="orders"]');
+  if (q) q.dispatchEvent(new Event('input', {bubbles:true}));
 })();
 </script>
 

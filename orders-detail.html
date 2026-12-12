@@ -20,7 +20,7 @@
   --f-mono:'Space Mono',ui-monospace,monospace;--f-num:'Archivo',system-ui,sans-serif;
 }
 body{background:var(--bg)}
-.sb{background:#fff}
+.sb{background:var(--surface)}
 .brand .mk{background:var(--accent)}
 .notice{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13.5px}
 .notice strong{color:var(--ink)}
@@ -31,8 +31,8 @@ body{background:var(--bg)}
 .receipt .tot{border-top:1px dashed var(--line);padding-top:8px}
 .receipt .big{font-size:18px;font-weight:700;color:var(--ink)}
 .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:
-  radial-gradient(circle at 20% 10%, #F2E9E1 0, transparent 45%),
-  radial-gradient(circle at 90% 90%, #E8EDF6 0, transparent 40%), var(--bg)}
+  radial-gradient(circle at 20% 10%, var(--surface-2) 0, transparent 45%),
+  radial-gradient(circle at 90% 90%, var(--surface-2) 0, transparent 40%), var(--bg)}
 .login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(31,41,55,.08)}
 .login-card .brand{padding:0 0 18px}
 .login-card .btn{width:100%;justify-content:center}
@@ -62,38 +62,71 @@ body{background:var(--bg)}
 </header>
 <main class="ct" id="main">
 
-<div class="ph"><div><h1>Detail pesanan #WS-1042</h1><p>Pesanan dari situs, antar ke kos area UMP.</p></div><div class="row"><a class="btn" href="orders.html">Kembali</a><a class="btn pri" href="receipt.html">Cetak nota</a></div></div>
+<div class="ph"><div><h1 id="dTitle">Detail pesanan</h1><p id="dSub">Memuat pesanan...</p></div><div class="row"><a class="btn" href="orders.html">Kembali</a><a class="btn pri" id="dReceipt" href="receipt.html">Cetak nota</a></div></div>
 
-<div class="g g2">
+<div class="card" id="notFound" hidden><h2>Pesanan tidak ditemukan</h2><p style="color:var(--muted);margin:0">Nomor pesanan itu tidak ada di data contoh atau di pesanan yang baru disimpan. <a href="orders.html" style="color:var(--accent);font-weight:600">Kembali ke daftar pesanan</a>.</p></div>
+
+<div class="g g2" id="dCards">
   <div class="card"><h2>Informasi pesanan</h2><dl class="facts">
-    <div><dt>Kanal</dt><dd>Situs</dd></div>
-    <div><dt>Cara layanan</dt><dd>Antar</dd></div>
-    <div><dt>Jenis pesanan</dt><dd>Reguler</dd></div>
-    <div><dt>Waktu</dt><dd>10 Des 2026, 11.42</dd></div>
-    <div><dt>Pelanggan</dt><dd>Anisa (dummy)</dd></div>
-    <div><dt>Status pesanan</dt><dd><span class="pill p-good">Selesai</span></dd></div>
-    <div><dt>Status bayar</dt><dd><span class="pill p-good">Lunas</span></dd></div>
-    <div><dt>Metode bayar</dt><dd>Tunai</dd></div>
+    <div><dt>Kanal</dt><dd id="dKanal"></dd></div>
+    <div><dt>Cara layanan</dt><dd id="dCara"></dd></div>
+    <div><dt>Jenis pesanan</dt><dd id="dJenis"></dd></div>
+    <div><dt>Waktu</dt><dd id="dWaktu"></dd></div>
+    <div><dt>Pelanggan</dt><dd id="dPelanggan"></dd></div>
+    <div><dt>Status pesanan</dt><dd><span id="dStatusPesanan" class="pill"></span></dd></div>
+    <div><dt>Status bayar</dt><dd><span id="dStatusBayar" class="pill"></span></dd></div>
+    <div><dt>Metode bayar</dt><dd id="dMetode"></dd></div>
   </dl></div>
   <div class="card"><h2>Ringkasan pembayaran</h2><dl class="facts">
-    <div><dt>Subtotal</dt><dd>Rp 62.000</dd></div>
-    <div><dt>Ongkir</dt><dd>Rp 6.000</dd></div>
-    <div><dt>Total</dt><dd style="font-size:20px">Rp 68.000</dd></div>
-    <div><dt>Dibayar</dt><dd>Rp 70.000</dd></div>
-    <div><dt>Kembalian</dt><dd>Rp 2.000</dd></div>
+    <div><dt>Subtotal</dt><dd id="dSubtotal"></dd></div>
+    <div><dt>Ongkir</dt><dd id="dOngkir"></dd></div>
+    <div><dt>Total</dt><dd id="dTotal" style="font-size:20px"></dd></div>
+    <div><dt>Dibayar</dt><dd id="dDibayar"></dd></div>
+    <div><dt>Kembalian</dt><dd id="dKembalian"></dd></div>
   </dl><p style="color:var(--muted);font-size:13px;margin:14px 0 0">Pembayaran dicatat oleh pemilik. Status bayar terpisah dari status pesanan.</p></div>
 </div>
 
-<div class="card" style="margin-top:18px"><h2>Rincian menu</h2><div class="tw"><table><thead><tr><th>Menu</th><th class="num">Qty</th><th class="num">Harga</th><th class="num">Subtotal</th><th>Catatan</th></tr></thead><tbody>
-  <tr><td class="t">Nasi Tutug Oncom Ayam</td><td class="num">2</td><td class="num">Rp 14.000</td><td class="num">Rp 28.000</td><td>Pedas level 2</td></tr>
-  <tr><td class="t">Magelangan</td><td class="num">2</td><td class="num">Rp 12.000</td><td class="num">Rp 24.000</td><td>Tanpa sayur</td></tr>
-  <tr><td class="t">Es Milo</td><td class="num">2</td><td class="num">Rp 5.000</td><td class="num">Rp 10.000</td><td>Es sedikit</td></tr>
-</tbody></table></div></div>
+<div class="card" id="dItemsCard" style="margin-top:18px"><h2>Rincian menu</h2><div class="tw"><table><thead><tr><th>Menu</th><th class="num">Qty</th><th class="num">Harga</th><th class="num">Subtotal</th><th>Catatan</th></tr></thead><tbody id="dItems"></tbody></table></div></div>
 
 </main>
 </div>
 </div>
+<script src="assets/js/warung-data.js"></script>
 <script src="assets/js/app.js"></script>
+
+<script>
+(function(){
+  var W = window.WARUNG;
+  if (!W) return;
+  var id = new URLSearchParams(location.search).get('id') || '#WS-1042';
+  var o = W.find(id);
+  if (!o) {
+    document.getElementById('notFound').hidden = false;
+    document.getElementById('dCards').hidden = true;
+    document.getElementById('dItemsCard').hidden = true;
+    document.getElementById('dTitle').textContent = 'Pesanan tidak ditemukan';
+    document.getElementById('dSub').textContent = 'Nomor ' + id + ' tidak ada di data contoh.';
+    return;
+  }
+  document.title = 'Detail ' + o.id + ' | Warung Salem';
+  document.getElementById('dTitle').textContent = 'Detail pesanan ' + o.id;
+  document.getElementById('dSub').textContent = o.kanal + ' · ' + o.cara + ' · ' + o.tanggal;
+  document.getElementById('dReceipt').href = 'receipt.html?id=' + encodeURIComponent(o.id);
+  function set(el, v){ document.getElementById(el).textContent = v; }
+  set('dKanal', o.kanal); set('dCara', o.cara); set('dJenis', o.jenis || 'Reguler');
+  set('dWaktu', o.tanggal + ', ' + o.waktu);
+  set('dPelanggan', o.pelanggan === 'Umum' ? 'Umum' : o.pelanggan + ' (dummy)');
+  var ps = document.getElementById('dStatusPesanan'); ps.className = 'pill ' + W.pillClass(o.statusPesanan); ps.textContent = o.statusPesanan;
+  var sb = document.getElementById('dStatusBayar'); sb.className = 'pill ' + W.pillClass(o.statusBayar); sb.textContent = o.statusBayar;
+  set('dMetode', o.metode || 'Tunai');
+  set('dSubtotal', W.rp(o.subtotal)); set('dOngkir', W.rp(o.ongkir)); set('dTotal', W.rp(o.total));
+  set('dDibayar', o.dibayar > 0 ? W.rp(o.dibayar) : '—');
+  set('dKembalian', o.dibayar > 0 ? W.rp(o.kembalian) : '—');
+  document.getElementById('dItems').innerHTML = o.items.map(function(it){
+    return '<tr><td class="t">' + W.esc(it.nama) + '</td><td class="num">' + it.qty + '</td><td class="num">' + W.rp(it.harga) + '</td><td class="num">' + W.rp(it.harga * it.qty) + '</td><td>' + W.esc(it.catatan || '—') + '</td></tr>';
+  }).join('');
+})();
+</script>
 
 </body>
 </html>

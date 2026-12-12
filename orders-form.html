@@ -20,7 +20,7 @@
   --f-mono:'Space Mono',ui-monospace,monospace;--f-num:'Archivo',system-ui,sans-serif;
 }
 body{background:var(--bg)}
-.sb{background:#fff}
+.sb{background:var(--surface)}
 .brand .mk{background:var(--accent)}
 .notice{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13.5px}
 .notice strong{color:var(--ink)}
@@ -71,7 +71,7 @@ body{background:var(--bg)}
   <div class="field"><label for="jenis">Jenis pesanan</label><select id="jenis"><option>Reguler</option><option>Acara</option></select></div>
   <div class="field"><label for="pelanggan">Nama pelanggan</label><input id="pelanggan" placeholder="Opsional, boleh dikosongkan"></div>
   <div class="field"><label for="hp">Nomor WhatsApp</label><input id="hp" inputmode="tel" placeholder="Opsional"></div>
-  <div class="field"><label for="menu">Menu</label><select id="menu" required><option data-price="14000">Nasi Tutug Oncom Ayam · Rp 14.000</option><option data-price="12000">Magelangan · Rp 12.000</option><option data-price="12000">Mie Nyemek · Rp 12.000</option><option data-price="11000">Roti Bakar Sandwich · Rp 11.000</option><option data-price="15000">Nasi Ayam Chilli Padi · Rp 15.000</option><option data-price="5000">Es Milo · Rp 5.000</option><option data-price="4000">Es Teh Jumbo · Rp 4.000</option></select></div>
+  <div class="field"><label for="menu">Menu</label><select id="menu" required><option data-price="14000">Nasi Tutug Oncom Ayam · Rp 14.000</option><option data-price="12000">Magelangan · Rp 12.000</option><option data-price="12000">Mie Nyemek · Rp 12.000</option><option data-price="11000">Roti Bakar Sandwich · Rp 11.000</option><option data-price="15000">Nasi Ayam Chilli Padi · Rp 15.000</option><option data-price="5000">Es Milo · Rp 5.000</option><option data-price="4000">Es Teh Jumbo · Rp 4.000</option><option data-price="5000">Kopi Hitam · Rp 5.000</option></select></div>
   <div class="field"><label for="qty">Jumlah</label><input id="qty" type="number" min="1" value="1" required></div>
   <div class="field"><label for="adjust">Penyesuaian harga per item</label><input id="adjust" type="number" step="500" value="0"><span class="hint">Contoh: ganti nasi +2.000. Boleh negatif.</span></div>
   <div class="field"><label for="pedas">Tingkat pedas</label><select id="pedas"><option>0 · tidak pedas</option><option>1 · sedikit</option><option>2 · sedang</option><option>3 · pedas</option><option>Setan</option></select></div>
@@ -135,15 +135,24 @@ body{background:var(--bg)}
     const adj = Number(adjust.value || 0);
     const ong = cara.value === 'Antar' ? Math.max(0, Number(ongkir.value || 0)) : 0;
     const total = (price + adj) * q + ong;
+    const pay = Number(bayar.value || 0);
+    const menuText = menu.selectedOptions[0].textContent;
+    const catatan = [document.getElementById('pedas').value, document.getElementById('catatan').value.trim()].filter(Boolean).join(' · ');
     const id = '#WS-' + String(1070 + Math.floor(Math.random() * 20)).padStart(4, '0');
     const order = {
-      id, waktu: new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'}),
+      id, tanggal: '10 Des 2026', waktu: new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'}),
       kanal: document.getElementById('kanal').value,
       cara: cara.value,
       jenis: document.getElementById('jenis').value,
       pelanggan: document.getElementById('pelanggan').value.trim(),
-      menu: menu.selectedOptions[0].textContent,
+      menu: menuText,
       qty: q,
+      harga: price + adj,
+      items: [{ nama: menuText.split('·')[0].trim(), qty: q, harga: price + adj, catatan: catatan }],
+      ongkir: ong,
+      dibayar: pay,
+      metode: document.getElementById('metode').value,
+      catatan: document.getElementById('catatan').value.trim(),
       total: total,
       totalRp: rp(total),
       statusPesanan: document.getElementById('statusPesanan').value,
