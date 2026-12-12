@@ -3,140 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menu | Warung Salem</title>
+<title>Menu dan stok | Warung Salem</title>
 <meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
-<meta name="theme-color" content="#00B074">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300B074'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
+<meta name="theme-color" content="#183C7C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23183C7C'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23F2B61C'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=20261212e">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/app.css?v=20261213j">
 </head>
-<body data-app="warung-salem">
+<body>
 <div class="shell">
-<aside class="sidebar" aria-label="Navigasi utama">
-  <div class="logo">Warung Salem<i>.</i><small>Sistem Pesanan &amp; Rekap</small></div>
-  <nav class="nav">
-    <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Ringkasan</span></a>
-    <a href="orders.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a>
-    <a href="orders-detail.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Detail pesanan</span></a>
-    <a href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M21 19c0-2.2-1.8-3.6-4-3.8"/></svg><span>Pelanggan</span></a>
-    <a href="analytics.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analitik</span></a>
-    <a class="active" href="menu.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Menu</span></a>
-    <a href="food-detail.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Detail menu</span></a>
-    <a href="calendar.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Kalender</span></a>
-    <a href="sales-report.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a>
-    <a href="receipt.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a>
+<aside class="sidebar" id="sidebar">
+  <div class="logo">Warung Salem<i>.</i><small>Sistem pesanan dan rekap</small></div>
+  <nav class="nav" aria-label="Navigasi utama">
+    <a href="index.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm88-8H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Zm-96,96H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96,0H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,200,144Z" opacity=".25"/><path d="M200,136H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48ZM104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Z"/></svg><span>Ringkasan</span></a>
+    <a href="orders.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity=".25"/><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg><span>Pesanan</span><b class="lencana" data-menunggu hidden></b></a>
+    <a href="orders-form.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,88l-72,72H96V128l72-72Z" opacity=".25"/><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"/></svg><span>Input pesanan</span></a>
+    <p>Data</p>
+    <a class="active" aria-current="page" href="menu.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,112a96,96,0,0,1-56,87.3V208a8,8,0,0,1-8,8H96a8,8,0,0,1-8-8v-8.7A96,96,0,0,1,32,112Z" opacity=".25"/><path d="M224,104h-8.37a88,88,0,0,0-175.26,0H32a8,8,0,0,0-8,8,104.35,104.35,0,0,0,56,92.28V208a16,16,0,0,0,16,16h64a16,16,0,0,0,16-16v-3.72A104.35,104.35,0,0,0,232,112,8,8,0,0,0,224,104ZM173.48,56.23q2.75,2.25,5.27,4.75a87.92,87.92,0,0,0-49.15,43H100.1A72.26,72.26,0,0,1,168,56C169.83,56,171.66,56.09,173.48,56.23Zm15.91,18.2A71.45,71.45,0,0,1,199.54,104H148.12A71.84,71.84,0,0,1,189.39,74.43ZM128,40a71.87,71.87,0,0,1,19,2.57A88.36,88.36,0,0,0,83.33,104H56.46A72.08,72.08,0,0,1,128,40Zm36.66,152A8,8,0,0,0,160,199.3V208H96v-8.7A8,8,0,0,0,91.34,192a88.29,88.29,0,0,1-51-72H215.63A88.29,88.29,0,0,1,164.66,192Z"/></svg><span>Menu dan stok</span></a>
+    <a href="customers.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M136,108A52,52,0,1,1,84,56,52,52,0,0,1,136,108Z" opacity=".25"/><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg><span>Pelanggan</span></a>
+    <p>Laporan</p>
+    <a href="sales-report.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M80,40V216H48a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8Z" opacity=".25"/><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></svg><span>Rekap penjualan</span></a>
+    <a href="analytics.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,64V208H32V48H208A16,16,0,0,1,224,64Z" opacity=".25"/><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg><span>Analitik</span></a>
+    <a href="calendar.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity=".25"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg><span>Kalender</span></a>
   </nav>
-  <div class="promo">
-    <b>Atur menu warung lewat tombol di bawah!</b>
-    <a class="pbtn" href="menu.html"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah menu</a>
-    <svg class="chef" viewBox="0 0 76 86" fill="none" aria-hidden="true">
-      <ellipse cx="40" cy="83" rx="26" ry="3" fill="#000" opacity=".12"/>
-      <path d="M22 34c-6 0-10-4-10-9s5-9 10-8c1-8 8-13 16-13s15 5 16 13c6-1 11 3 11 8s-5 9-11 9z" fill="#fff" opacity=".95"/>
-      <rect x="24" y="34" width="30" height="7" rx="3.5" fill="#D8F3EA"/>
-      <path d="M27 44h24l-2 24c-.2 3-2.4 5-5 5H34c-2.6 0-4.8-2-5-5z" fill="#fff"/>
-      <path d="M33 50h12M33 56h12M34 62h10" stroke="#00B074" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-    </svg>
+  <div class="side-foot">
+    <a href="pelanggan.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,96v16a32,32,0,0,1-64,0V96H96v16a32,32,0,0,1-64,0V96L46.34,45.8A8,8,0,0,1,54,40H202a8,8,0,0,1,7.69,5.8Z" opacity=".25"/><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM54,48H202l11.42,40H42.61Zm98,56v8a24,24,0,0,1-48,0v-8ZM51.06,132.2A24,24,0,0,1,40,112v-8H88v8a24,24,0,0,1-35.12,21.26A7.88,7.88,0,0,0,51.06,132.2ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm16-96a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/></svg><span>Halaman pelanggan</span></a>
+    <button type="button" data-reset><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,128a88,88,0,1,1-88-88A88,88,0,0,1,216,128Z" opacity=".25"/><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></svg><span>Reset data contoh</span></button>
+    <a href="login.html" data-keluar><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,56V200a16,16,0,0,1-16,16H48V40H208A16,16,0,0,1,224,56Z" opacity=".25"/><path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/></svg><span>Keluar</span></a>
+    <small>Prototype UAS ADS 2026</small>
   </div>
-  <div class="side-foot">Warung Salem Admin Dashboard<br>© 2026 Prototype UAS ADS<br><a href="login.html">Keluar</a></div>
 </aside>
 
 <div class="main">
 <header class="topbar">
-  <button class="burger" data-burger aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <label class="search">
-    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <span class="sr">Cari</span>
-    <input type="search" placeholder="Cari pesanan">
-  </label>
+  <button type="button" class="burger ibox" data-burger aria-label="Menu navigasi" aria-controls="sidebar" aria-expanded="false"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></button>
+  <label class="search"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><span class="sr">Cari pesanan</span><input type="search" id="cariAtas" placeholder="Cari nama atau nomor pesanan"></label>
   <div class="tb-right">
-    <button class="ibox blue" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 003 0"/></svg><span class="badge">2</span></button>
-    <button class="ibox blue" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="badge">3</span></button>
-    <button class="ibox purple" aria-label="Pesanan baru"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M4 8l4-4h8l4 4M12 12v4M10 14h4"/></svg><span class="badge">8</span></button>
-    <button class="ibox" data-theme-toggle aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
-    <span class="divider"></span>
-    <div class="profile"><div><b>Halo, Pemilik</b><small>Pemilik Warung</small></div><div class="avatar">PS</div></div>
+    <a class="ibox" href="orders.html?bayar=menunggu" aria-label="Pesanan menunggu pembayaran"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,192H48a8,8,0,0,1-6.88-12C47.71,168.6,56,139.81,56,104a72,72,0,0,1,144,0c0,35.82,8.3,64.6,14.9,76A8,8,0,0,1,208,192Z" opacity=".25"/><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg><b class="lencana" data-menunggu hidden></b></a>
+    <button type="button" class="ibox" data-theme-toggle aria-label="Ganti mode terang atau gelap"><svg class="ik ik-bulan" viewBox="0 0 256 256" aria-hidden="true"><path d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity=".25"/><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg><svg class="ik ik-matahari" viewBox="0 0 256 256" aria-hidden="true"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity=".25"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button>
+    <div class="profile"><div class="avatar">WS</div><div><b>Pemilik</b><small>Warung Salem</small></div></div>
   </div>
 </header>
 
 <main class="content">
-  <div class="page-head">
-    <div><h1>Menu</h1><p>Semua menu, harga, dan ketersediaan Warung Salem.</p></div>
-    <div class="row">
-      <label class="inp" style="min-width:210px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari menu</span><input id="fSearch" placeholder="Cari menu"></label>
-      <div class="viewtoggle" role="group" aria-label="Tampilan menu"><button class="on" data-view="grid" aria-label="Tampilan grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><button data-view="list" aria-label="Tampilan daftar"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
-      <a class="btn pri" href="orders-form.html">+ Tambah menu</a>
+<div class="page-head">
+    <div><h1>Menu dan stok</h1><p>Menu yang stoknya dimatikan tidak bisa dipesan pelanggan.</p></div>
+    <div class="row"><button class="btn pri" type="button" id="tambah"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg><span>Tambah menu</span></button></div>
+  </div>
+  <div class="tabs-bar">
+    <div class="seg" role="group" aria-label="Jenis daftar"><button type="button" class="on" data-tab="menu" aria-pressed="true">Menu utama</button><button type="button" data-tab="opsi" aria-pressed="false">Opsi tambahan</button></div>
+    <div class="toolbar" id="alat">
+      <div class="chips" id="chips"></div>
+      <label class="inp"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><span class="sr">Cari menu</span><input id="cariMenu" type="search" placeholder="Cari menu"></label>
+      <div class="viewtoggle" role="group" aria-label="Tampilan"><button type="button" class="on" data-v="" aria-label="Kartu"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,56V200a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H200A8,8,0,0,1,208,56Z" opacity=".25"/><path d="M200,40H56A16,16,0,0,0,40,56V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,80H136V56h64ZM120,56v64H56V56ZM56,136h64v64H56Zm144,64H136V136h64v64Z"/></svg></button><button type="button" data-v="list" aria-label="Daftar"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,152v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8H208A8,8,0,0,1,216,152Zm-8-96H48a8,8,0,0,0-8,8v40a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V64A8,8,0,0,0,208,56Z" opacity=".25"/><path d="M208,136H48a16,16,0,0,0-16,16v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,56H48V152H208v40Zm0-144H48A16,16,0,0,0,32,64v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V64A16,16,0,0,0,208,48Zm0,56H48V64H208v40Z"/></svg></button></div>
     </div>
   </div>
-
-  <div class="food-grid" id="foodGrid"></div>
-  <p style="color:var(--muted);font-size:12px;margin:0">Tombol Lihat dan Edit membuka detail menu. Hapus dan Salin hanya mengubah tampilan demo di halaman ini.</p>
-
+  <section id="tabMenu"><div class="food-grid" id="grid"></div></section>
+  <article class="card" id="tabOpsi" hidden>
+    <div class="card-head"><div><h2>Opsi tambahan</h2><p>Ditawarkan saat menu dipilih. Harganya ditambahkan ke harga menu.</p></div></div>
+    <div class="tw hp-2 hp-3"><table>
+      <thead><tr><th>Opsi</th><th>Kelompok</th><th>Berlaku untuk</th><th class="num">Harga</th><th>Stok</th><th><span class="sr">Aksi</span></th></tr></thead>
+      <tbody id="isiOpsi"></tbody>
+    </table></div>
+    <p class="ringan" style="margin-top:34px">Opsi bertanda <span class="pill p-mute">Contoh</span> belum dikonfirmasi ke pemilik warung.</p>
+  </article>
+  <dialog class="dlg" id="ubah"></dialog>
 </main>
 </div>
 </div>
-<script src="assets/js/app.js?v=20261212e"></script>
+<script src="assets/js/ikon.js?v=20261213j"></script>
+<script src="assets/js/warung-data.js?v=20261213j"></script>
+<script src="assets/js/pilih-menu.js?v=20261213j"></script>
+<script src="assets/js/app.js?v=20261213j"></script>
 <script>
-(function(){
-  var items = [
-    {n:'Nasi Tutug Oncom Ayam', s:'nasi-tutug', c:'Makanan', p:14000, st:'Tersedia', k:'rice'},
-    {n:'Magelangan', s:'magelangan', c:'Makanan', p:12000, st:'Tersedia', k:'rice'},
-    {n:'Mie Nyemek', s:'mie-nyemek', c:'Makanan', p:12000, st:'Tersedia', k:'rice'},
-    {n:'Roti Bakar Sandwich', s:'roti-bakar', c:'Makanan', p:11000, st:'Terbatas', k:'bread'},
-    {n:'Nasi Ayam Chilli Padi', s:'nasi-ayam', c:'Makanan', p:15000, st:'Tersedia', k:'rice'},
-    {n:'Es Milo', s:'es-milo', c:'Minuman', p:5000, st:'Tersedia', k:'drink'},
-    {n:'Es Teh Jumbo', s:'es-teh', c:'Minuman', p:4000, st:'Nonaktif', k:'drink'},
-    {n:'Kopi Hitam', s:'kopi-hitam', c:'Minuman', p:5000, st:'Tersedia', k:'drink'}
-  ];
-  var art = {
-    rice: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" opacity=".6"/><path d="M20 32c3-8 8-11 12-11s9 3 12 11" stroke="#00B074" stroke-width="2" stroke-linecap="round"/><path d="M25 37c4 3 10 3 14 0" stroke="#00B074" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="29" r="1.6" fill="#C34A32"/></svg>',
-    bread: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" opacity=".6"/><path d="M21 28h22v12H21z" stroke="#875206" stroke-width="2" stroke-linejoin="round"/><path d="M21 33h22M27 28v12M37 28v12" stroke="#875206" stroke-width="2"/></svg>',
-    drink: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" opacity=".6"/><path d="M22 24h20l-3 19H25z" stroke="#3E8EDE" stroke-width="2" stroke-linejoin="round"/><path d="M27 19l5 5 5-5" stroke="#3E8EDE" stroke-width="2" stroke-linecap="round"/><path d="M26 31h12" stroke="#3E8EDE" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>'
-  };
-  var pill = function(st){ return st === 'Tersedia' ? 'p-good' : st === 'Terbatas' ? 'p-warn' : 'p-mute'; };
-  var rp = function(n){ return 'Rp ' + new Intl.NumberFormat('id-ID').format(n); };
-  var grid = document.getElementById('foodGrid');
-  var eye = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>';
-  var pen = '<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
-  var bin = '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
-  var copy = '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>';
-  function card(it){
-    return '<article class="food-card" data-name="'+it.n.toLowerCase()+'" data-cat="'+it.c+'">'
-      + '<div class="art">'+art[it.k]+'</div>'
-      + '<h3>'+it.n+'</h3>'
-      + '<div class="row" style="gap:6px;align-items:center"><span class="meta">'+it.c+'</span><span class="pill '+pill(it.st)+'">'+it.st+'</span></div>'
-      + '<div class="price">'+rp(it.p)+'</div>'
-      + '<div class="acts">'
-      + '<a href="food-detail.html?item='+it.s+'" aria-label="Lihat '+it.n+'">'+eye+'Lihat</a>'
-      + '<a href="food-detail.html?item='+it.s+'" aria-label="Edit '+it.n+'">'+pen+'Edit</a>'
-      + '<button class="del" data-del aria-label="Hapus '+it.n+'">'+bin+'Hapus</button>'
-      + '<button data-dup aria-label="Salin '+it.n+'">'+copy+'Salin</button>'
-      + '</div></article>';
+(function () {
+  var W = window.WARUNG, APP = window.APP, esc = W.esc, $ = function (id) { return document.getElementById(id); };
+  var tab = 'menu', dlg = $('ubah');
+  function saklar(x, jenis) { return '<button type="button" class="stok" role="switch" aria-checked="' + x.stok + '" data-stok="' + jenis + '" data-id="' + esc(x.id) + '" aria-label="Stok ' + esc(x.nama) + '"><i></i>' + (x.stok ? 'Tersedia' : 'Habis') + '</button>'; }
+  function tombol(x, jenis, kelas) { return '<button type="button" class="' + kelas + '" data-ubah="' + jenis + '" data-id="' + esc(x.id) + '" aria-label="Ubah ' + esc(x.nama) + '">' + IKON('ubah') + 'Ubah</button><button type="button" class="' + kelas + ' del bahaya" data-hapus="' + jenis + '" data-id="' + esc(x.id) + '" aria-label="Hapus ' + esc(x.nama) + '">' + IKON('hapus') + 'Hapus</button>'; }
+  var tampilMenu = PILIH.katalog({ host: $('grid'), chips: $('chips'), cari: $('cariMenu'), kartu: function (m) {
+    return '<article class="food-card' + (m.stok ? '' : ' habis') + '"><a href="food-detail.html?id=' + esc(m.id) + '" tabindex="-1" aria-hidden="true">' + W.piring(m.id) + '</a><h3><a href="food-detail.html?id=' + esc(m.id) + '">' + esc(m.nama) + '</a></h3><div class="harga">' + W.rp(m.harga) + '</div>' + saklar(m, 'menu') + '<div class="acts">' + tombol(m, 'menu', '').replace(' del bahaya', 'del') + '</div></article>';
+  } });
+  function tampilOpsi() {
+    $('isiOpsi').innerHTML = W.db.opsi.map(function (o) { return '<tr><td><b>' + esc(o.nama) + '</b>' + (o.contoh ? ' <span class="pill p-mute">Contoh</span>' : '') + '<small class="hp-info">' + esc(o.kelompok) + '</small></td><td>' + esc(o.kelompok) + '</td><td>' + W.BERLAKU[o.berlaku] + '</td><td class="num" style="white-space:nowrap">' + (o.harga ? '+' + W.rp(o.harga) : 'Gratis') + '</td><td>' + saklar(o, 'opsi') + '</td><td style="white-space:nowrap">' + tombol(o, 'opsi', 'btn ghost') + '</td></tr>'; }).join('') || '<tr><td colspan="6"><div class="kosong">' + IKON('kosong') + '<b>Belum ada opsi</b>Tambahkan opsi seperti ganti nasi atau tambah lauk.</div></td></tr>';
   }
-  grid.innerHTML = items.map(card).join('');
-  document.getElementById('fSearch').addEventListener('input', function(e){
-    var v = e.target.value.toLowerCase();
-    grid.querySelectorAll('.food-card').forEach(function(c){ c.hidden = c.dataset.name.indexOf(v) < 0; });
+  function segar() { W.simpan(); tampilMenu(); tampilOpsi(); }
+  function pilihan(l, v) { return l.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + x[1] + '</option>'; }).join(''); }
+  function formulir(jenis, x) {
+    var menu = jenis === 'menu', baru = !x; x = x || { nama: '', ket: '', harga: '', kategori: 'nasi', kelompok: 'Tambah lauk', berlaku: 'nasi-mie' };
+    var judul = (baru ? 'Tambah ' : 'Ubah ') + (menu ? 'menu' : 'opsi');
+    dlg.setAttribute('aria-label', judul);
+    dlg.innerHTML = '<form novalidate><div class="kepala"><div class="grow"><h2>' + judul + '</h2></div><button type="button" class="tutup" aria-label="Tutup">' + IKON('tutup') + '</button></div><div class="isi"><div class="field"><label for="mNama">Nama</label><input id="mNama" maxlength="50" value="' + esc(x.nama) + '"></div><div class="field"><label for="mHarga">Harga' + (menu ? '' : ' tambahan') + '</label><input id="mHarga" type="number" min="0" step="500" inputmode="numeric" value="' + x.harga + '"></div>' +
+      (menu ? '<div class="field"><label for="mKat">Kategori</label><select id="mKat">' + pilihan(W.KATEGORI.map(function (k) { return [k.id, k.nama]; }), x.kategori) + '</select></div><div class="field"><label for="mKet">Keterangan singkat</label><input id="mKet" maxlength="80" value="' + esc(x.ket) + '"></div><label class="pasti"><input type="checkbox" id="mPutih"' + (x.nasiPutih ? ' checked' : '') + '><span>Memakai nasi putih, jadi bisa ganti nasi</span></label>' :
+        '<div class="field"><label for="mKel">Kelompok</label><select id="mKel">' + pilihan(W.KELOMPOK.map(function (k) { return [k, k]; }), x.kelompok) + '</select></div><div class="field"><label for="mUntuk">Berlaku untuk</label><select id="mUntuk">' + pilihan(Object.keys(W.BERLAKU).map(function (k) { return [k, W.BERLAKU[k]]; }), x.berlaku) + '</select></div>') +
+      '<p class="galat" role="alert" hidden></p></div><div class="kaki"><button class="btn pri" type="submit">Simpan</button></div></form>';
+    dlg.querySelector('.tutup').onclick = function () { dlg.close(); };
+    dlg.querySelector('form').onsubmit = function (e) {
+      e.preventDefault();
+      var l = W.db[jenis], nama = $('mNama').value.trim(), h = $('mHarga').value, harga = Number(h), g = dlg.querySelector('.galat'), kel = menu ? '' : $('mKel').value;
+      var kembar = l.some(function (y) { return y !== x && y.nama.toLowerCase() === nama.toLowerCase() && (menu || y.kelompok === kel); });
+      var salah = !nama ? 'Isi nama dulu.' : kembar ? 'Nama ini sudah ada di daftar.' : h === '' || !(harga >= 0) || (menu && harga === 0) || harga % 1 ? 'Isi harga dengan angka yang benar.' : '';
+      g.textContent = salah; g.hidden = !salah; if (salah) return;
+      x.nama = nama; x.harga = harga;
+      if (menu) { x.kategori = $('mKat').value; x.ket = $('mKet').value.trim(); x.nasiPutih = $('mPutih').checked; } else { x.kelompok = kel; x.berlaku = $('mUntuk').value; }
+      if (baru) { x.id = jenis + '-' + Date.now(); x.stok = true; if (menu) x.foto = ''; l.push(x); }
+      dlg.close(); segar(); APP.toast(x.nama + ' disimpan');
+    };
+    dlg.showModal(); $('mNama').focus();
+  }
+  function hapus(jenis, x) {
+    dlg.setAttribute('aria-label', 'Hapus ' + x.nama);
+    dlg.innerHTML = '<form method="dialog"><div class="kepala"><div class="grow"><h2>Hapus ' + esc(x.nama) + '?</h2><p>Pesanan dan nota lama tidak berubah. Kalau hanya habis, matikan stoknya saja.</p></div></div><div class="kaki"><button class="btn" value="">Batal</button><button class="btn bahaya" value="ya">Hapus</button></div></form>';
+    dlg.querySelector('[value=ya]').onclick = function () { W.db[jenis].splice(W.db[jenis].indexOf(x), 1); segar(); APP.toast(x.nama + ' dihapus', 'hapus'); };
+    dlg.showModal();
+  }
+  document.querySelector('main').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || dlg.contains(b)) return;
+    var d = b.dataset, jenis = d.stok || d.ubah || d.hapus, x = jenis && (jenis === 'menu' ? W.menu(d.id) : W.opsi(d.id));
+    if (d.stok) { x.stok = !x.stok; segar(); APP.toast(x.nama + (x.stok ? ' bisa dipesan lagi' : ' ditandai habis'), x.stok ? 'cek' : 'tunggu'); var s = document.querySelector('[data-stok="' + jenis + '"][data-id="' + d.id + '"]'); if (s) s.focus(); }
+    else if (d.ubah) formulir(jenis, x);
+    else if (d.hapus) hapus(jenis, x);
+    else if (d.tab) {
+      tab = d.tab; document.querySelectorAll('[data-tab]').forEach(function (t) { t.classList.toggle('on', t === b); t.setAttribute('aria-pressed', t === b); });
+      $('tabMenu').hidden = $('alat').hidden = tab !== 'menu'; $('tabOpsi').hidden = tab !== 'opsi'; $('tambah').lastElementChild.textContent = 'Tambah ' + tab; window.dispatchEvent(new Event('resize'));
+    } else if (d.v !== undefined) { $('grid').className = 'food-grid ' + d.v; document.querySelectorAll('[data-v]').forEach(function (t) { t.classList.toggle('on', t === b); }); }
   });
-  document.querySelectorAll('.viewtoggle button').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.viewtoggle button').forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      grid.classList.toggle('list', b.dataset.view === 'list');
-    });
-  });
-  grid.addEventListener('click', function(e){
-    var del = e.target.closest('[data-del]'), dup = e.target.closest('[data-dup]');
-    if(del){
-      var c = del.closest('.food-card');
-      if(confirm('Hapus ' + c.querySelector('h3').textContent + ' dari tampilan demo?')) c.remove();
-    }
-    if(dup){
-      var c2 = dup.closest('.food-card');
-      if(c2){ var clone = c2.cloneNode(true); clone.querySelector('h3').textContent += ' (salinan)'; c2.after(clone); }
-    }
-  });
+  $('tambah').addEventListener('click', function () { formulir(tab); });
+  tampilOpsi();
+  var minta = new URLSearchParams(location.search).get('ubah'); if (minta && W.menu(minta)) formulir('menu', W.menu(minta));
 })();
 </script>
 </body>

@@ -1,107 +1,261 @@
-// Data contoh Warung Salem untuk halaman detail dan nota.
-// Satu sumber supaya angka di daftar, detail, dan nota tidak berbeda.
-(function(){
-  var nf = new Intl.NumberFormat('id-ID');
-  function rp(n){ return 'Rp ' + nf.format(Math.max(0, Math.round(Number(n) || 0))); }
-  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function pillClass(s){
-    return s === 'Lunas' || s === 'Selesai' ? 'p-good'
-      : s === 'Belum' ? 'p-warn'
-      : s === 'Diproses' ? 'p-info'
-      : s === 'Batal' ? 'p-bad' : 'p-mute';
-  }
+// Satu sumber data untuk semua halaman Warung Salem (admin dan pelanggan).
+// Menu, harga, dan foto: warungsalem.web.id, diambil 12 Desember 2026.
+// Pesanan contoh dibuat otomatis untuk 60 hari terakhir. Nama pelanggan fiktif. Tidak ada data asli.
+// Opsi bertanda contoh:true belum dikonfirmasi pemilik.
+(function () {
+  var KUNCI = 'ws_data_4';
+  var WA_WARUNG = '6282325555586';
 
-  var demo = [
-    {id:'#WS-1042', tanggal:'10 Des 2026', waktu:'11.42', kanal:'Situs', cara:'Antar', jenis:'Reguler',
-     pelanggan:'Anisa', statusPesanan:'Selesai', statusBayar:'Lunas', metode:'Tunai', dibayar:70000, ongkir:5000,
-     items:[
-       {nama:'Nasi Tutug Oncom Ayam', qty:2, harga:14000, catatan:'Pedas level 2'},
-       {nama:'Magelangan', qty:2, harga:12000, catatan:'Tanpa sayur'},
-       {nama:'Roti Bakar Sandwich', qty:1, harga:11000, catatan:'Dipanggang setengah'}
-     ]},
-    {id:'#WS-1041', tanggal:'10 Des 2026', waktu:'11.30', kanal:'WhatsApp', cara:'Bawa pulang', jenis:'Reguler',
-     pelanggan:'Rizki', statusPesanan:'Diproses', statusBayar:'Belum', metode:'Tunai', dibayar:0, ongkir:0,
-     items:[
-       {nama:'Nasi Tutug Oncom Ayam', qty:2, harga:14000, catatan:'Pedas level 2'},
-       {nama:'Es Teh Jumbo', qty:1, harga:4000, catatan:'Es sedikit'}
-     ]},
-    {id:'#WS-1040', tanggal:'10 Des 2026', waktu:'11.15', kanal:'Langsung', cara:'Makan di tempat', jenis:'Reguler',
-     pelanggan:'Umum', statusPesanan:'Selesai', statusBayar:'Lunas', metode:'Tunai', dibayar:25000, ongkir:0,
-     items:[
-       {nama:'Magelangan', qty:2, harga:12000, catatan:'Pedas sedang'}
-     ]},
-    {id:'#WS-1039', tanggal:'10 Des 2026', waktu:'10.58', kanal:'Situs', cara:'Antar', jenis:'Reguler',
-     pelanggan:'Dina', statusPesanan:'Baru', statusBayar:'Belum', metode:'Tunai', dibayar:0, ongkir:5000,
-     items:[
-       {nama:'Nasi Ayam Chilli Padi', qty:2, harga:15000, catatan:'Pedas level 3'},
-       {nama:'Es Milo', qty:2, harga:5000, catatan:'Es sedikit'}
-     ]},
-    {id:'#WS-1038', tanggal:'10 Des 2026', waktu:'10.40', kanal:'WhatsApp', cara:'Antar', jenis:'Reguler',
-     pelanggan:'Budi', statusPesanan:'Diproses', statusBayar:'Lunas', metode:'QRIS', dibayar:51000, ongkir:5000,
-     items:[
-       {nama:'Magelangan', qty:2, harga:12000, catatan:'Tanpa sayur'},
-       {nama:'Roti Bakar Sandwich', qty:2, harga:11000, catatan:'Dipanggang'}
-     ]},
-    {id:'#WS-1037', tanggal:'10 Des 2026', waktu:'10.22', kanal:'Langsung', cara:'Bawa pulang', jenis:'Reguler',
-     pelanggan:'Umum', statusPesanan:'Selesai', statusBayar:'Lunas', metode:'Tunai', dibayar:20000, ongkir:0,
-     items:[
-       {nama:'Nasi Tutug Oncom Ayam', qty:1, harga:14000, catatan:'Pedas level 1'},
-       {nama:'Es Teh Jumbo', qty:1, harga:4000, catatan:'Es sedikit'}
-     ]},
-    {id:'#WS-1036', tanggal:'10 Des 2026', waktu:'10.12', kanal:'Situs', cara:'Antar', jenis:'Reguler',
-     pelanggan:'Anisa', statusPesanan:'Selesai', statusBayar:'Belum', metode:'Transfer', dibayar:0, ongkir:5000,
-     items:[
-       {nama:'Magelangan', qty:2, harga:12000, catatan:'Tanpa sayur'},
-       {nama:'Mie Nyemek', qty:1, harga:12000, catatan:'Pedas level 2'},
-       {nama:'Es Milo', qty:2, harga:5000, catatan:'Es sedikit'}
-     ]},
-    {id:'#WS-1035', tanggal:'10 Des 2026', waktu:'10.05', kanal:'Langsung', cara:'Makan di tempat', jenis:'Reguler',
-     pelanggan:'Sari', statusPesanan:'Baru', statusBayar:'Belum', metode:'Tunai', dibayar:0, ongkir:0,
-     items:[
-       {nama:'Nasi Tutug Oncom Ayam', qty:1, harga:14000, catatan:'Pedas level 2'},
-       {nama:'Magelangan', qty:1, harga:12000, catatan:'Tanpa sayur'},
-       {nama:'Es Teh Jumbo', qty:1, harga:4000, catatan:'Es sedikit'}
-     ]},
-    {id:'#WS-1034', tanggal:'10 Des 2026', waktu:'09.55', kanal:'WhatsApp', cara:'Bawa pulang', jenis:'Reguler',
-     pelanggan:'Fajar', statusPesanan:'Diproses', statusBayar:'Belum', metode:'Tunai', dibayar:0, ongkir:0,
-     items:[
-       {nama:'Magelangan', qty:2, harga:12000, catatan:'Tanpa sayur'},
-       {nama:'Es Teh Jumbo', qty:1, harga:4000, catatan:'Es sedikit'}
-     ]}
+  var MENU_AWAL = [
+    {"id": "nasi-tutug-oncom-ayam", "nama": "Nasi Tutug Oncom Ayam", "ket": "Nasi tutug oncom khas Sunda dengan ayam goreng", "harga": 14000, "kategori": "nasi", "foto": "nasi-tutug-oncom-ayam.jpg", "favorit": true, "stok": true},
+    {"id": "magelangan", "nama": "Magelangan", "ket": "Nasi goreng campur mie khas Magelang", "harga": 12000, "kategori": "nasi", "foto": "magelangan.jpg", "favorit": true, "stok": true},
+    {"id": "roti-bakar-sandwich", "nama": "Roti Bakar Sandwich", "ket": "Roti bakar isi lengkap ala sandwich", "harga": 11000, "kategori": "roti", "foto": "roti-bakar-sandwich.jpg", "favorit": true, "stok": true},
+    {"id": "mie-nyemek", "nama": "Mie Nyemek", "ket": "Mie kuah kental bumbu Jawa nyemek", "harga": 12000, "kategori": "mie", "foto": "mie-nyemek.jpg", "favorit": true, "stok": true},
+    {"id": "es-milo", "nama": "Es Milo", "ket": "Minuman coklat Milo dingin segar", "harga": 5000, "kategori": "minuman", "foto": "es-milo.jpg", "favorit": true, "stok": true},
+    {"id": "nasi-tutug-oncom-telur", "nama": "Nasi Tutug Oncom Telur", "ket": "Nasi tutug oncom dengan telur goreng/dadar", "harga": 11000, "kategori": "nasi", "foto": "nasi-tutug-oncom-telur.jpg", "stok": true},
+    {"id": "nasi-goreng", "nama": "Nasi Goreng", "ket": "Nasi goreng bumbu racikan khas Warung Salem", "harga": 11000, "kategori": "nasi", "foto": "nasi-goreng.jpg", "stok": true},
+    {"id": "nasi-ayam-chilli-padi", "nama": "Nasi Ayam Chilli Padi", "ket": "Ayam goreng sambal chilli padi super pedas", "harga": 13000, "kategori": "nasi", "foto": "nasi-ayam-chilli-padi.jpg", "pedas": true, "nasiPutih": true, "stok": true},
+    {"id": "nasi-ayam-penyet-cabe-ijo", "nama": "Nasi Ayam Penyet Cabe Ijo", "ket": "Ayam penyet sambal cabe ijo khas", "harga": 13000, "kategori": "nasi", "foto": "nasi-ayam-penyet-cabe-ijo.jpg", "pedas": true, "nasiPutih": true, "stok": true},
+    {"id": "nasi-kangkung-ayam-sambal-merah", "nama": "Nasi Kangkung Ayam Sambal Merah", "ket": "Nasi kangkung dengan ayam dan sambal merah nampol", "harga": 15000, "kategori": "nasi", "foto": "", "nasiPutih": true, "stok": true},
+    {"id": "nasi-chicken-bbq", "nama": "Nasi Chicken BBQ", "ket": "Ayam bakar BBQ sauce dengan nasi hangat", "harga": 14000, "kategori": "nasi", "foto": "", "nasiPutih": true, "stok": true},
+    {"id": "nasi-chicken-teriyaki", "nama": "Nasi Chicken Teriyaki", "ket": "Ayam teriyaki manis gurih ala Jepang", "harga": 14000, "kategori": "nasi", "foto": "nasi-chicken-teriyaki.jpg", "nasiPutih": true, "stok": true},
+    {"id": "nasi-ayam-asam-manis", "nama": "Nasi Ayam Asam Manis", "ket": "Ayam crispy saus asam manis segar", "harga": 14000, "kategori": "nasi", "foto": "", "nasiPutih": true, "stok": true},
+    {"id": "nasi-ayam-suwir", "nama": "Nasi Ayam Suwir", "ket": "Ayam suwir bumbu meresap dengan nasi hangat", "harga": 11000, "kategori": "nasi", "foto": "nasi-ayam-suwir.jpg", "nasiPutih": true, "stok": false},
+    {"id": "nasi-nugget-sambal-matah", "nama": "Nasi Nugget Sambal Matah", "ket": "Nugget crispy dengan sambal matah Bali segar", "harga": 11000, "kategori": "nasi", "foto": "nasi-nugget-sambal-matah.jpg", "nasiPutih": true, "stok": true},
+    {"id": "nasi-orak-arik", "nama": "Nasi Orak Arik", "ket": "Nasi orak-arik telur sayur sederhana", "harga": 10000, "kategori": "nasi", "foto": "", "nasiPutih": true, "stok": true},
+    {"id": "nasi-omelet", "nama": "Nasi Omelet", "ket": "Omelet telur tebal dengan nasi hangat", "harga": 12000, "kategori": "nasi", "foto": "", "nasiPutih": true, "stok": true},
+    {"id": "nasi-bejek-kulit-krispy", "nama": "Nasi Bejek Kulit Krispy", "ket": "Nasi hangat dengan bejekan kulit ayam super krispy", "harga": 12000, "kategori": "nasi", "foto": "nasi-bejek-kulit-krispy.jpg", "nasiPutih": true, "stok": true},
+    {"id": "mie-dok-dok", "nama": "Mie Dok-Dok", "ket": "Mie goreng pedas khas gerobakan", "harga": 12000, "kategori": "mie", "foto": "mie-dok-dok.jpg", "pedas": true, "stok": true},
+    {"id": "mie-tek-tek", "nama": "Mie Tek Tek", "ket": "Mie goreng ala tek-tek abang gerobak", "harga": 12000, "kategori": "mie", "foto": "mie-tek-tek.jpg", "stok": true},
+    {"id": "mie-rebus-telur", "nama": "Mie Rebus Telur", "ket": "Mie rebus kuah dengan telur rebus", "harga": 10000, "kategori": "mie", "foto": "mie-rebus-telur.jpg", "stok": true},
+    {"id": "mie-goreng-telur", "nama": "Mie Goreng Telur", "ket": "Mie goreng klasik dengan telur ceplok", "harga": 10000, "kategori": "mie", "foto": "mie-goreng-telur.jpg", "stok": true},
+    {"id": "mie-setan", "nama": "Mie Setan", "ket": "Mie super pedas level setan", "harga": 11000, "kategori": "mie", "foto": "mie-setan.jpg", "pedas": true, "stok": true},
+    {"id": "lumpia-beef", "nama": "Lumpia Beef", "ket": "Lumpia isi daging sapi crispy", "harga": 11000, "kategori": "roti", "foto": "lumpia-beef.jpg", "stok": true},
+    {"id": "roti-bakar-coklat", "nama": "Roti Bakar Coklat", "ket": "Roti bakar manis coklat crunchy", "harga": 11000, "kategori": "roti", "foto": "roti-bakar-coklat.jpg", "stok": true},
+    {"id": "roti-bakar-matcha", "nama": "Roti Bakar Matcha", "ket": "Roti bakar manis rasa matcha", "harga": 11000, "kategori": "roti", "foto": "roti-bakar-matcha.jpg", "stok": true},
+    {"id": "roti-bakar-strawberry", "nama": "Roti Bakar Strawberry", "ket": "Roti bakar selai strawberry", "harga": 11000, "kategori": "roti", "foto": "roti-bakar-strawberry.jpg", "stok": true},
+    {"id": "es-teh", "nama": "Es Teh Jumbo", "ket": "Teh manis dingin segar porsi jumbo", "harga": 3000, "kategori": "minuman", "foto": "es-teh.jpg", "stok": true},
+    {"id": "es-nutrisari", "nama": "Es Nutrisari", "ket": "Es jeruk Nutrisari segar", "harga": 5000, "kategori": "minuman", "foto": "es-nutrisari.jpg", "stok": true},
+    {"id": "es-goodday", "nama": "Es Good Day", "ket": "Kopi Good Day dingin", "harga": 5000, "kategori": "minuman", "foto": "es-goodday.jpg", "stok": false}
   ];
+  // berlaku: 'nasi-putih' = nasi dengan nasi putih, 'nasi-mie', 'roti', 'minuman', 'semua'
+  var OPSI_AWAL = [
+    { id: 'pedas-0', kelompok: 'Tingkat pedas', nama: 'Tidak pedas', harga: 0, berlaku: 'nasi-mie', stok: true },
+    { id: 'pedas-1', kelompok: 'Tingkat pedas', nama: 'Pedas level 1', harga: 0, berlaku: 'nasi-mie', stok: true, contoh: true },
+    { id: 'pedas-2', kelompok: 'Tingkat pedas', nama: 'Pedas level 2', harga: 0, berlaku: 'nasi-mie', stok: true, contoh: true },
+    { id: 'pedas-setan', kelompok: 'Tingkat pedas', nama: 'Pedas setan', harga: 0, berlaku: 'nasi-mie', stok: true },
+    { id: 'nasi-tutug', kelompok: 'Ganti nasi', nama: 'Nasi tutug oncom', harga: 3000, berlaku: 'nasi-putih', stok: true, contoh: true },
+    { id: 'lauk-telur', kelompok: 'Tambah lauk', nama: 'Telur', harga: 3000, berlaku: 'nasi-mie', stok: true, contoh: true },
+    { id: 'lauk-ayam', kelompok: 'Tambah lauk', nama: 'Ayam', harga: 6000, berlaku: 'nasi-mie', stok: true, contoh: true },
+    { id: 'keju', kelompok: 'Tambahan', nama: 'Extra keju', harga: 3000, berlaku: 'roti', stok: true }
+  ];
+  var KATEGORI = [
+    { id: 'nasi', nama: 'Nasi' }, { id: 'mie', nama: 'Mie' },
+    { id: 'roti', nama: 'Roti dan snack' }, { id: 'minuman', nama: 'Minuman' }
+  ];
+  var KELOMPOK = ['Tingkat pedas', 'Ganti nasi', 'Tambah lauk', 'Tambahan'];
+  var BERLAKU = { 'nasi-mie': 'Semua nasi dan mie', 'nasi-putih': 'Menu dengan nasi putih', roti: 'Roti bakar', minuman: 'Minuman', semua: 'Semua menu' };
+  var KANAL = { website: 'Website', whatsapp: 'WhatsApp', di_tempat: 'Di tempat' };
+  var METODE = { tunai: 'Tunai', qris: 'QRIS', transfer: 'Transfer' };
 
-  function saved(){
-    try { return JSON.parse(localStorage.getItem('ws_orders') || '[]'); } catch(e){ return []; }
+  /* ---------- format ---------- */
+  var nf = new Intl.NumberFormat('id-ID');
+  var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  var HARI = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  function dua(n) { return String(n).padStart(2, '0'); }
+  function rp(n) { n = Math.round(Number(n) || 0); return (n < 0 ? '-' : '') + 'Rp\u00a0' + nf.format(Math.abs(n)); }
+  function kunciTgl(d) { d = new Date(d); return d.getFullYear() + '-' + dua(d.getMonth() + 1) + '-' + dua(d.getDate()); }
+  function jam(d) { d = new Date(d); return dua(d.getHours()) + '.' + dua(d.getMinutes()); }
+  function tgl(d) { d = new Date(d); return d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear(); }
+  function geser(hari) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + hari); return d; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
+  // Sebelum jam 4 pagi, hari terakhir yang punya pesanan contoh adalah kemarin.
+  function hariContoh() { return geser(new Date().getHours() < 4 ? -1 : 0); }
+  function salin(x) { return JSON.parse(JSON.stringify(x)); }
 
-  function normalize(o){
-    var items = o.items;
-    if(!Array.isArray(items) || !items.length){
-      var m = /Rp\s*([\d.]+)/.exec(o.menu || '');
-      var harga = m ? Number(m[1].replace(/\./g, '')) : 0;
-      var qty = Number(o.qty || 1);
-      items = [{nama:String(o.menu || 'Pesanan').split('·')[0].trim(), qty:qty, harga:harga, catatan:o.catatan || ''}];
-      o.items = items;
+  /* ---------- simpan dan baca ---------- */
+  var db;
+  function muat() {
+    try { db = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { db = null; }
+    if (!db || !db.menu) { db = { menu: salin(MENU_AWAL), opsi: salin(OPSI_AWAL), keranjang: [], pesanan: [], contohTgl: '' }; }
+    // Pesanan contoh mengikuti tanggal hari ini. Pesanan yang dibuat sendiri tetap disimpan.
+    var akhir = kunciTgl(hariContoh());
+    if (db.contohTgl !== akhir) {
+      db.pesanan = contohPesanan().concat(db.pesanan.filter(function (p) { return !p.contoh; }));
+      db.contohTgl = akhir;
+      simpan();
     }
-    var sub = items.reduce(function(a,b){ return a + Number(b.harga || 0) * Number(b.qty || 0); }, 0);
-    o.subtotal = sub;
-    o.ongkir = Number(o.ongkir || 0);
-    if(o.total == null || isNaN(Number(o.total))) o.total = sub + o.ongkir;
-    o.total = Number(o.total);
-    o.dibayar = Number(o.dibayar || 0);
-    o.kembalian = o.dibayar >= o.total ? o.dibayar - o.total : 0;
-    o.pelanggan = o.pelanggan || 'Umum';
-    o.tanggal = o.tanggal || '10 Des 2026';
-    return o;
+    return db;
+  }
+  function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(db)); return true; } catch (e) { return false; } }
+  function reset() { try { localStorage.removeItem(KUNCI); } catch (e) { } db = null; muat(); }
+
+  /* ---------- menu dan opsi ---------- */
+  function menu(id) { return db.menu.filter(function (m) { return m.id === id; })[0]; }
+  function opsi(id) { return db.opsi.filter(function (o) { return o.id === id; })[0]; }
+  function opsiUntuk(m) {
+    return db.opsi.filter(function (o) {
+      return o.berlaku === 'semua' || (o.berlaku === 'nasi-mie' && (m.kategori === 'nasi' || m.kategori === 'mie')) ||
+        (o.berlaku === 'nasi-putih' && m.nasiPutih) || (o.berlaku === 'roti' && /^roti/i.test(m.nama)) || (o.berlaku === 'minuman' && m.kategori === 'minuman');
+    });
+  }
+  // Harga satuan = harga menu + opsi + penyesuaian, sama dengan DETAIL_PESANAN di laporan.
+  function satuan(b) {
+    var m = menu(b.menu);
+    return (m ? m.harga : 0) + b.opsi.reduce(function (t, id) { var o = opsi(id); return t + (o ? o.harga : 0); }, 0) + (b.penyesuaian || 0);
+  }
+  function subtotal(b) { return satuan(b) * b.jumlah; }
+  function total(l) { return l.reduce(function (t, b) { return t + subtotal(b); }, 0); }
+  function banyak(l) { return l.reduce(function (t, b) { return t + b.jumlah; }, 0); }
+  function namaOpsi(o) { return o.kelompok === 'Tambah lauk' ? 'Tambah ' + o.nama.toLowerCase() : o.kelompok === 'Ganti nasi' ? 'Ganti ' + o.nama.toLowerCase() : o.nama; }
+  function rincian(b) {
+    var r = b.opsi.map(function (id) { var o = opsi(id); return o ? namaOpsi(o) : ''; }).filter(Boolean);
+    if (b.catatan) r.push(b.catatan);
+    return r.join(', ');
+  }
+  function tambah(l, b) {
+    var kunci = function (x) { return [x.menu, x.opsi.slice().sort().join('+'), x.catatan, x.penyesuaian || 0].join('|'); };
+    var ada = l.filter(function (x) { return kunci(x) === kunci(b); })[0];
+    if (ada) ada.jumlah += b.jumlah; else l.push(b);
+  }
+  function habis(l) {
+    var nama = [];
+    l.forEach(function (b) {
+      var m = menu(b.menu);
+      if (!m) nama.push(b.nama || 'Menu yang dihapus'); else if (!m.stok) nama.push(m.nama);
+      b.opsi.forEach(function (id) { var o = opsi(id); if (o && !o.stok) nama.push(namaOpsi(o)); });
+    });
+    return nama.filter(function (n, i) { return nama.indexOf(n) === i; });
   }
 
-  function find(id){
-    var list = saved();
-    for(var i=0;i<list.length;i++){ if(list[i].id === id) return normalize(list[i]); }
-    for(var j=0;j<demo.length;j++){ if(demo[j].id === id) return normalize(demo[j]); }
-    return null;
+  /* ---------- pesanan, pembayaran, transaksi ---------- */
+  function bekukan(b) { // harga saat dipesan disimpan supaya nota lama tidak ikut berubah
+    return { menu: b.menu, nama: menu(b.menu).nama, jumlah: b.jumlah, opsi: b.opsi.slice(), harga: menu(b.menu).harga,
+      satuan: satuan(b), penyesuaian: b.penyesuaian || 0, rincian: rincian(b), subtotal: subtotal(b) };
+  }
+  function buatPesanan(p) {
+    var id = db.pesanan.reduce(function (a, x) { return Math.max(a, x.id); }, 1000) + 1;
+    var baris = p.baris.map(bekukan);
+    db.pesanan.push({ id: id, kanal: p.kanal, nama: p.nama, wa: p.wa || '', waktu: new Date().toISOString(), baris: baris,
+      total: baris.reduce(function (t, b) { return t + b.subtotal; }, 0), bayar: { metode: p.metode || '', status: 'menunggu' } });
+    return simpan() ? id : 0;
+  }
+  function pesanan(id) { return db.pesanan.filter(function (p) { return p.id === Number(id); })[0]; }
+  function nomorNota(p, d) { return kunciTgl(d).replace(/-/g, '') + '-' + p.id; } // tanggal bayar + nomor pesanan, jadi selalu unik
+  function terimaBayar(id, metode, uang) {
+    var p = pesanan(id), w = new Date();
+    if (!p || p.transaksi) return false;
+    if (metode === 'tunai' && !(uang >= p.total)) return false;
+    var nota = nomorNota(p, w);
+    p.bayar = { metode: metode, status: 'valid', uang: metode === 'tunai' ? uang : null, kembalian: metode === 'tunai' ? uang - p.total : null, waktu: w.toISOString() };
+    p.transaksi = { nota: nota, waktu: w.toISOString() };
+    return simpan();
+  }
+  function urut() { return db.pesanan.slice().sort(function (a, b) { return a.waktu < b.waktu ? 1 : a.waktu > b.waktu ? -1 : b.id - a.id; }); }
+  function pesananTgl(k) { return urut().filter(function (p) { return kunciTgl(p.waktu) === k; }); }
+  function transaksiTgl(k) { return urut().filter(function (p) { return p.transaksi && kunciTgl(p.transaksi.waktu) === k; }); }
+  function hariAktif() { var l = db.pesanan.map(function (p) { return kunciTgl(p.waktu); }).sort(); return l[l.length - 1] || kunciTgl(new Date()); }
+  function jumlahkan(l) { return l.reduce(function (t, p) { return t + p.total; }, 0); }
+  function menunggu() { return urut().filter(function (p) { return !p.transaksi; }); }
+
+  /* ---------- hitungan untuk analitik ---------- */
+  function rentang(akhir, n) { // n tanggal berurutan yang berakhir di tanggal akhir
+    var l = []; for (var i = n - 1; i >= 0; i--) { var d = new Date(akhir + 'T12:00:00'); d.setDate(d.getDate() - i); l.push(kunciTgl(d)); } return l;
+  }
+  function perTgl() { // { tanggal: { pesanan: [], total } }, total hanya dari transaksi valid
+    var h = {}; function isi(k) { return h[k] || (h[k] = { pesanan: [], transaksi: [], total: 0 }); }
+    db.pesanan.forEach(function (p) { isi(kunciTgl(p.waktu)).pesanan.push(p); if (p.transaksi) { var x = isi(kunciTgl(p.transaksi.waktu)); x.transaksi.push(p); x.total += p.total; } });
+    return h;
+  }
+  function terjual(l) { // porsi dan nilai per menu dari daftar transaksi
+    var h = {}; l.forEach(function (p) { p.baris.forEach(function (b) { var x = h[b.menu] || (h[b.menu] = { id: b.menu, nama: b.nama, harga: b.harga, porsi: 0, nilai: 0 }); x.porsi += b.jumlah; x.nilai += b.subtotal; }); });
+    return Object.keys(h).map(function (k) { return h[k]; }).sort(function (a, b) { return b.porsi - a.porsi || b.nilai - a.nilai; });
+  }
+  function pelanggan() { // digabung per nomor WhatsApp, atau per nama kalau nomornya kosong
+    var h = {}; urut().forEach(function (p) {
+      var k = p.wa ? 'wa' + waNomor(p.wa) : 'nama' + p.nama.trim().toLowerCase();
+      var x = h[k] || (h[k] = { nama: p.nama, wa: p.wa, pesanan: 0, belanja: 0, terakhir: p.waktu, daftar: [] });
+      x.pesanan++; if (p.transaksi) x.belanja += p.total; x.daftar.push(p);
+    });
+    return Object.keys(h).map(function (k) { var x = h[k], m = terjual(x.daftar)[0]; x.favorit = m ? m.nama : ''; return x; });
+  }
+  function rb(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',').replace(',0', '') + ' jt' : Math.round(n / 1000) + ' rb'; }
+
+  /* ---------- pesanan contoh, 60 hari ---------- */
+  function contohPesanan() {
+    var s = 20261213, acak = function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+    var ambil = function (l) { return l[Math.floor(acak() * l.length)]; };
+    var DEPAN = ['Raka', 'Laras', 'Bayu', 'Sinta', 'Yoga', 'Nia', 'Dimas', 'Fitri', 'Galih', 'Tari', 'Arif', 'Wulan', 'Hendra', 'Mira', 'Ilham', 'Putri', 'Seno', 'Vina'], AKHIR = ['A.', 'H.', 'K.', 'M.', 'P.', 'S.', 'W.'];
+    // Sebagian nama sering muncul lagi supaya ada pelanggan yang datang berulang.
+    var nama = function () { var i = Math.floor(Math.pow(acak(), 1.4) * 126); return DEPAN[i % 18] + ' ' + AKHIR[(i * 5 + Math.floor(i / 18) * 2) % 7]; };
+    var POP = ['nasi-tutug-oncom-ayam', 'nasi-tutug-oncom-ayam', 'nasi-tutug-oncom-ayam', 'magelangan', 'magelangan', 'mie-nyemek', 'mie-nyemek', 'nasi-ayam-chilli-padi', 'nasi-chicken-teriyaki', 'nasi-goreng', 'roti-bakar-sandwich', 'roti-bakar-coklat', 'mie-dok-dok', 'nasi-ayam-penyet-cabe-ijo'];
+    var MINUM = ['es-teh', 'es-teh', 'es-milo', 'es-nutrisari'];
+    // Jumlah tetap per urutan hari, jadi nomor pesanan contoh selalu sama.
+    var PER_HARI = []; for (var u = 0; u < 60; u++) PER_HARI.push([8, 10, 7, 11, 10, 14, 11][u % 7] + Math.floor(u / 15) + (u * 7 % 3));
+    var hasil = [], id = 1000, lama = db, kini = new Date();
+    db = { menu: MENU_AWAL, opsi: OPSI_AWAL, pesanan: hasil };
+    PER_HARI.forEach(function (n, h) {
+      var hariIni = h === PER_HARI.length - 1, waktu = [];
+      for (var i = 0; i < n; i++) waktu.push(600 + Math.floor(acak() * 600)); // 10.00 sampai 20.00
+      waktu.sort(function (a, b) { return a - b; });
+      var menitKini = kini.getHours() * 60 + kini.getMinutes();
+      if (hariIni && menitKini < 1205 && menitKini >= 240) { // belum malam: rapatkan ke jam sekarang supaya tidak ada pesanan dari masa depan
+        var mulai = Math.min(600, menitKini - 180), rentang = menitKini - 4 - mulai;
+        waktu = waktu.map(function (m) { return mulai + Math.round((m - 600) / 600 * rentang); });
+      }
+      waktu.forEach(function (m, i) {
+        var d = hariContoh(); d.setDate(d.getDate() + h - PER_HARI.length + 1); d.setHours(Math.floor(m / 60), m % 60, 0, 0);
+        var b = [{ menu: ambil(POP), jumlah: acak() < .25 ? 2 : 1, opsi: [], catatan: '', penyesuaian: 0 }];
+        if (acak() < .35) tambah(b, { menu: ambil(POP), jumlah: 1, opsi: [], catatan: '', penyesuaian: 0 });
+        if (acak() < .6) b.push({ menu: ambil(MINUM), jumlah: b[0].jumlah, opsi: [], catatan: '', penyesuaian: 0 });
+        var cocok = opsiUntuk(menu(b[0].menu)); if (cocok.length && acak() < .5) b[0].opsi = [ambil(cocok).id];
+        if (acak() < .15 && menu(b[0].menu).kategori !== 'roti') b[0].catatan = ambil(['Tanpa sayur', 'Sambal dipisah', 'Nasi setengah']);
+        var baris = b.map(bekukan), tot = baris.reduce(function (t, x) { return t + x.subtotal; }, 0), r = acak();
+        var kanal = r < .38 ? 'website' : r < .74 ? 'whatsapp' : 'di_tempat', r2 = acak(), metode = r2 < .46 ? 'tunai' : r2 < .84 ? 'qris' : 'transfer';
+        var p = { id: ++id, contoh: true, kanal: kanal, nama: nama(), wa: '', waktu: d.toISOString(), baris: baris, total: tot, bayar: { metode: kanal === 'website' ? metode : '', status: 'menunggu' } };
+        if (!(hariIni && i >= n - 3)) {
+          var w = new Date(d.getTime() + 3 * 60000), uang = Math.ceil(tot / 10000) * 10000;
+          p.bayar = { metode: metode, status: 'valid', uang: metode === 'tunai' ? uang : null, kembalian: metode === 'tunai' ? uang - tot : null, waktu: w.toISOString() };
+          p.transaksi = { nota: nomorNota(p, w), waktu: w.toISOString() };
+        }
+        hasil.push(p);
+      });
+    });
+    db = lama;
+    return hasil;
   }
 
-  window.WARUNG = {rp:rp, esc:esc, pillClass:pillClass, find:find, demo:demo};
+  /* ---------- nota dan tautan WhatsApp ---------- */
+  function no(p) { return '#WS-' + p.id; }
+  function waNomor(s) { s = String(s || '').replace(/\D/g, ''); return s.charAt(0) === '0' ? '62' + s.slice(1) : s; }
+  function waBenar(s) { return /^(\+?62|0)8\d{7,11}$/.test(String(s).replace(/[\s-]/g, '')); }
+  function tautanWa(nomor, teks) { return 'https://wa.me/' + waNomor(nomor) + '?text=' + encodeURIComponent(teks.replace(/\u00a0/g, ' ')); }
+  function teksBaris(p) {
+    return p.baris.map(function (b) { return b.jumlah + ' x ' + b.nama + (b.rincian ? ' (' + b.rincian + ')' : '') + ' = ' + rp(b.subtotal); }).join('\n');
+  }
+  function teksNota(p) {
+    return 'Nota Warung Salem\nNo. nota: ' + p.transaksi.nota + '\nTanggal: ' + tgl(p.transaksi.waktu) + ', ' + jam(p.transaksi.waktu) + '\nPemesan: ' + p.nama + '\n\n' + teksBaris(p) +
+      '\n\nTotal: ' + rp(p.total) + '\nMetode: ' + METODE[p.bayar.metode] + (p.bayar.metode === 'tunai' ? '\nUang diterima: ' + rp(p.bayar.uang) + '\nKembalian: ' + rp(p.bayar.kembalian) : '') + '\n\nTerima kasih.';
+  }
+  function teksKonfirmasi(p) {
+    return '[Uji prototype UAS, abaikan]\nHalo Warung Salem, saya ' + p.nama + ' mau konfirmasi pesanan ' + no(p) + '.\n\n' + teksBaris(p) + '\n\nTotal: ' + rp(p.total) + '\nMetode: ' + METODE[p.bayar.metode];
+  }
+
+  /* ---------- potongan tampilan bersama ---------- */
+  function foto(id) { var m = menu(id); return m && m.foto ? '<img src="assets/menu/' + esc(m.foto) + '" alt="" loading="lazy">' : IKON('menu'); }
+  function piring(id) { return '<div class="piring">' + foto(id) + '</div>'; }
+  function kanal(p) { return '<span class="kanal">' + IKON(p.kanal) + KANAL[p.kanal] + '</span>'; }
+  function pilBayar(p) { return p.transaksi ? '<span class="pill p-good">' + IKON('cek') + 'Lunas</span>' : '<span class="pill p-warn">' + IKON('tunggu') + 'Menunggu</span>'; }
+
+  muat();
+  window.WARUNG = {
+    get db() { return db; }, muat: muat, simpan: simpan, reset: reset, KATEGORI: KATEGORI, KELOMPOK: KELOMPOK, BERLAKU: BERLAKU, KANAL: KANAL, METODE: METODE, WA_WARUNG: WA_WARUNG, HARI: HARI,
+    rp: rp, esc: esc, jam: jam, tgl: tgl, kunciTgl: kunciTgl, geser: geser, menu: menu, opsi: opsi, opsiUntuk: opsiUntuk, satuan: satuan, subtotal: subtotal, total: total, banyak: banyak, rincian: rincian,
+    tambah: tambah, habis: habis, buatPesanan: buatPesanan, pesanan: pesanan, terimaBayar: terimaBayar, urut: urut, pesananTgl: pesananTgl, transaksiTgl: transaksiTgl, jumlahkan: jumlahkan, menunggu: menunggu, hariAktif: hariAktif,
+    rentang: rentang, perTgl: perTgl, terjual: terjual, pelanggan: pelanggan, rb: rb, piring: piring, kanal: kanal, BLN: BLN, no: no, waBenar: waBenar, tautanWa: tautanWa, teksNota: teksNota, teksKonfirmasi: teksKonfirmasi, foto: foto, pilBayar: pilBayar
+  };
 })();

@@ -5,48 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuk | Warung Salem</title>
 <meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
-<meta name="theme-color" content="#00B074">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300B074'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
+<meta name="theme-color" content="#183C7C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23183C7C'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23F2B61C'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=20261212e">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/app.css?v=20261213j">
 </head>
-<body data-app="warung-salem">
+<body>
 <main class="login-wrap">
+  <div class="login-foto">
+    <div class="logo">Warung Salem<i>.</i></div>
+    <div class="piring"><img src="assets/menu/nasi-tutug-oncom-ayam.jpg" alt="Nasi tutug oncom ayam"></div>
+    <p>Jl. Tegal Mulya, belakang gerbang UMP, Ledug, Kembaran.</p>
+  </div>
   <div class="login-card">
-    <div class="login-logo">Warung Salem<i>.</i></div>
-    <div class="sub">Sistem Pesanan &amp; Rekap</div>
-
     <h1>Masuk</h1>
-    <p class="lead">Prototype UAS ADS. Gunakan akun demo di bawah.</p>
-
-    <form id="loginForm" class="form" style="grid-template-columns:1fr">
+    <p class="lead">Untuk pemilik warung. Akun demo sudah terisi.</p>
+    <form id="f" class="tumpuk">
       <div class="field"><label for="username">Username</label><input id="username" value="pemilik" autocomplete="username" required></div>
       <div class="field"><label for="password">Password</label><input id="password" type="password" value="salem123" autocomplete="current-password" required></div>
-      <div class="field"><button class="btn pri" type="submit">Masuk</button></div>
+      <button class="btn pri wide" type="submit">Masuk</button>
     </form>
-
-    <div id="loginStatus" class="notice" style="display:none;margin-top:14px" role="status"></div>
-    <p class="hint">Demo: pemilik / salem123. Data prototype, bukan data asli.</p>
+    <div id="st" class="notice bad" style="margin-top:14px" role="alert" hidden><strong>Username atau password salah.</strong> Pakai akun demo: pemilik dan salem123.</div>
+    <p class="hint">Mau pesan makanan? <a href="pelanggan.html">Buka halaman pelanggan</a></p>
   </div>
 </main>
-<script src="assets/js/app.js?v=20261212e"></script>
 <script>
-document.getElementById('loginForm').addEventListener('submit', function(e){
+document.getElementById('f').addEventListener('submit', function (e) {
   e.preventDefault();
-  var u = document.getElementById('username').value.trim();
-  var p = document.getElementById('password').value;
-  var st = document.getElementById('loginStatus');
-  st.style.display = 'block';
-  if (u === 'pemilik' && p === 'salem123') {
-    st.className = 'notice';
-    st.innerHTML = '<strong>Berhasil masuk.</strong> Mengalihkan ke ringkasan...';
-    setTimeout(function(){ window.location.href = 'index.html'; }, 700);
-  } else {
-    st.className = 'notice bad';
-    st.innerHTML = '<strong>Username atau password salah.</strong> Gunakan akun demo pemilik / salem123.';
-  }
+  var benar = document.getElementById('username').value.trim() === 'pemilik' && document.getElementById('password').value === 'salem123';
+  document.getElementById('st').hidden = benar; if (!benar) return;
+  try { localStorage.setItem('ws_masuk', '1'); } catch (e) { }
+  var ke = new URLSearchParams(location.search).get('ke') || '';
+  location.href = /^[a-z-]+\.html(\?[\w=&.-]*)?$/.test(ke) ? ke : 'index.html'; // hanya halaman di prototype ini
 });
 </script>
 </body>

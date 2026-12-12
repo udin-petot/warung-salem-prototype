@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keranjang | Warung Salem</title>
+<meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
+<meta name="theme-color" content="#183C7C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23183C7C'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23F2B61C'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/app.css?v=20261213j">
+</head>
+<body>
+<div class="toko">
+<header class="topbar">
+  <a class="logo" href="pelanggan.html">Warung Salem<i>.</i></a>
+  <a class="btn keranjang-btn" href="keranjang.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,64l-12.16,66.86A16,16,0,0,1,196.1,144H70.55L56,64Z" opacity=".25"/><path d="M230.14,58.87A8,8,0,0,0,224,56H62.68L56.6,22.57A8,8,0,0,0,48.73,16H24a8,8,0,0,0,0,16h18L67.56,172.29a24,24,0,0,0,5.33,11.27,28,28,0,1,0,44.4,8.44h45.42A27.75,27.75,0,0,0,160,204a28,28,0,1,0,28-28H91.17a8,8,0,0,1-7.87-6.57L80.13,152h116a24,24,0,0,0,23.61-19.71l12.16-66.86A8,8,0,0,0,230.14,58.87ZM104,204a12,12,0,1,1-12-12A12,12,0,0,1,104,204Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,200,204Zm4-74.57A8,8,0,0,1,196.1,136H77.22L65.59,72H214.41Z"/></svg><span id="kjJumlah">Keranjang</span></a>
+  <button type="button" class="ibox" data-theme-toggle aria-label="Ganti mode terang atau gelap"><svg class="ik ik-bulan" viewBox="0 0 256 256" aria-hidden="true"><path d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity=".25"/><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg><svg class="ik ik-matahari" viewBox="0 0 256 256" aria-hidden="true"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity=".25"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button>
+</header>
+<main class="content">
+<div class="page-head"><div><h1>Keranjang</h1><p>Cek pesanan, isi nama, lalu pilih cara bayar.</p></div><a class="btn" href="pelanggan.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg>Menu lain</a></div>
+  <div class="form-layout" id="ada">
+    <article class="card"><div class="card-head"><div><h2>Pesanan</h2><p id="kJumlah"></p></div></div><div id="baris"></div><p class="galat" id="gPesanan" role="alert" style="margin-top:12px" hidden></p></article>
+    <aside class="card summary">
+      <form class="tumpuk" id="f" novalidate>
+        <div class="field"><label for="nama">Nama</label><input id="nama" maxlength="40" autocomplete="name" aria-describedby="gNama"><p class="galat" id="gNama" hidden></p></div>
+        <div class="field"><label for="wa">Nomor WhatsApp</label><input id="wa" type="tel" maxlength="18" autocomplete="tel" placeholder="Untuk menerima nota" aria-describedby="gWa"><p class="galat" id="gWa" hidden></p></div>
+        <fieldset class="opsi-grup"><legend>Cara bayar</legend><div>
+          <label class="cek"><input type="radio" name="metode" value="tunai" checked><span><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M160,128a32,32,0,1,1-32-32A32,32,0,0,1,160,128Zm40-64a48.85,48.85,0,0,0,40,40V64Zm0,128h40V152A48.85,48.85,0,0,0,200,192ZM16,152v40H56A48.85,48.85,0,0,0,16,152Zm0-48A48.85,48.85,0,0,0,56,64H16Z" opacity=".25"/><path d="M128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM240,56H16a8,8,0,0,0-8,8V192a8,8,0,0,0,8,8H240a8,8,0,0,0,8-8V64A8,8,0,0,0,240,56ZM24,72H45.37A40.81,40.81,0,0,1,24,93.37Zm0,112V162.63A40.81,40.81,0,0,1,45.37,184Zm208,0H210.63A40.81,40.81,0,0,1,232,162.63Zm0-38.35A56.78,56.78,0,0,0,193.65,184H62.35A56.78,56.78,0,0,0,24,145.65v-35.3A56.78,56.78,0,0,0,62.35,72h131.3A56.78,56.78,0,0,0,232,110.35Zm0-52.28A40.81,40.81,0,0,1,210.63,72H232Z"/></svg>Tunai</span></label>
+          <label class="cek"><input type="radio" name="metode" value="qris"><span><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm-8,88H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96-96H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Z" opacity=".25"/><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-64,72V144a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Zm80-16a8,8,0,0,1-8,8H184v40a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h24V144a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,160Zm0,32v16a8,8,0,0,1-16,0V192a8,8,0,0,1,16,0Z"/></svg>QRIS</span></label>
+          <label class="cek"><input type="radio" name="metode" value="transfer"><span><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,96H24L128,32Z" opacity=".25"/><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></svg>Transfer</span></label>
+        </div></fieldset>
+        <div class="line total"><span>Total</span><b id="total"></b></div>
+        <button class="btn pri wide" type="submit">Buat pesanan</button>
+      </form>
+    </aside>
+  </div>
+</main>
+<footer class="toko-kaki"><span>Jl. Tegal Mulya, Ledug, Kembaran, belakang gerbang UMP. Buka 10.00 sampai 21.00.</span><span>Prototype UAS ADS 2026. <a href="login.html">Masuk pemilik</a></span></footer>
+</div>
+<script src="assets/js/ikon.js?v=20261213j"></script>
+<script src="assets/js/warung-data.js?v=20261213j"></script>
+<script src="assets/js/pilih-menu.js?v=20261213j"></script>
+<script src="assets/js/app.js?v=20261213j"></script>
+<script>
+(function () {
+  var W = window.WARUNG, APP = window.APP, esc = W.esc, $ = function (id) { return document.getElementById(id); };
+  function hitungKeranjang() {
+    var n = W.banyak(W.db.keranjang); $('kjJumlah').textContent = n ? 'Keranjang (' + n + ')' : 'Keranjang';
+    var b = $('bar'); if (b) { b.hidden = !n; $('barIsi').textContent = n + ' porsi'; $('barTotal').textContent = 'Lihat keranjang, ' + W.rp(W.total(W.db.keranjang)); }
+  }
+  var l = W.db.keranjang;
+  function galat(id, teks, input) { $(id).textContent = teks; $(id).hidden = !teks; if (input) input.setAttribute('aria-invalid', !!teks); return !teks; }
+  function tampil() {
+    W.simpan(); hitungKeranjang();
+    if (!l.length) { $('ada').outerHTML = '<article class="card kosong">' + IKON('keranjang') + '<b>Keranjang masih kosong</b>Pilih menu dulu, nanti muncul di sini.<br><a class="btn pri" href="pelanggan.html">Lihat menu</a></article>'; return; }
+    $('kJumlah').textContent = W.banyak(l) + ' porsi'; $('total').textContent = W.rp(W.total(l));
+    PILIH.daftar($('baris'), l, false, tampil); cekStok();
+  }
+  function cekStok() { var h = W.habis(l); return galat('gPesanan', h.length ? 'Stok habis: ' + h.join(', ') + '. Hapus dulu supaya pesanan bisa dibuat.' : ''); }
+  if ($('f')) {
+    $('nama').addEventListener('input', function () { galat('gNama', '', this); });
+    $('wa').addEventListener('input', function () { galat('gWa', '', this); });
+    $('f').addEventListener('submit', function (e) {
+      e.preventDefault(); W.muat(); l = W.db.keranjang; // cek ulang stok dan harga terbaru
+      var nama = $('nama').value.trim(), wa = $('wa').value.trim();
+      var a = galat('gNama', nama ? '' : 'Isi nama dulu.', $('nama')), b = galat('gWa', W.waBenar(wa) ? '' : 'Nomor belum benar. Contoh: 0812 3456 7890.', $('wa')), c = l.length && cekStok();
+      if (!a) return $('nama').focus(); if (!b) return $('wa').focus(); if (!c) { tampil(); return; }
+      W.db.keranjang = [];
+      var id = W.buatPesanan({ kanal: 'website', nama: nama, wa: wa, metode: document.querySelector('[name=metode]:checked').value, baris: l });
+      if (id) location.href = 'pembayaran.html?id=' + id; else { W.db.keranjang = l; galat('gPesanan', 'Pesanan gagal disimpan. Penyimpanan browser penuh atau diblokir.'); }
+    });
+  }
+  tampil();
+})();
+</script>
+</body>
+</html>
