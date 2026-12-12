@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelanggan | Warung Salem</title>
+<meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
+<meta name="theme-color" content="#00B074">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300B074'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css?v=20261212e">
+</head>
+<body data-app="warung-salem">
+<div class="shell">
+<aside class="sidebar" aria-label="Navigasi utama">
+  <div class="logo">Warung Salem<i>.</i><small>Sistem Pesanan &amp; Rekap</small></div>
+  <nav class="nav">
+    <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Ringkasan</span></a>
+    <a href="orders.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a>
+    <a href="orders-detail.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Detail pesanan</span></a>
+    <a class="active" href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M21 19c0-2.2-1.8-3.6-4-3.8"/></svg><span>Pelanggan</span></a>
+    <a href="analytics.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analitik</span></a>
+    <a href="menu.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Menu</span></a>
+    <a href="food-detail.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Detail menu</span></a>
+    <a href="calendar.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Kalender</span></a>
+    <a href="sales-report.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a>
+    <a href="receipt.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a>
+  </nav>
+  <div class="promo">
+    <b>Atur menu warung lewat tombol di bawah!</b>
+    <a class="pbtn" href="menu.html"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah menu</a>
+    <svg class="chef" viewBox="0 0 76 86" fill="none" aria-hidden="true">
+      <ellipse cx="40" cy="83" rx="26" ry="3" fill="#000" opacity=".12"/>
+      <path d="M22 34c-6 0-10-4-10-9s5-9 10-8c1-8 8-13 16-13s15 5 16 13c6-1 11 3 11 8s-5 9-11 9z" fill="#fff" opacity=".95"/>
+      <rect x="24" y="34" width="30" height="7" rx="3.5" fill="#D8F3EA"/>
+      <path d="M27 44h24l-2 24c-.2 3-2.4 5-5 5H34c-2.6 0-4.8-2-5-5z" fill="#fff"/>
+      <path d="M33 50h12M33 56h12M34 62h10" stroke="#00B074" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    </svg>
+  </div>
+  <div class="side-foot">Warung Salem Admin Dashboard<br>© 2026 Prototype UAS ADS<br><a href="login.html">Keluar</a></div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+  <button class="burger" data-burger aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <label class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <span class="sr">Cari</span>
+    <input type="search" placeholder="Cari pesanan">
+  </label>
+  <div class="tb-right">
+    <button class="ibox blue" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 003 0"/></svg><span class="badge">2</span></button>
+    <button class="ibox blue" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="badge">3</span></button>
+    <button class="ibox purple" aria-label="Pesanan baru"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M4 8l4-4h8l4 4M12 12v4M10 14h4"/></svg><span class="badge">8</span></button>
+    <button class="ibox" data-theme-toggle aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+    <span class="divider"></span>
+    <div class="profile"><div><b>Halo, Pemilik</b><small>Pemilik Warung</small></div><div class="avatar">PS</div></div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="page-head">
+    <div><h1>Pelanggan</h1><p>Daftar pelanggan umum dan pelanggan setia Warung Salem.</p></div>
+    <div class="row">
+      <label class="filter-select"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><select id="cFilter" aria-label="Filter pelanggan"><option value="all">Semua pelanggan</option><option value="setia">Pelanggan setia</option><option value="baru">Pelanggan baru</option></select><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+    </div>
+  </div>
+
+  <article class="card">
+    <div class="card-head"><div><h2>Daftar pelanggan</h2><p id="cCount">8 pelanggan</p></div>
+      <label class="inp" style="min-width:230px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari pelanggan</span><input id="cSearch" placeholder="Cari nama atau lokasi"></label>
+    </div>
+    <div class="tw" style="margin-top:14px"><table class="tbl-blue" data-table="customers">
+      <thead><tr><th data-sort>ID pelanggan</th><th data-sort>Tanggal gabung</th><th data-sort>Nama</th><th>Lokasi</th><th class="num" data-sort>Total belanja</th><th data-sort>Pesanan terakhir</th><th><span class="sr">Aksi</span></th></tr></thead>
+      <tbody id="cBody">
+        <tr data-type="setia" data-search="anisa kos area ump"><td class="mono">#C-001</td><td>12 Agu 2026</td><td><div class="cust-name"><div class="av">AN</div><div><b>Anisa</b><small>2 pesanan</small></div></div></td><td>Kos area UMP</td><td class="num" data-v="119000">Rp 119.000</td><td>10 Des 2026</td><td><a class="dots-btn" aria-label="Lihat pesanan Anisa" href="orders.html?q=Anisa">⋯</a></td></tr>
+        <tr data-type="baru" data-search="rizki kos area ump"><td class="mono">#C-002</td><td>3 Sep 2026</td><td><div class="cust-name"><div class="av">RK</div><div><b>Rizki</b><small>1 pesanan</small></div></div></td><td>Kos area UMP</td><td class="num" data-v="32000">Rp 32.000</td><td>10 Des 2026</td><td><a class="dots-btn" aria-label="Lihat pesanan Rizki" href="orders.html?q=Rizki">⋯</a></td></tr>
+        <tr data-type="baru" data-search="budi karangwangkal"><td class="mono">#C-003</td><td>18 Jul 2026</td><td><div class="cust-name"><div class="av">BD</div><div><b>Budi</b><small>1 pesanan</small></div></div></td><td>Karangwangkal</td><td class="num" data-v="51000">Rp 51.000</td><td>10 Des 2026</td><td><a class="dots-btn" aria-label="Lihat pesanan Budi" href="orders.html?q=Budi">⋯</a></td></tr>
+        <tr data-type="baru" data-search="dina pabuaran"><td class="mono">#C-004</td><td>2 Okt 2026</td><td><div class="cust-name"><div class="av">DN</div><div><b>Dina</b><small>1 pesanan</small></div></div></td><td>Pabuaran</td><td class="num" data-v="45000">Rp 45.000</td><td>10 Des 2026</td><td><a class="dots-btn" aria-label="Lihat pesanan Dina" href="orders.html?q=Dina">⋯</a></td></tr>
+        <tr data-type="setia" data-search="sari sumampir"><td class="mono">#C-005</td><td>21 Jun 2026</td><td><div class="cust-name"><div class="av">SR</div><div><b>Sari</b><small>2 pesanan</small></div></div></td><td>Sumampir</td><td class="num" data-v="60000">Rp 60.000</td><td>10 Des 2026</td><td><a class="dots-btn" aria-label="Lihat pesanan Sari" href="orders.html?q=Sari">⋯</a></td></tr>
+        <tr data-type="baru" data-search="fajar berkoh"><td class="mono">#C-006</td><td>9 Nov 2026</td><td><div class="cust-name"><div class="av">FJ</div><div><b>Fajar</b><small>1 pesanan</small></div></div></td><td>Berkoh</td><td class="num" data-v="28000">Rp 28.000</td><td>10 Des 2026</td><td><a class="dots-btn" aria-label="Lihat pesanan Fajar" href="orders.html?q=Fajar">⋯</a></td></tr>
+        <tr data-type="setia" data-search="umum warung"><td class="mono">#C-007</td><td>14 Mei 2026</td><td><div class="cust-name"><div class="av">UM</div><div><b>Umum</b><small>2 pesanan</small></div></div></td><td>Warung</td><td class="num" data-v="42000">Rp 42.000</td><td>10 Des 2026</td><td><a class="dots-btn" aria-label="Lihat pesanan Umum" href="orders.html?q=Umum">⋯</a></td></tr>
+        <tr data-type="baru" data-search="nadia ledug"><td class="mono">#C-008</td><td>30 Okt 2026</td><td><div class="cust-name"><div class="av">ND</div><div><b>Nadia</b><small>1 pesanan</small></div></div></td><td>Ledug</td><td class="num" data-v="56000">Rp 56.000</td><td>9 Des 2026</td><td><a class="dots-btn" aria-label="Lihat pesanan Nadia" href="orders.html?q=Nadia">⋯</a></td></tr>
+      </tbody>
+    </table></div>
+    <div class="pager"><span id="cPager">Menampilkan 8 dari 24 pelanggan</span><span class="pg"><a aria-current="page" href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#">›</a></span></div>
+  </article>
+
+</main>
+</div>
+</div>
+<script src="assets/js/app.js?v=20261212e"></script>
+<script>
+(function(){
+  var f=document.getElementById('cFilter'), q=document.getElementById('cSearch'), rows=[].slice.call(document.querySelectorAll('#cBody tr'));
+  function run(){
+    var v=(f.value||'all'), s=(q.value||'').toLowerCase(), n=0;
+    rows.forEach(function(r){
+      var ok=(v==='all'||r.dataset.type===v)&&(!s||(r.dataset.search||'').indexOf(s)>-1);
+      r.hidden=!ok; if(ok)n++;
+    });
+    document.getElementById('cCount').textContent=n+' pelanggan';
+    document.getElementById('cPager').textContent='Menampilkan '+n+' dari 24 pelanggan';
+  }
+  f.addEventListener('change',run); q.addEventListener('input',run); run();
+})();
+</script>
+</body>
+</html>

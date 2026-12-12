@@ -12,9 +12,11 @@ Tampilan mengikuti arah visual template **Sedap – Modern Restaurant Admin Dash
 | `/orders.html`                      | Daftar dan filter pesanan            |
 | `/orders-detail.html?id=%23WS-1042` | Detail satu nota                     |
 | `/orders-form.html`                 | Catat pesanan baru                   |
+| `/customers.html`                   | Daftar pelanggan dan total belanja   |
 | `/analytics.html`                   | Analitik penjualan dan menu          |
-| `/menu.html`                        | Papan menu dan ketersediaan          |
+| `/menu.html`                        | Grid menu, harga, dan ketersediaan   |
 | `/food-detail.html?item=magelangan`  | Detail satu menu                     |
+| `/calendar.html`                    | Kalender jadwal dan agenda warung    |
 | `/sales-report.html`                | Rekap penjualan dan nota belum lunas |
 | `/receipt.html?id=%23WS-1042`       | Nota siap cetak 80 mm                |
 | `/login.html`                       | Masuk pemilik                        |
@@ -52,7 +54,7 @@ assets/css/app.css      tema Sedap (light/dark) + komponen
 assets/js/app.js        tema, filter tabel, pencarian, drawer
 assets/js/charts.js     grafik SVG (area, garis, batang)
 assets/js/warung-data.js data contoh pesanan + lookup
-*.html                  sepuluh halaman statis
+*.html                  dua belas halaman statis
 ```
 
 ## Build

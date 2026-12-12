@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=20261212c">
+<link rel="stylesheet" href="assets/css/app.css?v=20261212e">
 </head>
 <body data-app="warung-salem">
 <div class="shell">
@@ -20,9 +20,11 @@
     <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Ringkasan</span></a>
     <a href="orders.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a>
     <a href="orders-detail.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Detail pesanan</span></a>
+    <a href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M21 19c0-2.2-1.8-3.6-4-3.8"/></svg><span>Pelanggan</span></a>
     <a href="analytics.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analitik</span></a>
     <a class="active" href="menu.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Menu</span></a>
     <a href="food-detail.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Detail menu</span></a>
+    <a href="calendar.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Kalender</span></a>
     <a href="sales-report.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a>
     <a href="receipt.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a>
   </nav>
@@ -60,32 +62,82 @@
 
 <main class="content">
   <div class="page-head">
-    <div><h1>Menu</h1><p>Menu utama, harga, dan status ketersediaan.</p></div>
-    <div class="row"><a class="btn pri" href="orders-form.html">+ Input pesanan</a></div>
+    <div><h1>Menu</h1><p>Semua menu, harga, dan ketersediaan Warung Salem.</p></div>
+    <div class="row">
+      <label class="inp" style="min-width:210px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari menu</span><input id="fSearch" placeholder="Cari menu"></label>
+      <div class="viewtoggle" role="group" aria-label="Tampilan menu"><button class="on" data-view="grid" aria-label="Tampilan grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><button data-view="list" aria-label="Tampilan daftar"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+      <a class="btn pri" href="orders-form.html">+ Tambah menu</a>
+    </div>
   </div>
 
-  <article class="card">
-    <div class="card-head"><div><h2>Daftar menu</h2><p>8 menu aktif dan nonaktif</p></div><a class="btn ghost" href="sales-report.html">Lihat rekap</a></div>
-    <div class="tw"><table>
-      <thead><tr><th>Menu</th><th>Kategori</th><th class="num">Harga</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td><a class="t" href="food-detail.html?item=nasi-tutug">Nasi Tutug Oncom Ayam</a></td><td>Makanan</td><td class="num">Rp 14.000</td><td><span class="pill p-good">Tersedia</span></td></tr>
-        <tr><td><a class="t" href="food-detail.html?item=magelangan">Magelangan</a></td><td>Makanan</td><td class="num">Rp 12.000</td><td><span class="pill p-good">Tersedia</span></td></tr>
-        <tr><td><a class="t" href="food-detail.html?item=mie-nyemek">Mie Nyemek</a></td><td>Makanan</td><td class="num">Rp 12.000</td><td><span class="pill p-good">Tersedia</span></td></tr>
-        <tr><td><a class="t" href="food-detail.html?item=roti-bakar">Roti Bakar Sandwich</a></td><td>Makanan</td><td class="num">Rp 11.000</td><td><span class="pill p-warn">Terbatas</span></td></tr>
-        <tr><td><a class="t" href="food-detail.html?item=nasi-ayam">Nasi Ayam Chilli Padi</a></td><td>Makanan</td><td class="num">Rp 15.000</td><td><span class="pill p-good">Tersedia</span></td></tr>
-        <tr><td><a class="t" href="food-detail.html?item=es-milo">Es Milo</a></td><td>Minuman</td><td class="num">Rp 5.000</td><td><span class="pill p-good">Tersedia</span></td></tr>
-        <tr><td><a class="t" href="food-detail.html?item=es-teh">Es Teh Jumbo</a></td><td>Minuman</td><td class="num">Rp 4.000</td><td><span class="pill p-bad">Nonaktif</span></td></tr>
-        <tr><td><a class="t" href="food-detail.html?item=kopi-hitam">Kopi Hitam</a></td><td>Minuman</td><td class="num">Rp 5.000</td><td><span class="pill p-good">Tersedia</span></td></tr>
-      </tbody>
-    </table></div>
-    <div class="pager"><span>8 menu</span><span>Harga sudah termasuk pajak</span></div>
-  </article>
+  <div class="food-grid" id="foodGrid"></div>
+  <p style="color:var(--muted);font-size:12px;margin:0">Tombol Lihat dan Edit membuka detail menu. Hapus dan Salin hanya mengubah tampilan demo di halaman ini.</p>
 
-  <p style="color:var(--muted);font-size:12px;margin:0">Status ketersediaan diatur pemilik. Menu nonaktif tetap tampil di daftar agar riwayat pesanan tidak berubah.</p>
 </main>
 </div>
 </div>
-<script src="assets/js/app.js?v=20261212c"></script>
+<script src="assets/js/app.js?v=20261212e"></script>
+<script>
+(function(){
+  var items = [
+    {n:'Nasi Tutug Oncom Ayam', s:'nasi-tutug', c:'Makanan', p:14000, st:'Tersedia', k:'rice'},
+    {n:'Magelangan', s:'magelangan', c:'Makanan', p:12000, st:'Tersedia', k:'rice'},
+    {n:'Mie Nyemek', s:'mie-nyemek', c:'Makanan', p:12000, st:'Tersedia', k:'rice'},
+    {n:'Roti Bakar Sandwich', s:'roti-bakar', c:'Makanan', p:11000, st:'Terbatas', k:'bread'},
+    {n:'Nasi Ayam Chilli Padi', s:'nasi-ayam', c:'Makanan', p:15000, st:'Tersedia', k:'rice'},
+    {n:'Es Milo', s:'es-milo', c:'Minuman', p:5000, st:'Tersedia', k:'drink'},
+    {n:'Es Teh Jumbo', s:'es-teh', c:'Minuman', p:4000, st:'Nonaktif', k:'drink'},
+    {n:'Kopi Hitam', s:'kopi-hitam', c:'Minuman', p:5000, st:'Tersedia', k:'drink'}
+  ];
+  var art = {
+    rice: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" opacity=".6"/><path d="M20 32c3-8 8-11 12-11s9 3 12 11" stroke="#00B074" stroke-width="2" stroke-linecap="round"/><path d="M25 37c4 3 10 3 14 0" stroke="#00B074" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="29" r="1.6" fill="#C34A32"/></svg>',
+    bread: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" opacity=".6"/><path d="M21 28h22v12H21z" stroke="#875206" stroke-width="2" stroke-linejoin="round"/><path d="M21 33h22M27 28v12M37 28v12" stroke="#875206" stroke-width="2"/></svg>',
+    drink: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" opacity=".6"/><path d="M22 24h20l-3 19H25z" stroke="#3E8EDE" stroke-width="2" stroke-linejoin="round"/><path d="M27 19l5 5 5-5" stroke="#3E8EDE" stroke-width="2" stroke-linecap="round"/><path d="M26 31h12" stroke="#3E8EDE" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>'
+  };
+  var pill = function(st){ return st === 'Tersedia' ? 'p-good' : st === 'Terbatas' ? 'p-warn' : 'p-mute'; };
+  var rp = function(n){ return 'Rp ' + new Intl.NumberFormat('id-ID').format(n); };
+  var grid = document.getElementById('foodGrid');
+  var eye = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>';
+  var pen = '<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
+  var bin = '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+  var copy = '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>';
+  function card(it){
+    return '<article class="food-card" data-name="'+it.n.toLowerCase()+'" data-cat="'+it.c+'">'
+      + '<div class="art">'+art[it.k]+'</div>'
+      + '<h3>'+it.n+'</h3>'
+      + '<div class="row" style="gap:6px;align-items:center"><span class="meta">'+it.c+'</span><span class="pill '+pill(it.st)+'">'+it.st+'</span></div>'
+      + '<div class="price">'+rp(it.p)+'</div>'
+      + '<div class="acts">'
+      + '<a href="food-detail.html?item='+it.s+'" aria-label="Lihat '+it.n+'">'+eye+'Lihat</a>'
+      + '<a href="food-detail.html?item='+it.s+'" aria-label="Edit '+it.n+'">'+pen+'Edit</a>'
+      + '<button class="del" data-del aria-label="Hapus '+it.n+'">'+bin+'Hapus</button>'
+      + '<button data-dup aria-label="Salin '+it.n+'">'+copy+'Salin</button>'
+      + '</div></article>';
+  }
+  grid.innerHTML = items.map(card).join('');
+  document.getElementById('fSearch').addEventListener('input', function(e){
+    var v = e.target.value.toLowerCase();
+    grid.querySelectorAll('.food-card').forEach(function(c){ c.hidden = c.dataset.name.indexOf(v) < 0; });
+  });
+  document.querySelectorAll('.viewtoggle button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.viewtoggle button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      grid.classList.toggle('list', b.dataset.view === 'list');
+    });
+  });
+  grid.addEventListener('click', function(e){
+    var del = e.target.closest('[data-del]'), dup = e.target.closest('[data-dup]');
+    if(del){
+      var c = del.closest('.food-card');
+      if(confirm('Hapus ' + c.querySelector('h3').textContent + ' dari tampilan demo?')) c.remove();
+    }
+    if(dup){
+      var c2 = dup.closest('.food-card');
+      if(c2){ var clone = c2.cloneNode(true); clone.querySelector('h3').textContent += ' (salinan)'; c2.after(clone); }
+    }
+  });
+})();
+</script>
 </body>
 </html>

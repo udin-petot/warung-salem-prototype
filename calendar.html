@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalender | Warung Salem</title>
+<meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
+<meta name="theme-color" content="#00B074">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300B074'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css?v=20261212e">
+</head>
+<body data-app="warung-salem">
+<div class="shell">
+<aside class="sidebar" aria-label="Navigasi utama">
+  <div class="logo">Warung Salem<i>.</i><small>Sistem Pesanan &amp; Rekap</small></div>
+  <nav class="nav">
+    <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Ringkasan</span></a>
+    <a href="orders.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a>
+    <a href="orders-detail.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Detail pesanan</span></a>
+    <a href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M21 19c0-2.2-1.8-3.6-4-3.8"/></svg><span>Pelanggan</span></a>
+    <a href="analytics.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analitik</span></a>
+    <a href="menu.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Menu</span></a>
+    <a href="food-detail.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Detail menu</span></a>
+    <a class="active" href="calendar.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Kalender</span></a>
+    <a href="sales-report.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a>
+    <a href="receipt.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a>
+  </nav>
+  <div class="promo">
+    <b>Atur menu warung lewat tombol di bawah!</b>
+    <a class="pbtn" href="menu.html"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah menu</a>
+    <svg class="chef" viewBox="0 0 76 86" fill="none" aria-hidden="true">
+      <ellipse cx="40" cy="83" rx="26" ry="3" fill="#000" opacity=".12"/>
+      <path d="M22 34c-6 0-10-4-10-9s5-9 10-8c1-8 8-13 16-13s15 5 16 13c6-1 11 3 11 8s-5 9-11 9z" fill="#fff" opacity=".95"/>
+      <rect x="24" y="34" width="30" height="7" rx="3.5" fill="#D8F3EA"/>
+      <path d="M27 44h24l-2 24c-.2 3-2.4 5-5 5H34c-2.6 0-4.8-2-5-5z" fill="#fff"/>
+      <path d="M33 50h12M33 56h12M34 62h10" stroke="#00B074" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    </svg>
+  </div>
+  <div class="side-foot">Warung Salem Admin Dashboard<br>© 2026 Prototype UAS ADS<br><a href="login.html">Keluar</a></div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+  <button class="burger" data-burger aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <label class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <span class="sr">Cari</span>
+    <input type="search" placeholder="Cari pesanan">
+  </label>
+  <div class="tb-right">
+    <button class="ibox blue" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 003 0"/></svg><span class="badge">2</span></button>
+    <button class="ibox blue" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="badge">3</span></button>
+    <button class="ibox purple" aria-label="Pesanan baru"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M4 8l4-4h8l4 4M12 12v4M10 14h4"/></svg><span class="badge">8</span></button>
+    <button class="ibox" data-theme-toggle aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+    <span class="divider"></span>
+    <div class="profile"><div><b>Halo, Pemilik</b><small>Pemilik Warung</small></div><div class="avatar">PS</div></div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="page-head">
+    <div><h1>Kalender</h1><p>Jadwal buka, pesanan, dan agenda warung dalam satu tampilan.</p></div>
+    <div class="row">
+      <button class="btn ghost" id="calToday">Hari ini</button>
+      <button class="btn pri" id="calNew">+ Jadwal baru</button>
+    </div>
+  </div>
+
+  <article class="card">
+    <div class="cal-head">
+      <div class="cal-title"><button id="calPrev" aria-label="Bulan sebelumnya">‹</button><span id="calMonth">Desember 2026</span><button id="calNext" aria-label="Bulan berikutnya">›</button></div>
+      <div class="row" style="gap:10px">
+        <div class="cal-tabs" role="group" aria-label="Tampilan kalender"><button data-view="Hari">Hari</button><button data-view="Minggu">Minggu</button><button class="on" data-view="Bulan">Bulan</button><button data-view="Tahun">Tahun</button></div>
+      </div>
+    </div>
+    <div class="cal-wrap"><div class="cal-grid" id="calGrid" role="grid" aria-label="Kalender bulanan"></div></div>
+    <div class="cal-foot">
+      <span><i style="background:var(--green)"></i>Jadwal buka</span>
+      <span><i style="background:var(--red)"></i>Pesanan</span>
+      <span><i style="background:#E0A33E"></i>Stok &amp; operasional</span>
+      <span><i style="background:var(--blue)"></i>Rekap</span>
+      <span><i style="background:var(--line)"></i>Libur</span>
+    </div>
+  </article>
+
+</main>
+</div>
+</div>
+<script src="assets/js/app.js?v=20261212e"></script>
+<script>
+(function(){
+  var events = {
+    '2026-12-01': [{t:'Buka warung', time:'08.00', c:'green'}],
+    '2026-12-02': [{t:'Stok oncom', time:'09.00', c:'amber'}],
+    '2026-12-05': [{t:'Pesanan #WS-1038', time:'10.40', c:'pink', href:'orders-detail.html?id=%23WS-1038'}],
+    '2026-12-10': [{t:'Pesanan #WS-1042', time:'11.42', c:'pink', href:'orders-detail.html?id=%23WS-1042'}, {t:'Rekap harian', time:'21.00', c:'blue'}],
+    '2026-12-12': [{t:'Rekap mingguan', time:'20.00', c:'blue'}],
+    '2026-12-17': [{t:'Libur warung', time:'', c:'gray'}],
+    '2026-12-24': [{t:'Pesanan besar', time:'18.00', c:'pink'}],
+    '2026-12-31': [{t:'Tutup lebih awal', time:'17.00', c:'amber'}],
+    '2027-01-01': [{t:'Tahun baru', time:'', c:'gray'}]
+  };
+  var names = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var dows = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  var cur = new Date(2026,11,1), today = new Date();
+  var grid = document.getElementById('calGrid');
+  function key(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function render(){
+    document.getElementById('calMonth').textContent = names[cur.getMonth()] + ' ' + cur.getFullYear();
+    var start = new Date(cur.getFullYear(), cur.getMonth(), 1);
+    start.setDate(1 - start.getDay());
+    var html = dows.map(function(d){ return '<div class="cal-dow" role="columnheader">'+d+'</div>'; }).join('');
+    for(var i=0;i<42;i++){
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i);
+      var out = d.getMonth() !== cur.getMonth();
+      var isToday = d.toDateString() === today.toDateString();
+      var evs = events[key(d)] || [];
+      html += '<div class="cal-day'+(out?' out':'')+(isToday?' today':'')+'" role="gridcell"><span class="dnum">'+d.getDate()+'</span>';
+      evs.forEach(function(e){
+        var inner = '<b>'+e.t+'</b>' + (e.time ? '<span>'+e.time+'</span>' : '');
+        html += e.href ? '<a class="cal-ev ev-'+e.c+'" href="'+e.href+'">'+inner+'</a>' : '<span class="cal-ev ev-'+e.c+'">'+inner+'</span>';
+      });
+      html += '</div>';
+    }
+    grid.innerHTML = html;
+  }
+  document.getElementById('calPrev').addEventListener('click', function(){ cur = new Date(cur.getFullYear(), cur.getMonth()-1, 1); render(); });
+  document.getElementById('calNext').addEventListener('click', function(){ cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1); render(); });
+  document.getElementById('calToday').addEventListener('click', function(){ cur = new Date(today.getFullYear(), today.getMonth(), 1); render(); });
+  document.getElementById('calNew').addEventListener('click', function(){ alert('Form jadwal baru belum dibuat di prototype ini.'); });
+  document.querySelectorAll('.cal-tabs button').forEach(function(b){ b.addEventListener('click', function(){
+    document.querySelectorAll('.cal-tabs button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+  });});
+  render();
+})();
+</script>
+</body>
+</html>
