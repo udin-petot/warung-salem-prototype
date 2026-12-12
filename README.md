@@ -1,31 +1,62 @@
-# Prototype Warung Salem
+# Warung Salem — Sistem Pesanan & Rekap
 
-Prototype UI untuk Project UAS Analisis dan Desain Sistem, kelompok Cocopandan.
+Prototype UAS Analisis dan Desain Sistem: buku kas, pesanan, papan menu, rekap, dan nota Warung Salem.
 
-Demo: https://udin-petot.github.io/warung-salem-prototype/
+Tampilan mengikuti arah visual template **Sedap – Modern Restaurant Admin Dashboard** (peterdraw), dibangun ulang sebagai HTML/CSS/JS sendiri. Tidak ada aset gambar, font berbayar, atau file template Sedap yang disalin; palet dan proporsi diukur dari tangkapan layar preview, ilustrasi digambar ulang.
 
 ## Halaman
 
-- `index.html`: ringkasan dan rekap harian
-- `orders.html`: daftar pesanan semua kanal
-- `orders-detail.html`: detail pesanan contoh
-- `orders-form.html`: input pesanan manual dan perhitungan total
-- `menu.html`: daftar menu dan status ketersediaan
-- `sales-report.html`: rekap per kanal, metode bayar, dan status bayar
-- `receipt.html`: contoh nota
-- `login.html`: halaman masuk demo
+| URL                                 | Isi                                  |
+| ----------------------------------- | ------------------------------------ |
+| `/index.html`                       | Ringkasan penjualan hari ini         |
+| `/orders.html`                      | Daftar dan filter pesanan            |
+| `/orders-detail.html?id=%23WS-1042` | Detail satu nota                     |
+| `/orders-form.html`                 | Catat pesanan baru                   |
+| `/menu.html`                        | Papan menu dan ketersediaan          |
+| `/sales-report.html`                | Rekap penjualan dan nota belum lunas |
+| `/receipt.html?id=%23WS-1042`       | Nota siap cetak 80 mm                |
+| `/login.html`                       | Masuk pemilik                        |
 
-## Alur demo
+## Menjalankan
 
-1. Buka `index.html`.
-2. Klik `Input pesanan`.
-3. Pilih menu, jumlah, penyesuaian harga, dan ongkir.
-4. Simpan. Pesanan baru muncul di `orders.html` lewat localStorage.
-5. Buka `sales-report.html` untuk melihat rekap contoh.
-6. Buka `receipt.html` lalu klik `Cetak nota`.
+```bash
+python -m http.server 8765
+```
 
-Semua data adalah dummy. Tidak ada backend, autentikasi nyata, atau data pelanggan asli.
+Buka `http://localhost:8765/login.html`.
+
+Akun demo:
+
+- Username: `pemilik`
+- Password: `salem123`
+
+Data pesanan disimpan di `localStorage` dengan key `ws_orders`. Tidak ada backend, database, atau autentikasi nyata. Semua nama, nomor, dan alamat adalah dummy.
+
+## Fitur
+
+- Tema terang dan gelap, tersimpan per browser.
+- Filter pesanan: cari, kanal, dan status bayar bisa digabung; jumlah baris ikut berubah.
+- Detail pesanan dan nota membaca `?id=` dari satu sumber data (`assets/js/warung-data.js`).
+- Form menghitung subtotal, ongkir, total, dan kembalian; pesanan tersimpan muncul di atas daftar.
+- Cetak nota 80 mm (Chrome, `prefersCSSPageSize`), tetap putih walau tema gelap.
+- Layout responsif 390–1920; tabel lebar memberi petunjuk geser.
+
+## Struktur
+
+```
+assets/css/app.css      tema Sedap (light/dark) + komponen
+assets/js/app.js        tema, filter tabel, pencarian, drawer
+assets/js/charts.js     grafik SVG (area, garis, batang)
+assets/js/warung-data.js data contoh pesanan + lookup
+*.html                  delapan halaman statis
+```
+
+## Build
+
+Tidak ada build step. Untuk GitHub Pages di subfolder repo, semua tautan memakai path relatif sehingga bisa langsung disajikan dari root repo.
 
 ## Lisensi dan atribusi
 
-Template dasar: [Tabletop](https://github.com/mmrahmanbappi/100-free-admin-dashboards/tree/main/tabletop), MIT License, Copyright (c) 2026 mmrahmanbappi. Lisensi lengkap ada di `LICENSE`.
+Kode prototype ini ditulis untuk tugas kuliah. Arah visual terinspirasi **Sedap – Modern Restaurant Admin Dashboard** oleh [peterdraw](https://themeforest.net/item/sedap-modern-restaurant-admin-dashboard-figma-template/31129028) (template berbayar di ThemeForest; halaman Figma community hanya berisi preview). Aset preview tidak disertakan. Ilustrasi pada kartu promo, ulasan, dan menu digambar sebagai SVG sederhana.
+
+Komponen pihak ketiga mengikuti lisensinya masing-masing (font Poppins dari Google Fonts).

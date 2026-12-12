@@ -5,95 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detail pesanan | Warung Salem</title>
 <meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
-<meta name="theme-color" content="#2C406A">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232C406A'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
+<meta name="theme-color" content="#00B074">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300B074'/><text x='32' y='42' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'>WS</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css">
-<style>
-:root{
-  --accent:#2C406A;--on-accent:#fff;--bg:#F7F3EE;--surface:#fff;--surface-2:#F2E9E1;
-  --ink:#1F2937;--text:#374151;--muted:#5B6270;--line:#E5DED5;
-  --c1:#2C406A;--c2:#6E7120;--c3:#A34C42;--c4:#C9A227;--radius:12px;
-  --f-head:'Archivo Black',system-ui,sans-serif;--f-body:'Archivo',system-ui,sans-serif;
-  --f-mono:'Space Mono',ui-monospace,monospace;--f-num:'Archivo',system-ui,sans-serif;
-}
-body{background:var(--bg)}
-.sb{background:var(--surface)}
-.brand .mk{background:var(--accent)}
-.notice{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:13.5px}
-.notice strong{color:var(--ink)}
-.receipt{max-width:440px;margin:0 auto;font-family:var(--f-mono);font-size:13px}
-.receipt h2{font-family:var(--f-mono);font-size:15px;letter-spacing:.02em}
-.receipt table{font-size:12.5px}
-.receipt td,.receipt th{padding:6px 0;border:0;white-space:normal}
-.receipt .tot{border-top:1px dashed var(--line);padding-top:8px}
-.receipt .big{font-size:18px;font-weight:700;color:var(--ink)}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:
-  radial-gradient(circle at 20% 10%, var(--surface-2) 0, transparent 45%),
-  radial-gradient(circle at 90% 90%, var(--surface-2) 0, transparent 40%), var(--bg)}
-.login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(31,41,55,.08)}
-.login-card .brand{padding:0 0 18px}
-.login-card .btn{width:100%;justify-content:center}
-@media print{
-  .sb,.tb,.ph,.no-print{display:none!important}
-  .app{display:block}.ct{padding:0;max-width:none}
-  .card{border:0;box-shadow:none;padding:0}
-  body{background:#fff}
-}
-</style>
-
 </head>
 <body data-app="warung-salem">
-<div class="app">
-<aside class="sb" aria-label="Navigasi utama">
-<a class="brand" href="index.html"><span class="mk">WS</span><span>Warung Salem<small>Sistem Pesanan dan Rekap</small></span></a>
-<nav class="nav"><div class="lbl">Warung Salem</div><a href="index.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Ringkasan</span></a><a href="orders.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a><a href="orders-form.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Input pesanan</span></a><a href="menu.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Menu</span></a><a href="sales-report.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a><a href="receipt.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a></nav>
-<div class="foot">Prototype UAS ADS<br><a href="login.html">Keluar</a></div>
+<div class="shell">
+<aside class="sidebar" aria-label="Navigasi utama">
+  <div class="logo">Warung Salem<i>.</i><small>Sistem Pesanan &amp; Rekap</small></div>
+  <nav class="nav">
+    <a href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Ringkasan</span></a>
+    <a class="active" href="orders.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pesanan</span></a>
+    <a href="orders-form.html"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Input pesanan</span></a>
+    <a href="menu.html"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M9 11V8a3 3 0 013-3 3 3 0 013 3"/><path d="M5 20h14"/></svg><span>Menu</span></a>
+    <a href="sales-report.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rekap penjualan</span></a>
+    <a href="receipt.html"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Nota</span></a>
+  </nav>
+  <div class="promo">
+    <b>Atur menu warung lewat tombol di bawah!</b>
+    <a class="pbtn" href="menu.html"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah menu</a>
+    <svg class="chef" viewBox="0 0 76 86" fill="none" aria-hidden="true">
+      <ellipse cx="40" cy="83" rx="26" ry="3" fill="#000" opacity=".12"/>
+      <path d="M22 34c-6 0-10-4-10-9s5-9 10-8c1-8 8-13 16-13s15 5 16 13c6-1 11 3 11 8s-5 9-11 9z" fill="#fff" opacity=".95"/>
+      <rect x="24" y="34" width="30" height="7" rx="3.5" fill="#D8F3EA"/>
+      <path d="M27 44h24l-2 24c-.2 3-2.4 5-5 5H34c-2.6 0-4.8-2-5-5z" fill="#fff"/>
+      <path d="M33 50h12M33 56h12M34 62h10" stroke="#00B074" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    </svg>
+  </div>
+  <div class="side-foot">Warung Salem Admin Dashboard<br>© 2026 Prototype UAS ADS<br><a href="login.html">Keluar</a></div>
 </aside>
+
 <div class="main">
-<header class="tb">
-<button class="ib burger" data-burger aria-label="Buka menu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<label class="search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Cari</span><input type="search" placeholder="Cari pesanan"></label>
-<span class="sp"></span>
-<button class="ib" data-theme-toggle aria-label="Ganti tema"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
-<a class="av" href="login.html" aria-label="Keluar">BS</a>
+<header class="topbar">
+  <button class="burger" data-burger aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <label class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <span class="sr">Cari</span>
+    <input type="search" placeholder="Cari pesanan">
+  </label>
+  <div class="tb-right">
+    <button class="ibox blue" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 003 0"/></svg><span class="badge">2</span></button>
+    <button class="ibox blue" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="badge">3</span></button>
+    <button class="ibox purple" aria-label="Pesanan baru"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M4 8l4-4h8l4 4M12 12v4M10 14h4"/></svg><span class="badge">8</span></button>
+    <button class="ibox" data-theme-toggle aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+    <span class="divider"></span>
+    <div class="profile"><div><b>Halo, Pemilik</b><small>Pemilik Warung</small></div><div class="avatar">PS</div></div>
+  </div>
 </header>
-<main class="ct" id="main">
 
-<div class="ph"><div><h1 id="dTitle">Detail pesanan</h1><p id="dSub">Memuat pesanan...</p></div><div class="row"><a class="btn" href="orders.html">Kembali</a><a class="btn pri" id="dReceipt" href="receipt.html">Cetak nota</a></div></div>
+<main class="content">
+  <div class="page-head">
+    <div><h1 id="dTitle">Detail pesanan</h1><p id="dSub">Memuat pesanan...</p></div>
+    <div class="row"><a class="btn" href="orders.html">Kembali</a><a class="btn pri" id="dReceipt" href="receipt.html">Cetak nota</a></div>
+  </div>
 
-<div class="card" id="notFound" hidden><h2>Pesanan tidak ditemukan</h2><p style="color:var(--muted);margin:0">Nomor pesanan itu tidak ada di data contoh atau di pesanan yang baru disimpan. <a href="orders.html" style="color:var(--accent);font-weight:600">Kembali ke daftar pesanan</a>.</p></div>
+  <article class="card" id="notFound" hidden><h2>Pesanan tidak ditemukan</h2><p style="color:var(--muted);margin:0">Nomor pesanan itu tidak ada di data contoh atau di pesanan yang baru disimpan. <a href="orders.html" style="color:var(--green);font-weight:600">Kembali ke daftar pesanan</a>.</p></article>
 
-<div class="g g2" id="dCards">
-  <div class="card"><h2>Informasi pesanan</h2><dl class="facts">
-    <div><dt>Kanal</dt><dd id="dKanal"></dd></div>
-    <div><dt>Cara layanan</dt><dd id="dCara"></dd></div>
-    <div><dt>Jenis pesanan</dt><dd id="dJenis"></dd></div>
-    <div><dt>Waktu</dt><dd id="dWaktu"></dd></div>
-    <div><dt>Pelanggan</dt><dd id="dPelanggan"></dd></div>
-    <div><dt>Status pesanan</dt><dd><span id="dStatusPesanan" class="pill"></span></dd></div>
-    <div><dt>Status bayar</dt><dd><span id="dStatusBayar" class="pill"></span></dd></div>
-    <div><dt>Metode bayar</dt><dd id="dMetode"></dd></div>
-  </dl></div>
-  <div class="card"><h2>Ringkasan pembayaran</h2><dl class="facts">
-    <div><dt>Subtotal</dt><dd id="dSubtotal"></dd></div>
-    <div><dt>Ongkir</dt><dd id="dOngkir"></dd></div>
-    <div><dt>Total</dt><dd id="dTotal" style="font-size:20px"></dd></div>
-    <div><dt>Dibayar</dt><dd id="dDibayar"></dd></div>
-    <div><dt>Kembalian</dt><dd id="dKembalian"></dd></div>
-  </dl><p style="color:var(--muted);font-size:13px;margin:14px 0 0">Pembayaran dicatat oleh pemilik. Status bayar terpisah dari status pesanan.</p></div>
-</div>
+  <section class="row2 a" id="dCards">
+    <article class="card"><div class="card-head"><div><h2>Informasi pesanan</h2><p>Detail kanal, layanan, dan status</p></div></div>
+      <dl class="facts">
+        <div><dt>Kanal</dt><dd id="dKanal"></dd></div>
+        <div><dt>Cara layanan</dt><dd id="dCara"></dd></div>
+        <div><dt>Jenis pesanan</dt><dd id="dJenis"></dd></div>
+        <div><dt>Waktu</dt><dd id="dWaktu"></dd></div>
+        <div><dt>Pelanggan</dt><dd id="dPelanggan"></dd></div>
+        <div><dt>Metode bayar</dt><dd id="dMetode"></dd></div>
+        <div><dt>Status pesanan</dt><dd><span id="dStatusPesanan" class="pill"></span></dd></div>
+        <div><dt>Status bayar</dt><dd><span id="dStatusBayar" class="pill"></span></dd></div>
+      </dl>
+    </article>
+    <article class="card"><div class="card-head"><div><h2>Ringkasan pembayaran</h2><p>Subtotal, ongkir, dan kembalian</p></div></div>
+      <dl class="facts">
+        <div><dt>Subtotal</dt><dd id="dSubtotal"></dd></div>
+        <div><dt>Ongkir</dt><dd id="dOngkir"></dd></div>
+        <div><dt>Total</dt><dd id="dTotal" style="font-size:20px"></dd></div>
+        <div><dt>Dibayar</dt><dd id="dDibayar"></dd></div>
+        <div><dt>Kembalian</dt><dd id="dKembalian"></dd></div>
+      </dl>
+      <p style="color:var(--muted);font-size:12px;margin:14px 0 0">Pembayaran dicatat oleh pemilik. Status bayar terpisah dari status pesanan.</p>
+    </article>
+  </section>
 
-<div class="card" id="dItemsCard" style="margin-top:18px"><h2>Rincian menu</h2><div class="tw"><table><thead><tr><th>Menu</th><th class="num">Qty</th><th class="num">Harga</th><th class="num">Subtotal</th><th>Catatan</th></tr></thead><tbody id="dItems"></tbody></table></div></div>
-
+  <article class="card" id="dItemsCard"><div class="card-head"><div><h2>Rincian menu</h2><p>Item yang dipesan pada nota ini</p></div></div>
+    <div class="tw"><table><thead><tr><th>Menu</th><th class="num">Qty</th><th class="num">Harga</th><th class="num">Subtotal</th><th>Catatan</th></tr></thead><tbody id="dItems"></tbody></table></div>
+  </article>
 </main>
 </div>
 </div>
 <script src="assets/js/warung-data.js"></script>
 <script src="assets/js/app.js"></script>
-
 <script>
 (function(){
   var W = window.WARUNG;
@@ -127,6 +130,5 @@ body{background:var(--bg)}
   }).join('');
 })();
 </script>
-
 </body>
 </html>
