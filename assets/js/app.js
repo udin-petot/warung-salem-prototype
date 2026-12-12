@@ -39,6 +39,18 @@
   }
   var qp = new URLSearchParams(location.search).get('q');
   if (qp) { var qt = document.querySelector('[data-search="orders"]'); if (qt) { qt.value = qp; qt.dispatchEvent(new Event('input', {bubbles:true})); } }
+  // petunjuk geser tabel di layar sempit
+  function tableHints(){
+    document.querySelectorAll('.tw').forEach(function(w){
+      var card = w.closest('.card') || w.parentNode;
+      var old = card.querySelector('.table-hint');
+      if (w.scrollWidth > w.clientWidth + 2) {
+        if (!old) { var p = document.createElement('p'); p.className = 'table-hint'; p.textContent = 'Geser tabel ke samping →'; w.parentNode.insertBefore(p, w.nextSibling); }
+      } else if (old) { old.remove(); }
+    });
+  }
+  tableHints();
+  window.addEventListener('resize', tableHints);
   // select all
   document.querySelectorAll('[data-all]').forEach(function(a){a.addEventListener('change',function(){a.closest('table').querySelectorAll('tbody input[type=checkbox]').forEach(function(c){c.checked=a.checked})});});
   // tabs
