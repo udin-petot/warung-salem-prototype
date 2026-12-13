@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/app.css?v=20261213s">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}
+// kalau browser masih menyimpan halaman versi lama, ambil yang terbaru
+fetch("versi.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(v&&v!=="20261213t"&&sessionStorage.ws_versi!==v+location.pathname){sessionStorage.ws_versi=v+location.pathname;fetch(location.href,{cache:"reload"}).then(function(){location.reload()})}}).catch(function(){})</script>
+<link rel="stylesheet" href="assets/css/app.css?v=20261213t">
 </head>
 <body>
 <div class="shell">
@@ -95,10 +97,10 @@
 </main>
 </div>
 </div>
-<script src="assets/js/ikon.js?v=20261213s"></script>
-<script src="assets/js/warung-data.js?v=20261213s"></script>
-<script src="assets/js/charts.js?v=20261213s"></script>
-<script src="assets/js/app.js?v=20261213s"></script>
+<script src="assets/js/ikon.js?v=20261213t"></script>
+<script src="assets/js/warung-data.js?v=20261213t"></script>
+<script src="assets/js/charts.js?v=20261213t"></script>
+<script src="assets/js/app.js?v=20261213t"></script>
 <script>
 (function () {
   var W = window.WARUNG, APP = window.APP, esc = W.esc, $ = function (id) { return document.getElementById(id); };

@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/app.css?v=20261213s">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}
+// kalau browser masih menyimpan halaman versi lama, ambil yang terbaru
+fetch("versi.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=v.trim();if(v&&v!=="20261213t"&&sessionStorage.ws_versi!==v+location.pathname){sessionStorage.ws_versi=v+location.pathname;fetch(location.href,{cache:"reload"}).then(function(){location.reload()})}}).catch(function(){})</script>
+<link rel="stylesheet" href="assets/css/app.css?v=20261213t">
 </head>
 <body>
 <div class="shell">
@@ -74,10 +76,10 @@
 </main>
 </div>
 </div>
-<script src="assets/js/ikon.js?v=20261213s"></script>
-<script src="assets/js/warung-data.js?v=20261213s"></script>
-<script src="assets/js/pilih-menu.js?v=20261213s"></script>
-<script src="assets/js/app.js?v=20261213s"></script>
+<script src="assets/js/ikon.js?v=20261213t"></script>
+<script src="assets/js/warung-data.js?v=20261213t"></script>
+<script src="assets/js/pilih-menu.js?v=20261213t"></script>
+<script src="assets/js/app.js?v=20261213t"></script>
 <script>
 (function () {
   var W = window.WARUNG, APP = window.APP, esc = W.esc, $ = function (id) { return document.getElementById(id); };
@@ -92,24 +94,53 @@
   }
   function segar() { W.simpan(); tampilMenu(); tampilOpsi(); }
   function pilihan(l, v) { return l.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + x[1] + '</option>'; }).join(''); }
+  // Perkecil foto dari HP atau laptop supaya muat disimpan di browser.
+  function kecilkan(file, sukses, gagal) {
+    if (!/^image\//.test(file.type)) return gagal('File ini bukan gambar. Pakai JPG, PNG, atau WebP.');
+    if (file.size > 15 * 1024 * 1024) return gagal('Foto terlalu besar, maksimal 15 MB.');
+    var g = new Image(), u = URL.createObjectURL(file);
+    g.onload = function () {
+      var s = Math.min(1, 640 / Math.max(g.naturalWidth, g.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(g.naturalWidth * s)); c.height = Math.max(1, Math.round(g.naturalHeight * s));
+      var k = c.getContext('2d'); k.fillStyle = '#fff'; k.fillRect(0, 0, c.width, c.height); k.drawImage(g, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); sukses(c.toDataURL('image/jpeg', .82));
+    };
+    g.onerror = function () { URL.revokeObjectURL(u); gagal('Foto tidak bisa dibaca. Pakai JPG, PNG, atau WebP.'); };
+    g.src = u;
+  }
   function formulir(jenis, x) {
     var menu = jenis === 'menu', baru = !x; x = x || { nama: '', ket: '', harga: '', kategori: 'nasi', kelompok: 'Tambah lauk', berlaku: 'nasi-mie' };
     var judul = (baru ? 'Tambah ' : 'Ubah ') + (menu ? 'menu' : 'opsi');
     dlg.setAttribute('aria-label', judul);
-    dlg.innerHTML = '<form novalidate><div class="kepala"><div class="grow"><h2>' + judul + '</h2></div><button type="button" class="tutup" aria-label="Tutup">' + IKON('tutup') + '</button></div><div class="isi"><div class="field"><label for="mNama">Nama</label><input id="mNama" maxlength="50" value="' + esc(x.nama) + '"></div><div class="field"><label for="mHarga">Harga' + (menu ? '' : ' tambahan') + '</label><input id="mHarga" type="number" min="0" step="500" inputmode="numeric" value="' + x.harga + '"></div>' +
+    dlg.innerHTML = '<form novalidate><div class="kepala"><div class="grow"><h2>' + judul + '</h2></div><button type="button" class="tutup" aria-label="Tutup">' + IKON('tutup') + '</button></div><div class="isi">' + (menu ? '<div class="pilih-foto"><div class="piring" id="mLihat"></div><div class="field"><b>Foto menu</b><div class="toolbar"><label class="btn kecil"><input type="file" id="mFoto" class="sr" accept="image/*"><span></span></label><button type="button" class="btn kecil bahaya" id="mBuang">Hapus foto</button></div><small>JPG, PNG, atau WebP. Ukurannya dikecilkan otomatis.</small><p class="galat" id="gFoto" role="alert" hidden></p></div></div>' : '') + '<div class="field"><label for="mNama">Nama</label><input id="mNama" maxlength="50" value="' + esc(x.nama) + '"></div><div class="field"><label for="mHarga">Harga' + (menu ? '' : ' tambahan') + '</label><input id="mHarga" type="number" min="0" step="500" inputmode="numeric" value="' + x.harga + '"></div>' +
       (menu ? '<div class="field"><label for="mKat">Kategori</label><select id="mKat">' + pilihan(W.KATEGORI.map(function (k) { return [k.id, k.nama]; }), x.kategori) + '</select></div><div class="field"><label for="mKet">Keterangan singkat</label><input id="mKet" maxlength="80" value="' + esc(x.ket) + '"></div><label class="pasti"><input type="checkbox" id="mPutih"' + (x.nasiPutih ? ' checked' : '') + '><span>Memakai nasi putih, jadi bisa ganti nasi</span></label>' :
         '<div class="field"><label for="mKel">Kelompok</label><select id="mKel">' + pilihan(W.KELOMPOK.map(function (k) { return [k, k]; }), x.kelompok) + '</select></div><div class="field"><label for="mUntuk">Berlaku untuk</label><select id="mUntuk">' + pilihan(Object.keys(W.BERLAKU).map(function (k) { return [k, W.BERLAKU[k]]; }), x.berlaku) + '</select></div>') +
       '<p class="galat" role="alert" hidden></p></div><div class="kaki"><button class="btn pri" type="submit">Simpan</button></div></form>';
     dlg.querySelector('.tutup').onclick = function () { dlg.close(); };
+    var foto = x.foto || '', kirim = dlg.querySelector('[type=submit]');
+    function lihat() { $('mLihat').innerHTML = W.gambar(foto); $('mBuang').hidden = !foto; dlg.querySelector('.pilih-foto label span').textContent = foto ? 'Ganti foto' : 'Pilih foto'; }
+    if (menu) {
+      lihat();
+      $('mBuang').onclick = function () { foto = ''; $('gFoto').hidden = true; lihat(); $('mFoto').focus(); };
+      $('mFoto').onchange = function () {
+        var file = this.files[0], isian = this, g = $('gFoto'); this.value = ''; if (!file) return;
+        g.hidden = true; kirim.disabled = true;
+        kecilkan(file, function (d) { if (!isian.isConnected) return; foto = d; kirim.disabled = false; lihat(); }, function (t) { if (!isian.isConnected) return; kirim.disabled = false; g.textContent = t; g.hidden = false; });
+      };
+    }
     dlg.querySelector('form').onsubmit = function (e) {
       e.preventDefault();
-      var l = W.db[jenis], nama = $('mNama').value.trim(), h = $('mHarga').value, harga = Number(h), g = dlg.querySelector('.galat'), kel = menu ? '' : $('mKel').value;
+      var l = W.db[jenis], nama = $('mNama').value.trim(), h = $('mHarga').value, harga = Number(h), g = dlg.querySelector('.isi > .galat'), kel = menu ? '' : $('mKel').value;
       var kembar = l.some(function (y) { return y !== x && y.nama.toLowerCase() === nama.toLowerCase() && (menu || y.kelompok === kel); });
       var salah = !nama ? 'Isi nama dulu.' : kembar ? 'Nama ini sudah ada di daftar.' : h === '' || !(harga >= 0) || (menu && harga === 0) || harga % 1 ? 'Isi harga dengan angka yang benar.' : '';
       g.textContent = salah; g.hidden = !salah; if (salah) return;
-      x.nama = nama; x.harga = harga;
+      var lama = JSON.stringify(x); x.nama = nama; x.harga = harga; if (menu) x.foto = foto;
       if (menu) { x.kategori = $('mKat').value; x.ket = $('mKet').value.trim(); x.nasiPutih = $('mPutih').checked; } else { x.kelompok = kel; x.berlaku = $('mUntuk').value; }
-      if (baru) { x.id = jenis + '-' + Date.now(); x.stok = true; if (menu) x.foto = ''; l.push(x); }
+      if (baru) { x.id = jenis + '-' + Date.now(); x.stok = true; l.push(x); }
+      if (!W.simpan()) { // penyimpanan browser penuh: batalkan supaya data tidak setengah tersimpan
+        if (baru) l.pop(); else { Object.keys(x).forEach(function (k) { delete x[k]; }); Object.assign(x, JSON.parse(lama)); }
+        g.textContent = 'Penyimpanan browser penuh. Hapus foto di menu lain, lalu coba lagi.'; g.hidden = false; return;
+      }
       dlg.close(); segar(); APP.toast(x.nama + ' disimpan');
     };
     dlg.showModal(); $('mNama').focus();

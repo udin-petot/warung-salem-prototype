@@ -271,7 +271,9 @@
   }
 
   /* ---------- potongan tampilan bersama ---------- */
-  function foto(id) { var m = menu(id); return m && m.foto ? '<img src="assets/menu/' + esc(m.foto) + '" alt="" loading="lazy">' : IKON('menu'); }
+  // Foto bawaan berupa nama file di assets/menu. Foto yang diunggah pemilik disimpan langsung sebagai data gambar.
+  function gambar(f) { return f ? '<img src="' + (/^data:image\/jpeg;base64,/.test(f) ? '' : 'assets/menu/') + esc(f) + '" alt="" loading="lazy">' : IKON('menu'); }
+  function foto(id) { var m = menu(id); return gambar(m && m.foto); }
   function piring(id) { return '<div class="piring">' + foto(id) + '</div>'; }
   function kanal(p) { return '<span class="kanal">' + IKON(p.kanal) + KANAL[p.kanal] + '</span>'; }
   function cara(p) { return '<span class="kanal">' + IKON(p.cara) + CARA[p.cara] + '</span>'; }
@@ -291,6 +293,6 @@
     get db() { return db; }, muat: muat, simpan: simpan, reset: reset, KATEGORI: KATEGORI, KELOMPOK: KELOMPOK, BERLAKU: BERLAKU, KANAL: KANAL, CARA: CARA, ONGKIR: ONGKIR, METODE: METODE, WA_WARUNG: WA_WARUNG, HARI: HARI,
     rp: rp, esc: esc, jam: jam, tgl: tgl, kunciTgl: kunciTgl, geser: geser, menu: menu, opsi: opsi, opsiUntuk: opsiUntuk, satuan: satuan, subtotal: subtotal, total: total, banyak: banyak, rincian: rincian,
     tambah: tambah, habis: habis, buatPesanan: buatPesanan, pesanan: pesanan, terimaBayar: terimaBayar, urut: urut, pesananTgl: pesananTgl, transaksiTgl: transaksiTgl, jumlahkan: jumlahkan, penjualan: penjualan, perluOngkir: perluOngkir, isiOngkir: isiOngkir, namaOngkir: namaOngkir, teksTotal: teksTotal, cara: cara, nota: nota, menunggu: menunggu, hariAktif: hariAktif,
-    rentang: rentang, perTgl: perTgl, terjual: terjual, pelanggan: pelanggan, rb: rb, piring: piring, kanal: kanal, BLN: BLN, no: no, waBenar: waBenar, tautanWa: tautanWa, teksNota: teksNota, teksKonfirmasi: teksKonfirmasi, foto: foto, pilBayar: pilBayar
+    rentang: rentang, perTgl: perTgl, terjual: terjual, pelanggan: pelanggan, rb: rb, piring: piring, kanal: kanal, BLN: BLN, no: no, waBenar: waBenar, tautanWa: tautanWa, teksNota: teksNota, teksKonfirmasi: teksKonfirmasi, foto: foto, gambar: gambar, pilBayar: pilBayar
   };
 })();

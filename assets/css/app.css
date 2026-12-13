@@ -4,7 +4,7 @@
   --pri:#DC2626; --pri-2:#B91C1C; --on-pri:#fff; --link:#B91C1C; --soft:#FDE8E6;
   --side:#fff; --side-text:#554A4B; --side-on:#FDE8E6; --side-on-ink:#B91C1C;
   --kuning:#FFCC00; --on-kuning:#1F1718; --arang:#3A2E2F;
-  --good:#33455F; --good-bg:#E7ECF3; --warn:#6B4E00; --warn-bg:#FFF2BF; --bad:#8F1D1D; --bad-bg:#FBE3E0; --mute:#62575A; --mute-bg:#F0EBEB;
+  --good:#3A2E2F; --good-bg:#EAE3E2; --warn:#6B4E00; --warn-bg:#FFF2BF; --bad:#8F1D1D; --bad-bg:#FBE3E0; --mute:#62575A; --mute-bg:#F0EBEB;
   --rim:#DC2626; --piring:#fff; --hero:#DC2626; --spanduk:#B91C1C; --spanduk-teks:#FFE4E1;
   --r:16px; --r-s:10px;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -14,7 +14,7 @@ html[data-theme=dark]{
   --pri:#F87171; --pri-2:#FCA5A5; --on-pri:#2A0A0A; --link:#FCA5A5; --soft:#45211F;
   --side:#1B1415; --side-text:#DACECD; --side-on:#45211F; --side-on-ink:#FFE4E1;
   --kuning:#FFD43B; --arang:#CDBFBE;
-  --good:#B9C9E2; --good-bg:#2B3648; --warn:#FFD43B; --warn-bg:#3D3313; --bad:#FFB4A8; --bad-bg:#4F201C; --mute:#C4B7B6; --mute-bg:#332A2B;
+  --good:#E6DBDA; --good-bg:#40363A; --warn:#FFD43B; --warn-bg:#3D3313; --bad:#FFB4A8; --bad-bg:#4F201C; --mute:#C4B7B6; --mute-bg:#332A2B;
   --rim:#F87171; --piring:#F8F1F0; --hero:#A81E1E; --spanduk:#8F1D1D;
 }
 *{box-sizing:border-box}
@@ -302,6 +302,12 @@ a.t:hover{text-decoration:underline}
 .hitung button:hover{background:var(--soft)}
 .hitung .ik{width:14px;height:14px}
 .hitung output{min-width:28px;text-align:center;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.pilih-foto{display:grid;grid-template-columns:108px minmax(0,1fr);gap:18px;align-items:center}
+.pilih-foto .field b{font-size:13px;font-weight:600;color:var(--ink)}
+.pilih-foto .toolbar{gap:8px}
+.pilih-foto label{position:relative;font-size:13px;cursor:pointer}
+.pilih-foto label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 
 /* ---------- pilih menu dan baris pesanan ---------- */
 .pilih-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-top:16px}

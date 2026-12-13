@@ -43,6 +43,7 @@ Buka `http://localhost:8765/pelanggan.html` untuk pelanggan, atau `http://localh
 - Pesanan contoh dibuat otomatis untuk 60 hari terakhir. Nama dan alamat pelanggan fiktif. Sebelum jam 13.00, hari terakhir yang berisi pesanan contoh adalah kemarin.
 - Opsi bertanda "Contoh" di halaman menu, termasuk harganya, belum dikonfirmasi ke pemilik. Status habis pada dua menu juga contoh.
 - Kode QRIS dan nomor rekening sengaja dikosongkan.
+- Foto menu yang diunggah lewat halaman menu dikecilkan ke 640 px dan ikut disimpan di `localStorage`, jadi hanya terlihat di browser itu. Foto bawaan ada di `assets/menu/`.
 - Tombol "Reset data contoh" di sidebar mengembalikan data contoh.
 
 ## Struktur
@@ -54,7 +55,8 @@ assets/js/warung-data.js  menu, opsi, pesanan, pembayaran, transaksi
 assets/js/pilih-menu.js   dialog opsi, daftar baris pesanan, animasi keranjang
 assets/js/charts.js       grafik SVG
 assets/js/app.js          tema, sidebar HP, pencarian, lencana, toast, angka naik
-assets/menu/              foto menu
+assets/menu/              foto menu bawaan
+versi.txt                 versi terbaru, dipakai halaman untuk menyegarkan simpanan browser
 ```
 
 ## Build
