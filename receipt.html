@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nota | Warung Salem</title>
 <meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
-<meta name="theme-color" content="#183C7C">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23183C7C'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23F2B61C'/></svg>">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23DC2626'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23FFCC00'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/app.css?v=20261213j">
+<link rel="stylesheet" href="assets/css/app.css?v=20261213s">
 <style>@page{size:80mm 297mm;margin:4mm}</style>
 </head>
 <body>
@@ -52,25 +52,15 @@
 <main class="content">
 <div class="page-head">
     <div><a class="kembali-ke" id="rBack" href="orders.html"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg>Detail pesanan</a><h1>Nota</h1><p>Kirim ke pelanggan lewat WhatsApp atau cetak.</p></div>
-    <div class="row"><button class="btn" type="button" id="rCetak"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,96v80H192V152H64v24H24V96c0-8.84,7.76-16,17.33-16H214.67C224.24,80,232,87.16,232,96Z" opacity=".25"/><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/></svg>Cetak</button><a class="btn pri" id="rKirim" target="_blank" rel="noopener"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,32A96,96,0,0,0,44.89,176.07L32.42,213.46a8,8,0,0,0,10.12,10.12l37.39-12.47A96,96,0,1,0,128,32Zm24,152a80,80,0,0,1-80-80,32,32,0,0,1,32-32l16,32-12.32,18.47a48.19,48.19,0,0,0,25.85,25.85L152,136l32,16A32,32,0,0,1,152,184Z" opacity=".25"/><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.62-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>Kirim ke WhatsApp</a></div>
+    <div class="row"><a class="btn" id="rKirim" target="_blank" rel="noopener"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,32A96,96,0,0,0,44.89,176.07L32.42,213.46a8,8,0,0,0,10.12,10.12l37.39-12.47A96,96,0,1,0,128,32Zm24,152a80,80,0,0,1-80-80,32,32,0,0,1,32-32l16,32-12.32,18.47a48.19,48.19,0,0,0,25.85,25.85L152,136l32,16A32,32,0,0,1,152,184Z" opacity=".25"/><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.62-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>Kirim ke WhatsApp</a><button class="btn pri" type="button" id="rCetak"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,96v80H192V152H64v24H24V96c0-8.84,7.76-16,17.33-16H214.67C224.24,80,232,87.16,232,96Z" opacity=".25"/><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/></svg>Cetak nota</button></div>
   </div>
-  <article class="card receipt" id="nota">
-    <div class="rhead">
-      <div class="rname">WARUNG SALEM</div>
-      <div class="ringan">Jl. Tegal Mulya, belakang gerbang UMP</div>
-      <div class="ringan">Ledug, Kembaran, Banyumas</div>
-    </div>
-    <div class="rmeta" id="rMeta"></div>
-    <table style="width:100%"><tbody id="rIsi"></tbody></table>
-    <div class="tot" id="rTot"></div>
-    <p class="ringan" style="text-align:center;margin-top:18px">Terima kasih.</p>
-  </article>
+  <article class="card receipt" id="nota"></article>
 </main>
 </div>
 </div>
-<script src="assets/js/ikon.js?v=20261213j"></script>
-<script src="assets/js/warung-data.js?v=20261213j"></script>
-<script src="assets/js/app.js?v=20261213j"></script>
+<script src="assets/js/ikon.js?v=20261213s"></script>
+<script src="assets/js/warung-data.js?v=20261213s"></script>
+<script src="assets/js/app.js?v=20261213s"></script>
 <script>
 (function () {
   var W = window.WARUNG, APP = window.APP, esc = W.esc, $ = function (id) { return document.getElementById(id); };
@@ -81,13 +71,10 @@
       : '<article class="card kosong">' + IKON('kosong') + '<b>Pesanan tidak ditemukan</b>Pilih pesanan dari daftar untuk melihat notanya.<br><a class="btn pri" href="orders.html">Buka daftar pesanan</a></article>';
     return;
   }
-  function garis(l) { return l.map(function (x) { return '<div class="rline"><span>' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>'; }).join(''); }
-  var b = p.bayar, t = p.transaksi;
+  $('nota').innerHTML = W.nota(p);
   $('rBack').href = 'orders-detail.html?id=' + p.id; $('rKirim').href = W.tautanWa(p.wa, W.teksNota(p));
   $('rCetak').addEventListener('click', function () { window.print(); });
-  $('rMeta').innerHTML = garis([['No. nota', t.nota], ['Tanggal', W.tgl(t.waktu) + ', ' + W.jam(t.waktu)], ['Pemesan', p.nama], ['Kanal', W.KANAL[p.kanal]]]);
-  $('rIsi').innerHTML = p.baris.map(function (x) { return '<tr><td><b>' + esc(x.nama) + '</b><br>' + x.jumlah + ' x ' + W.rp(x.satuan) + (x.rincian ? '<br><span class="ringan">' + esc(x.rincian) + '</span>' : '') + '</td><td class="num" style="vertical-align:top;white-space:nowrap">' + W.rp(x.subtotal) + '</td></tr>'; }).join('');
-  $('rTot').innerHTML = '<div class="rline"><b>Total</b><b class="big">' + W.rp(p.total) + '</b></div>' + garis([['Metode', W.METODE[b.metode]]].concat(b.metode === 'tunai' ? [['Uang diterima', W.rp(b.uang)], ['Kembalian', W.rp(b.kembalian)]] : []));
+  if (new URLSearchParams(location.search).get('cetak')) window.addEventListener('load', function () { history.replaceState(null, '', 'receipt.html?id=' + p.id); setTimeout(function () { window.print(); }, 300); });
 })();
 </script>
 </body>

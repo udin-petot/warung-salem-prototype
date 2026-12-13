@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Input pesanan | Warung Salem</title>
 <meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
-<meta name="theme-color" content="#183C7C">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23183C7C'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23F2B61C'/></svg>">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23DC2626'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23FFCC00'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/app.css?v=20261213j">
+<link rel="stylesheet" href="assets/css/app.css?v=20261213s">
 </head>
 <body>
 <div class="shell">
@@ -60,8 +60,15 @@
             <label class="cek"><input type="radio" name="kanal" value="whatsapp" checked><span><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,32A96,96,0,0,0,44.89,176.07L32.42,213.46a8,8,0,0,0,10.12,10.12l37.39-12.47A96,96,0,1,0,128,32Zm24,152a80,80,0,0,1-80-80,32,32,0,0,1,32-32l16,32-12.32,18.47a48.19,48.19,0,0,0,25.85,25.85L152,136l32,16A32,32,0,0,1,152,184Z" opacity=".25"/><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.62-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>WhatsApp</span></label>
             <label class="cek"><input type="radio" name="kanal" value="di_tempat"><span><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,96v16a32,32,0,0,1-64,0V96H96v16a32,32,0,0,1-64,0V96L46.34,45.8A8,8,0,0,1,54,40H202a8,8,0,0,1,7.69,5.8Z" opacity=".25"/><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM54,48H202l11.42,40H42.61Zm98,56v8a24,24,0,0,1-48,0v-8ZM51.06,132.2A24,24,0,0,1,40,112v-8H88v8a24,24,0,0,1-35.12,21.26A7.88,7.88,0,0,0,51.06,132.2ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm16-96a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/></svg>Di tempat</span></label>
           </div></fieldset>
+          <fieldset class="opsi-grup field full"><legend>Cara layanan</legend><div>
+            <label class="cek"><input type="radio" name="cara" value="antar" checked><span><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M131,168H8a48,48,0,0,1,32-45.27V96h64Z" opacity=".25"/><path d="M216,128a39.3,39.3,0,0,0-6.27.5L175.49,37.19A8,8,0,0,0,168,32H136a8,8,0,0,0,0,16h26.46l32.3,86.13a40.13,40.13,0,0,0-18,25.87H136.54l-25-66.81A8,8,0,0,0,104,88H24a8,8,0,0,0,0,16h8v13.39A56.12,56.12,0,0,0,0,168a8,8,0,0,0,8,8h8.8a40,40,0,0,0,78.4,0h81.6A40,40,0,1,0,216,128ZM56,192a24,24,0,0,1-22.62-16H78.62A24,24,0,0,1,56,192ZM16.81,160a40.07,40.07,0,0,1,25.86-29.73A8,8,0,0,0,48,122.73V104H98.46l21,56ZM216,192a24,24,0,0,1-15.43-42.36l7.94,21.17a8,8,0,0,0,15-5.62L215.55,144H216a24,24,0,0,1,0,48Z"/></svg>Diantar</span></label>
+            <label class="cek"><input type="radio" name="cara" value="bawa_pulang"><span><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,80V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H216A8,8,0,0,1,224,80Z" opacity=".25"/><path d="M216,64H176a48,48,0,0,0-96,0H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm88,168H40V80H80V96a8,8,0,0,0,16,0V80h64V96a8,8,0,0,0,16,0V80h40Z"/></svg>Bawa pulang</span></label>
+            <label class="cek"><input type="radio" name="cara" value="makan_di_tempat"><span><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,40V168H152S152,64,208,40Z" opacity=".25"/><path d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></svg>Makan di tempat</span></label>
+          </div></fieldset>
           <div class="field"><label for="nama">Nama pemesan</label><input id="nama" maxlength="40" autocomplete="off" aria-describedby="gNama"><p class="galat" id="gNama" hidden></p></div>
           <div class="field"><label for="wa">Nomor WhatsApp, boleh kosong</label><input id="wa" inputmode="tel" maxlength="18" autocomplete="off" placeholder="Untuk mengirim nota" aria-describedby="gWa"><p class="galat" id="gWa" hidden></p></div>
+          <div class="field full" data-antar><label for="alamat">Alamat atau nama kos</label><textarea id="alamat" maxlength="160" autocomplete="off" placeholder="Nama kos, nomor kamar, dan patokan" aria-describedby="gAlamat"></textarea><p class="galat" id="gAlamat" hidden></p></div>
+          <fieldset class="opsi-grup field full" data-antar><legend>Ongkir</legend><div id="ongkir"></div></fieldset>
         </div>
       </article>
       <article class="card">
@@ -74,6 +81,7 @@
     <aside class="card summary">
       <div class="card-head"><div><h2>Ringkasan pesanan</h2><p id="sJumlah"></p></div></div>
       <div id="baris"></div>
+      <div class="line" data-antar><span>Ongkir</span><b id="tOngkir"></b></div>
       <div class="line total"><span>Total</span><b id="total"></b></div>
       <p class="galat" id="gPesanan" role="alert" hidden></p>
       <button class="btn pri wide" type="button" id="simpan" style="margin-top:12px">Simpan pesanan</button>
@@ -83,14 +91,17 @@
 </main>
 </div>
 </div>
-<script src="assets/js/ikon.js?v=20261213j"></script>
-<script src="assets/js/warung-data.js?v=20261213j"></script>
-<script src="assets/js/pilih-menu.js?v=20261213j"></script>
-<script src="assets/js/app.js?v=20261213j"></script>
+<script src="assets/js/ikon.js?v=20261213s"></script>
+<script src="assets/js/warung-data.js?v=20261213s"></script>
+<script src="assets/js/pilih-menu.js?v=20261213s"></script>
+<script src="assets/js/app.js?v=20261213s"></script>
 <script>
 (function () {
   var W = window.WARUNG, APP = window.APP, esc = W.esc, $ = function (id) { return document.getElementById(id); };
   var l = [];
+  $('ongkir').innerHTML = [0].concat(W.ONGKIR).map(function (n) { return '<label class="cek"><input type="radio" name="ongkir" value="' + n + '"' + (n ? '' : ' checked') + '><span>' + (n ? W.rp(n) : 'Gratis <small>di bawah 1 km</small>') + '</span></label>'; }).join('');
+  function nilai(n) { return document.querySelector('[name=' + n + ']:checked').value; }
+  function ongkir() { return nilai('cara') === 'antar' ? Number(nilai('ongkir')) : 0; }
   PILIH.katalog({ host: $('pilih'), chips: $('chips'), cari: $('cariMenu'), kartu: function (m) {
     return '<button type="button" class="pilih" data-id="' + esc(m.id) + '"' + (m.stok ? '' : ' disabled') + '>' + W.piring(m.id) + '<b>' + esc(m.nama) + '</b><span class="harga">' + (m.stok ? W.rp(m.harga) : 'Stok habis') + '</span></button>';
   } });
@@ -101,19 +112,26 @@
   function galat(id, teks, input) { $(id).textContent = teks; $(id).hidden = !teks; if (input) input.setAttribute('aria-invalid', !!teks); return !teks; }
   function tampil() {
     $('sJumlah').textContent = l.length ? W.banyak(l) + ' porsi' : 'Belum ada menu yang dipilih';
-    PILIH.daftar($('baris'), l, true, tampil); $('total').textContent = W.rp(W.total(l)); galat('gPesanan', '');
+    PILIH.daftar($('baris'), l, true, tampil); $('tOngkir').textContent = ongkir() ? W.rp(ongkir()) : 'Gratis'; $('total').textContent = W.rp(W.total(l) + (l.length ? ongkir() : 0)); galat('gPesanan', '');
+    var antar = nilai('cara') === 'antar'; document.querySelectorAll('[data-antar]').forEach(function (e) { e.hidden = !antar; });
   }
+  document.querySelector('.form').addEventListener('change', function (e) {
+    if (e.target.name === 'kanal') document.querySelector('[name=cara][value=' + (e.target.value === 'di_tempat' ? 'makan_di_tempat' : 'antar') + ']').checked = true;
+    if (e.target.type === 'radio') tampil();
+  });
   $('nama').addEventListener('input', function () { galat('gNama', '', this); });
   $('wa').addEventListener('input', function () { galat('gWa', '', this); });
+  $('alamat').addEventListener('input', function () { galat('gAlamat', '', this); });
   $('simpan').addEventListener('click', function () {
     W.muat(); // ambil stok terbaru sebelum disimpan
-    var nama = $('nama').value.trim(), wa = $('wa').value.trim(), habis = W.habis(l);
+    var nama = $('nama').value.trim(), wa = $('wa').value.trim(), cara = nilai('cara'), alamat = $('alamat').value.trim().replace(/\s+/g, ' '), habis = W.habis(l);
     var a = galat('gNama', nama ? '' : 'Isi nama pemesan.', $('nama'));
     var b = galat('gWa', !wa || W.waBenar(wa) ? '' : 'Nomor belum benar. Contoh: 0812 3456 7890.', $('wa'));
+    var d = galat('gAlamat', cara !== 'antar' || alamat.length >= 5 ? '' : 'Isi alamat untuk pesanan yang diantar.', $('alamat'));
     var c = galat('gPesanan', !l.length ? 'Pilih minimal satu menu.' : habis.length ? 'Stok habis: ' + habis.join(', ') + '. Hapus dulu dari pesanan.' : '');
-    if (!a) return $('nama').focus(); if (!b) return $('wa').focus(); if (!c) return;
+    if (!a) return $('nama').focus(); if (!b) return $('wa').focus(); if (!d) return $('alamat').focus(); if (!c) return;
     this.disabled = true;
-    var id = W.buatPesanan({ kanal: document.querySelector('[name=kanal]:checked').value, nama: nama, wa: wa, baris: l });
+    var id = W.buatPesanan({ kanal: nilai('kanal'), nama: nama, wa: wa, cara: cara, alamat: alamat, ongkir: ongkir(), baris: l });
     if (id) location.href = 'orders-detail.html?id=' + id; else { this.disabled = false; galat('gPesanan', 'Pesanan gagal disimpan. Penyimpanan browser penuh atau diblokir.'); }
   });
   tampil();

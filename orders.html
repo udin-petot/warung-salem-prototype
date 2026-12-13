@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pesanan | Warung Salem</title>
 <meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
-<meta name="theme-color" content="#183C7C">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23183C7C'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23F2B61C'/></svg>">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23DC2626'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23FFCC00'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/app.css?v=20261213j">
+<link rel="stylesheet" href="assets/css/app.css?v=20261213s">
 </head>
 <body>
 <div class="shell">
@@ -59,8 +59,8 @@
   </div>
   <article class="card" data-daftar-pesanan>
     <div class="card-head"><div><h2>Daftar pesanan</h2><p id="jumlah"></p></div></div>
-    <div class="tw hp-2 hp-4 hp-5"><table>
-      <thead><tr><th>Pesanan</th><th>Waktu</th><th>Pemesan</th><th>Isi pesanan</th><th>Kanal</th><th class="num">Total</th><th>Pembayaran</th></tr></thead>
+    <div class="tw lebar-4 hp-2 hp-4 hp-5 hp-7"><table>
+      <thead><tr><th>Pesanan</th><th>Waktu</th><th>Pemesan</th><th>Isi pesanan</th><th>Kanal</th><th class="num">Total</th><th>Pembayaran</th><th><span class="sr">Aksi</span></th></tr></thead>
       <tbody id="isi"></tbody>
     </table></div>
     <div class="pager"><span id="hal"></span><span class="pg"><button type="button" class="btn" data-h="-1" aria-label="Halaman sebelumnya"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg></button><button type="button" class="btn" data-h="1" aria-label="Halaman berikutnya"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></button></span></div>
@@ -68,9 +68,9 @@
 </main>
 </div>
 </div>
-<script src="assets/js/ikon.js?v=20261213j"></script>
-<script src="assets/js/warung-data.js?v=20261213j"></script>
-<script src="assets/js/app.js?v=20261213j"></script>
+<script src="assets/js/ikon.js?v=20261213s"></script>
+<script src="assets/js/warung-data.js?v=20261213s"></script>
+<script src="assets/js/app.js?v=20261213s"></script>
 <script>
 (function () {
   var W = window.WARUNG, APP = window.APP, esc = W.esc, $ = function (id) { return document.getElementById(id); };
@@ -84,10 +84,14 @@
     $('jumlah').textContent = l.length + ' pesanan, ' + W.rp(W.jumlahkan(l));
     $('isi').innerHTML = l.slice((hal - 1) * PER, hal * PER).map(function (p) {
       var sisa = p.baris.length - 1, w = W.tgl(p.waktu) + ', ' + W.jam(p.waktu);
-      return '<tr><td><a class="t" href="orders-detail.html?id=' + p.id + '">' + W.no(p) + '</a><small class="hp-info">' + w + '</small></td><td class="mono">' + w + '</td><td>' + esc(p.nama) + '<small class="hp-info">' + W.KANAL[p.kanal] + '</small></td><td>' + esc(p.baris[0].jumlah + ' ' + p.baris[0].nama) + (sisa ? ' dan ' + sisa + ' menu lain' : '') + '</td><td>' + W.kanal(p) + '</td><td class="num">' + W.rp(p.total) + '</td><td>' + W.pilBayar(p) + '</td></tr>';
-    }).join('') || '<tr><td colspan="7"><div class="kosong">' + IKON('cari') + '<b>Tidak ada pesanan yang cocok</b>Ubah kata pencarian atau saringannya.</div></td></tr>';
+      return '<tr><td><a class="t" href="orders-detail.html?id=' + p.id + '">' + W.no(p) + '</a><small class="hp-info">' + w + '</small></td><td class="mono">' + w + '</td><td>' + esc(p.nama) + '<small class="hp-info">' + W.CARA[p.cara] + '</small></td><td>' + esc(p.baris[0].jumlah + ' ' + p.baris[0].nama) + (sisa ? ' dan ' + sisa + ' menu lain' : '') + '</td><td>' + W.kanal(p) + '<small class="ringan" style="display:block;white-space:nowrap">' + W.CARA[p.cara] + '</small></td><td class="num">' + W.rp(p.total) + '</td><td>' + W.pilBayar(p) + '</td><td class="aksi">' + aksi(p) + '</td></tr>';
+    }).join('') || '<tr><td colspan="8"><div class="kosong">' + IKON('cari') + '<b>Tidak ada pesanan yang cocok</b>Ubah kata pencarian atau saringannya.</div></td></tr>';
     $('hal').textContent = 'Halaman ' + hal + ' dari ' + n;
     document.querySelector('[data-h="-1"]').disabled = hal === 1; document.querySelector('[data-h="1"]').disabled = hal === n;
+  }
+  function aksi(p) {
+    if (p.transaksi) return '<a class="btn kecil" href="receipt.html?id=' + p.id + '" aria-label="Nota ' + W.no(p) + '">' + IKON('cetak') + 'Nota</a>';
+    var o = W.perluOngkir(p); return '<a class="btn kecil pri" href="orders-detail.html?id=' + p.id + '" aria-label="' + (o ? 'Isi ongkir ' : 'Bayar ') + W.no(p) + '">' + IKON(o ? 'antar' : 'uang') + (o ? 'Ongkir' : 'Bayar') + '</a>';
   }
   function ulang() { hal = 1; tampil(); }
   cari.addEventListener('input', ulang); kanal.addEventListener('change', ulang);

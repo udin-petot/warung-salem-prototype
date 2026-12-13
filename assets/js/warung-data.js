@@ -3,7 +3,7 @@
 // Pesanan contoh dibuat otomatis untuk 60 hari terakhir. Nama pelanggan fiktif. Tidak ada data asli.
 // Opsi bertanda contoh:true belum dikonfirmasi pemilik.
 (function () {
-  var KUNCI = 'ws_data_4';
+  var KUNCI = 'ws_data_5';
   var WA_WARUNG = '6282325555586';
 
   var MENU_AWAL = [
@@ -56,6 +56,9 @@
   var KELOMPOK = ['Tingkat pedas', 'Ganti nasi', 'Tambah lauk', 'Tambahan'];
   var BERLAKU = { 'nasi-mie': 'Semua nasi dan mie', 'nasi-putih': 'Menu dengan nasi putih', roti: 'Roti bakar', minuman: 'Minuman', semua: 'Semua menu' };
   var KANAL = { website: 'Website', whatsapp: 'WhatsApp', di_tempat: 'Di tempat' };
+  // Cara layanan dan aturan ongkir mengikuti situs: gratis di bawah 1 km, selebihnya Rp 3.000 sampai 5.000.
+  var CARA = { antar: 'Diantar', bawa_pulang: 'Bawa pulang', makan_di_tempat: 'Makan di tempat' };
+  var ONGKIR = [3000, 4000, 5000];
   var METODE = { tunai: 'Tunai', qris: 'QRIS', transfer: 'Transfer' };
 
   /* ---------- format ---------- */
@@ -73,8 +76,9 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  // Sebelum jam 4 pagi, hari terakhir yang punya pesanan contoh adalah kemarin.
-  function hariContoh() { return geser(new Date().getHours() < 4 ? -1 : 0); }
+  // Warung buka jam 10.00. Sebelum jam 13.00, hari terakhir yang punya pesanan contoh adalah kemarin,
+  // supaya tidak ada pesanan contoh sebelum warung buka.
+  function hariContoh() { return geser(new Date().getHours() < 13 ? -1 : 0); }
   function salin(x) { return JSON.parse(JSON.stringify(x)); }
 
   /* ---------- simpan dan baca ---------- */
@@ -140,15 +144,23 @@
   function buatPesanan(p) {
     var id = db.pesanan.reduce(function (a, x) { return Math.max(a, x.id); }, 1000) + 1;
     var baris = p.baris.map(bekukan);
-    db.pesanan.push({ id: id, kanal: p.kanal, nama: p.nama, wa: p.wa || '', waktu: new Date().toISOString(), baris: baris,
-      total: baris.reduce(function (t, b) { return t + b.subtotal; }, 0), bayar: { metode: p.metode || '', status: 'menunggu' } });
+    var x = { id: id, kanal: p.kanal, nama: p.nama, wa: p.wa || '', waktu: new Date().toISOString(), baris: baris,
+      cara: p.cara, alamat: p.cara === 'antar' ? p.alamat : '', ongkir: p.cara === 'antar' ? p.ongkir : 0, bayar: { metode: p.metode || '', status: 'menunggu' } };
+    hitungTotal(x); db.pesanan.push(x);
     return simpan() ? id : 0;
+  }
+  // makanan = jumlah subtotal, total = makanan + ongkir. Ongkir null berarti belum ditentukan pemilik.
+  function hitungTotal(p) { p.makanan = p.baris.reduce(function (t, b) { return t + b.subtotal; }, 0); p.total = p.makanan + (p.ongkir || 0); }
+  function perluOngkir(p) { return p.cara === 'antar' && p.ongkir == null; }
+  function isiOngkir(id, n) {
+    var p = pesanan(id); if (!p || p.transaksi || p.cara !== 'antar' || !(n >= 0)) return false;
+    p.ongkir = n; hitungTotal(p); return simpan();
   }
   function pesanan(id) { return db.pesanan.filter(function (p) { return p.id === Number(id); })[0]; }
   function nomorNota(p, d) { return kunciTgl(d).replace(/-/g, '') + '-' + p.id; } // tanggal bayar + nomor pesanan, jadi selalu unik
   function terimaBayar(id, metode, uang) {
     var p = pesanan(id), w = new Date();
-    if (!p || p.transaksi) return false;
+    if (!p || p.transaksi || perluOngkir(p)) return false;
     if (metode === 'tunai' && !(uang >= p.total)) return false;
     var nota = nomorNota(p, w);
     p.bayar = { metode: metode, status: 'valid', uang: metode === 'tunai' ? uang : null, kembalian: metode === 'tunai' ? uang - p.total : null, waktu: w.toISOString() };
@@ -160,15 +172,16 @@
   function transaksiTgl(k) { return urut().filter(function (p) { return p.transaksi && kunciTgl(p.transaksi.waktu) === k; }); }
   function hariAktif() { var l = db.pesanan.map(function (p) { return kunciTgl(p.waktu); }).sort(); return l[l.length - 1] || kunciTgl(new Date()); }
   function jumlahkan(l) { return l.reduce(function (t, p) { return t + p.total; }, 0); }
+  function penjualan(l) { return l.reduce(function (t, p) { return t + p.makanan; }, 0); } // di luar ongkir
   function menunggu() { return urut().filter(function (p) { return !p.transaksi; }); }
 
   /* ---------- hitungan untuk analitik ---------- */
   function rentang(akhir, n) { // n tanggal berurutan yang berakhir di tanggal akhir
     var l = []; for (var i = n - 1; i >= 0; i--) { var d = new Date(akhir + 'T12:00:00'); d.setDate(d.getDate() - i); l.push(kunciTgl(d)); } return l;
   }
-  function perTgl() { // { tanggal: { pesanan: [], total } }, total hanya dari transaksi valid
+  function perTgl() { // total = penjualan makanan dari transaksi valid, di luar ongkir
     var h = {}; function isi(k) { return h[k] || (h[k] = { pesanan: [], transaksi: [], total: 0 }); }
-    db.pesanan.forEach(function (p) { isi(kunciTgl(p.waktu)).pesanan.push(p); if (p.transaksi) { var x = isi(kunciTgl(p.transaksi.waktu)); x.transaksi.push(p); x.total += p.total; } });
+    db.pesanan.forEach(function (p) { isi(kunciTgl(p.waktu)).pesanan.push(p); if (p.transaksi) { var x = isi(kunciTgl(p.transaksi.waktu)); x.transaksi.push(p); x.total += p.makanan; } });
     return h;
   }
   function terjual(l) { // porsi dan nilai per menu dari daftar transaksi
@@ -179,7 +192,7 @@
     var h = {}; urut().forEach(function (p) {
       var k = p.wa ? 'wa' + waNomor(p.wa) : 'nama' + p.nama.trim().toLowerCase();
       var x = h[k] || (h[k] = { nama: p.nama, wa: p.wa, pesanan: 0, belanja: 0, terakhir: p.waktu, daftar: [] });
-      x.pesanan++; if (p.transaksi) x.belanja += p.total; x.daftar.push(p);
+      x.pesanan++; if (p.transaksi) x.belanja += p.makanan; x.daftar.push(p);
     });
     return Object.keys(h).map(function (k) { var x = h[k], m = terjual(x.daftar)[0]; x.favorit = m ? m.nama : ''; return x; });
   }
@@ -203,9 +216,8 @@
       for (var i = 0; i < n; i++) waktu.push(600 + Math.floor(acak() * 600)); // 10.00 sampai 20.00
       waktu.sort(function (a, b) { return a - b; });
       var menitKini = kini.getHours() * 60 + kini.getMinutes();
-      if (hariIni && menitKini < 1205 && menitKini >= 240) { // belum malam: rapatkan ke jam sekarang supaya tidak ada pesanan dari masa depan
-        var mulai = Math.min(600, menitKini - 180), rentang = menitKini - 4 - mulai;
-        waktu = waktu.map(function (m) { return mulai + Math.round((m - 600) / 600 * rentang); });
+      if (hariIni && menitKini >= 780 && menitKini < 1205) { // belum malam: rapatkan ke jam sekarang supaya tidak ada pesanan dari masa depan
+        waktu = waktu.map(function (m) { return 600 + Math.round((m - 600) / 600 * (menitKini - 604)); });
       }
       waktu.forEach(function (m, i) {
         var d = hariContoh(); d.setDate(d.getDate() + h - PER_HARI.length + 1); d.setHours(Math.floor(m / 60), m % 60, 0, 0);
@@ -214,10 +226,17 @@
         if (acak() < .6) b.push({ menu: ambil(MINUM), jumlah: b[0].jumlah, opsi: [], catatan: '', penyesuaian: 0 });
         var cocok = opsiUntuk(menu(b[0].menu)); if (cocok.length && acak() < .5) b[0].opsi = [ambil(cocok).id];
         if (acak() < .15 && menu(b[0].menu).kategori !== 'roti') b[0].catatan = ambil(['Tanpa sayur', 'Sambal dipisah', 'Nasi setengah']);
-        var baris = b.map(bekukan), tot = baris.reduce(function (t, x) { return t + x.subtotal; }, 0), r = acak();
+        var baris = b.map(bekukan), r = acak();
         var kanal = r < .38 ? 'website' : r < .74 ? 'whatsapp' : 'di_tempat', r2 = acak(), metode = r2 < .46 ? 'tunai' : r2 < .84 ? 'qris' : 'transfer';
-        var p = { id: ++id, contoh: true, kanal: kanal, nama: nama(), wa: '', waktu: d.toISOString(), baris: baris, total: tot, bayar: { metode: kanal === 'website' ? metode : '', status: 'menunggu' } };
-        if (!(hariIni && i >= n - 3)) {
+        var belum = hariIni && i >= n - 3, r3 = acak(), cara, ongkir = 0, alamat = '';
+        if (hariIni && i === n - 1) { kanal = 'website'; r3 = 0; } // satu contoh pesanan antar yang ongkirnya belum diisi
+        cara = kanal === 'di_tempat' ? (r3 < .75 ? 'makan_di_tempat' : 'bawa_pulang') : r3 < .58 ? 'antar' : r3 < .85 ? 'bawa_pulang' : 'makan_di_tempat';
+        var r4 = acak(), r5 = acak();
+        if (cara === 'antar') { alamat = 'Alamat contoh ' + (1 + Math.floor(r5 * 40)) + ', ' + ['Ledug', 'Teluk', 'Arcawinangun'][Math.floor(r4 * 3)]; ongkir = r4 < .62 ? 0 : ONGKIR[Math.floor(r5 * 3)]; }
+        if (hariIni && i === n - 1) ongkir = null;
+        var p = { id: ++id, contoh: true, kanal: kanal, nama: nama(), wa: '', waktu: d.toISOString(), baris: baris, cara: cara, alamat: alamat, ongkir: ongkir, bayar: { metode: kanal === 'website' ? metode : '', status: 'menunggu' } };
+        hitungTotal(p); var tot = p.total;
+        if (!belum) {
           var w = new Date(d.getTime() + 3 * 60000), uang = Math.ceil(tot / 10000) * 10000;
           p.bayar = { metode: metode, status: 'valid', uang: metode === 'tunai' ? uang : null, kembalian: metode === 'tunai' ? uang - tot : null, waktu: w.toISOString() };
           p.transaksi = { nota: nomorNota(p, w), waktu: w.toISOString() };
@@ -237,25 +256,41 @@
   function teksBaris(p) {
     return p.baris.map(function (b) { return b.jumlah + ' x ' + b.nama + (b.rincian ? ' (' + b.rincian + ')' : '') + ' = ' + rp(b.subtotal); }).join('\n');
   }
+  function teksLayanan(p) { return '\nLayanan: ' + CARA[p.cara] + (p.alamat ? '\nAlamat: ' + p.alamat : ''); }
+  function teksOngkir(p) { return p.cara !== 'antar' ? '' : '\nOngkir: ' + namaOngkir(p); }
+  function namaOngkir(p) { return p.ongkir == null ? 'menunggu dari warung' : p.ongkir ? rp(p.ongkir) : 'gratis'; }
+  function teksTotal(p) { // dikirim pemilik setelah mengisi ongkir
+    return 'Halo ' + p.nama + ', pesanan ' + no(p) + ' di Warung Salem:\n\n' + teksBaris(p) + teksOngkir(p) + '\n\nTotal yang dibayar: ' + rp(p.total) + '\nMetode: ' + (METODE[p.bayar.metode] || 'belum dipilih');
+  }
   function teksNota(p) {
-    return 'Nota Warung Salem\nNo. nota: ' + p.transaksi.nota + '\nTanggal: ' + tgl(p.transaksi.waktu) + ', ' + jam(p.transaksi.waktu) + '\nPemesan: ' + p.nama + '\n\n' + teksBaris(p) +
+    return 'Nota Warung Salem\nNo. nota: ' + p.transaksi.nota + '\nTanggal: ' + tgl(p.transaksi.waktu) + ', ' + jam(p.transaksi.waktu) + '\nPemesan: ' + p.nama + teksLayanan(p) + '\n\n' + teksBaris(p) + teksOngkir(p) +
       '\n\nTotal: ' + rp(p.total) + '\nMetode: ' + METODE[p.bayar.metode] + (p.bayar.metode === 'tunai' ? '\nUang diterima: ' + rp(p.bayar.uang) + '\nKembalian: ' + rp(p.bayar.kembalian) : '') + '\n\nTerima kasih.';
   }
   function teksKonfirmasi(p) {
-    return '[Uji prototype UAS, abaikan]\nHalo Warung Salem, saya ' + p.nama + ' mau konfirmasi pesanan ' + no(p) + '.\n\n' + teksBaris(p) + '\n\nTotal: ' + rp(p.total) + '\nMetode: ' + METODE[p.bayar.metode];
+    return '[Uji prototype UAS, abaikan]\nHalo Warung Salem, saya ' + p.nama + ' mau konfirmasi pesanan ' + no(p) + '.' + teksLayanan(p) + '\n\n' + teksBaris(p) + teksOngkir(p) + '\n\nTotal: ' + rp(p.total) + (perluOngkir(p) ? ' belum termasuk ongkir' : '') + '\nMetode: ' + METODE[p.bayar.metode];
   }
 
   /* ---------- potongan tampilan bersama ---------- */
   function foto(id) { var m = menu(id); return m && m.foto ? '<img src="assets/menu/' + esc(m.foto) + '" alt="" loading="lazy">' : IKON('menu'); }
   function piring(id) { return '<div class="piring">' + foto(id) + '</div>'; }
   function kanal(p) { return '<span class="kanal">' + IKON(p.kanal) + KANAL[p.kanal] + '</span>'; }
+  function cara(p) { return '<span class="kanal">' + IKON(p.cara) + CARA[p.cara] + '</span>'; }
+  function nota(p) { // isi nota, dipakai halaman pemilik dan halaman pelanggan
+    function garis(l) { return l.map(function (x) { return x ? '<div class="rline"><span>' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>' : ''; }).join(''); }
+    var b = p.bayar, t = p.transaksi, antar = p.cara === 'antar';
+    return '<div class="rhead"><div class="rname">WARUNG SALEM</div><div class="ringan">Jl. Tegal Mulya, belakang gerbang UMP</div><div class="ringan">Ledug, Kembaran, Banyumas</div></div><div class="rmeta">' +
+      garis([['No. nota', t.nota], ['Tanggal', tgl(t.waktu) + ', ' + jam(t.waktu)], ['Pemesan', p.nama], ['Kanal', KANAL[p.kanal]], ['Layanan', CARA[p.cara]], antar && ['Alamat', p.alamat]]) + '</div><table><tbody>' +
+      p.baris.map(function (x) { return '<tr><td><b>' + esc(x.nama) + '</b><br>' + x.jumlah + ' x ' + rp(x.satuan) + (x.rincian ? '<br><span class="ringan">' + esc(x.rincian) + '</span>' : '') + '</td><td class="num" style="vertical-align:top">' + rp(x.subtotal) + '</td></tr>'; }).join('') +
+      '</tbody></table><div class="tot">' + (antar ? garis([['Subtotal', rp(p.makanan)], ['Ongkir', p.ongkir ? rp(p.ongkir) : 'Gratis']]) : '') + '<div class="rline"><b>Total</b><b class="big">' + rp(p.total) + '</b></div>' +
+      garis([['Metode', METODE[b.metode]], b.metode === 'tunai' && ['Uang diterima', rp(b.uang)], b.metode === 'tunai' && ['Kembalian', rp(b.kembalian)]]) + '</div><p class="ringan" style="text-align:center;margin-top:18px">Terima kasih.</p>';
+  }
   function pilBayar(p) { return p.transaksi ? '<span class="pill p-good">' + IKON('cek') + 'Lunas</span>' : '<span class="pill p-warn">' + IKON('tunggu') + 'Menunggu</span>'; }
 
   muat();
   window.WARUNG = {
-    get db() { return db; }, muat: muat, simpan: simpan, reset: reset, KATEGORI: KATEGORI, KELOMPOK: KELOMPOK, BERLAKU: BERLAKU, KANAL: KANAL, METODE: METODE, WA_WARUNG: WA_WARUNG, HARI: HARI,
+    get db() { return db; }, muat: muat, simpan: simpan, reset: reset, KATEGORI: KATEGORI, KELOMPOK: KELOMPOK, BERLAKU: BERLAKU, KANAL: KANAL, CARA: CARA, ONGKIR: ONGKIR, METODE: METODE, WA_WARUNG: WA_WARUNG, HARI: HARI,
     rp: rp, esc: esc, jam: jam, tgl: tgl, kunciTgl: kunciTgl, geser: geser, menu: menu, opsi: opsi, opsiUntuk: opsiUntuk, satuan: satuan, subtotal: subtotal, total: total, banyak: banyak, rincian: rincian,
-    tambah: tambah, habis: habis, buatPesanan: buatPesanan, pesanan: pesanan, terimaBayar: terimaBayar, urut: urut, pesananTgl: pesananTgl, transaksiTgl: transaksiTgl, jumlahkan: jumlahkan, menunggu: menunggu, hariAktif: hariAktif,
+    tambah: tambah, habis: habis, buatPesanan: buatPesanan, pesanan: pesanan, terimaBayar: terimaBayar, urut: urut, pesananTgl: pesananTgl, transaksiTgl: transaksiTgl, jumlahkan: jumlahkan, penjualan: penjualan, perluOngkir: perluOngkir, isiOngkir: isiOngkir, namaOngkir: namaOngkir, teksTotal: teksTotal, cara: cara, nota: nota, menunggu: menunggu, hariAktif: hariAktif,
     rentang: rentang, perTgl: perTgl, terjual: terjual, pelanggan: pelanggan, rb: rb, piring: piring, kanal: kanal, BLN: BLN, no: no, waBenar: waBenar, tautanWa: tautanWa, teksNota: teksNota, teksKonfirmasi: teksKonfirmasi, foto: foto, pilBayar: pilBayar
   };
 })();

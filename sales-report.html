@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekap penjualan | Warung Salem</title>
 <meta name="description" content="Prototype sistem pemesanan dan pencatatan transaksi Warung Salem.">
-<meta name="theme-color" content="#183C7C">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23183C7C'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23F2B61C'/></svg>">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23DC2626'/><circle cx='32' cy='32' r='20' fill='white'/><circle cx='32' cy='32' r='13' fill='%23FFCC00'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme-warung-salem")||"light";if(!localStorage.getItem("ws_masuk"))location.replace("login.html?ke="+encodeURIComponent(location.pathname.split("/").pop()+location.search));}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/app.css?v=20261213j">
+<link rel="stylesheet" href="assets/css/app.css?v=20261213s">
 </head>
 <body>
 <div class="shell">
@@ -53,17 +53,17 @@
     <div><h1>Rekap penjualan</h1><p>Dihitung dari transaksi yang pembayarannya sudah valid.</p></div>
     <div class="row"><label class="date-filter"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity=".25"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg><span><small>Tanggal</small><input type="date" id="tgl"></span></label><button class="btn" type="button" id="cetak"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,96v80H192V152H64v24H24V96c0-8.84,7.76-16,17.33-16H214.67C224.24,80,232,87.16,232,96Z" opacity=".25"/><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/></svg>Cetak rekap</button></div>
   </div>
-  <h1 class="cetak">Rekap penjualan Warung Salem</h1>
+  <h1 class="cetak">Rekap penjualan Warung Salem, <span id="cTgl"></span></h1>
   <section class="kpis utama">
-    <article class="card kpi hero"><div class="ico"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,80V192a8,8,0,0,1-8,8H56a16,16,0,0,1-16-16V56A16,16,0,0,0,56,72H216A8,8,0,0,1,224,80Z" opacity=".25"/><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg></div><div><div class="num" id="kTotal"></div><h2>Total penjualan</h2><small id="kTotal2"></small></div><div class="mini-bar" id="mini" aria-hidden="true"></div></article>
+    <article class="card kpi hero"><div class="ico"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,80V192a8,8,0,0,1-8,8H56a16,16,0,0,1-16-16V56A16,16,0,0,0,56,72H216A8,8,0,0,1,224,80Z" opacity=".25"/><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg></div><div><div class="num" id="kTotal"></div><h2>Penjualan makanan</h2><small id="kTotal2"></small></div><div class="mini-bar" id="mini" aria-hidden="true"></div></article>
     <article class="card kpi"><div class="ico"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity=".25"/><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg></div><div><div class="num" id="kTrx"></div><h2>Transaksi</h2><small id="kTrx2"></small></div></article>
-    <article class="card kpi"><div class="ico"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M160,128a32,32,0,1,1-32-32A32,32,0,0,1,160,128Zm40-64a48.85,48.85,0,0,0,40,40V64Zm0,128h40V152A48.85,48.85,0,0,0,200,192ZM16,152v40H56A48.85,48.85,0,0,0,16,152Zm0-48A48.85,48.85,0,0,0,56,64H16Z" opacity=".25"/><path d="M128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM240,56H16a8,8,0,0,0-8,8V192a8,8,0,0,0,8,8H240a8,8,0,0,0,8-8V64A8,8,0,0,0,240,56ZM24,72H45.37A40.81,40.81,0,0,1,24,93.37Zm0,112V162.63A40.81,40.81,0,0,1,45.37,184Zm208,0H210.63A40.81,40.81,0,0,1,232,162.63Zm0-38.35A56.78,56.78,0,0,0,193.65,184H62.35A56.78,56.78,0,0,0,24,145.65v-35.3A56.78,56.78,0,0,0,62.35,72h131.3A56.78,56.78,0,0,0,232,110.35Zm0-52.28A40.81,40.81,0,0,1,210.63,72H232Z"/></svg></div><div><div class="num" id="kTunai"></div><h2>Penjualan tunai</h2><small id="kTunai2"></small></div></article>
+    <article class="card kpi"><div class="ico"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M160,128a32,32,0,1,1-32-32A32,32,0,0,1,160,128Zm40-64a48.85,48.85,0,0,0,40,40V64Zm0,128h40V152A48.85,48.85,0,0,0,200,192ZM16,152v40H56A48.85,48.85,0,0,0,16,152Zm0-48A48.85,48.85,0,0,0,56,64H16Z" opacity=".25"/><path d="M128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM240,56H16a8,8,0,0,0-8,8V192a8,8,0,0,0,8,8H240a8,8,0,0,0,8-8V64A8,8,0,0,0,240,56ZM24,72H45.37A40.81,40.81,0,0,1,24,93.37Zm0,112V162.63A40.81,40.81,0,0,1,45.37,184Zm208,0H210.63A40.81,40.81,0,0,1,232,162.63Zm0-38.35A56.78,56.78,0,0,0,193.65,184H62.35A56.78,56.78,0,0,0,24,145.65v-35.3A56.78,56.78,0,0,0,62.35,72h131.3A56.78,56.78,0,0,0,232,110.35Zm0-52.28A40.81,40.81,0,0,1,210.63,72H232Z"/></svg></div><div><div class="num" id="kTunai"></div><h2>Uang tunai masuk</h2><small id="kTunai2"></small></div></article>
     <article class="card kpi"><div class="ico"><svg class="ik" viewBox="0 0 256 256" aria-hidden="true"><path d="M188.82,82,128,128,67.2,82.4A8,8,0,0,1,64,76V40a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8V75.64A8,8,0,0,1,188.82,82ZM64,180v36a8,8,0,0,0,8,8H184a8,8,0,0,0,8-8V180.36a8,8,0,0,0-3.18-6.38L128,128,67.2,173.6A8,8,0,0,0,64,180Z" opacity=".25"/><path d="M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.59A16.09,16.09,0,0,0,200,75.64ZM184,216H72V180l56-42,56,42.35Zm0-140.36L128,118,72,76V40H184Z"/></svg></div><div><div class="num" id="kTunggu"></div><h2>Belum dibayar</h2><small id="kTunggu2"></small></div></article>
   </section>
   <section class="row2 a">
-    <article class="card"><div class="card-head"><div><h2>Per kanal</h2><p>Website dan input manual digabung</p></div></div>
+    <article class="card"><div class="card-head"><div><h2>Per kanal</h2><p>Penjualan makanan, ongkir dipisah di bawah</p></div></div>
       <div class="tw"><table><thead><tr><th>Kanal</th><th class="num">Transaksi</th><th class="num">Penjualan</th></tr></thead><tbody id="perKanal"></tbody></table></div></article>
-    <article class="card"><div class="card-head"><div><h2>Per metode bayar</h2><p>Untuk mencocokkan kas, QRIS, dan rekening</p></div></div>
+    <article class="card"><div class="card-head"><div><h2>Per metode bayar</h2><p>Uang yang masuk, sudah termasuk ongkir</p></div></div>
       <div class="tw"><table><thead><tr><th>Metode</th><th class="num">Transaksi</th><th class="num">Jumlah</th></tr></thead><tbody id="perMetode"></tbody></table></div></article>
   </section>
   <article class="card">
@@ -73,9 +73,9 @@
 </main>
 </div>
 </div>
-<script src="assets/js/ikon.js?v=20261213j"></script>
-<script src="assets/js/warung-data.js?v=20261213j"></script>
-<script src="assets/js/app.js?v=20261213j"></script>
+<script src="assets/js/ikon.js?v=20261213s"></script>
+<script src="assets/js/warung-data.js?v=20261213s"></script>
+<script src="assets/js/app.js?v=20261213s"></script>
 <script>
 (function () {
   var W = window.WARUNG, APP = window.APP, esc = W.esc, $ = function (id) { return document.getElementById(id); };
@@ -84,21 +84,22 @@
   tgl.addEventListener('change', function () { if (!tgl.value) tgl.value = W.hariAktif(); tampil(); });
   function namaTgl(k) { return W.tgl(k + 'T12:00:00'); }
 
-  function kelompok(l, peta, ambil) {
-    return Object.keys(peta).map(function (k) { var x = l.filter(function (p) { return ambil(p) === k; }); return '<tr><td><span class="kanal">' + IKON(k) + peta[k] + '</span></td><td class="num">' + x.length + '</td><td class="num">' + W.rp(W.jumlahkan(x)) + '</td></tr>'; }).join('') + '<tr class="jumlah"><td>Total</td><td class="num">' + l.length + '</td><td class="num">' + W.rp(W.jumlahkan(l)) + '</td></tr>';
+  function kelompok(l, peta, ambil, jumlah, kaki) {
+    return Object.keys(peta).map(function (k) { var x = l.filter(function (p) { return ambil(p) === k; }); return '<tr><td><span class="kanal">' + IKON(k) + peta[k] + '</span></td><td class="num">' + x.length + '</td><td class="num">' + W.rp(jumlah(x)) + '</td></tr>'; }).join('') + kaki.map(function (b) { return '<tr class="jumlah"><td>' + b[0] + '</td><td class="num">' + b[1] + '</td><td class="num">' + W.rp(b[2]) + '</td></tr>'; }).join('');
   }
   function tampil() {
     var k = tgl.value, t = W.transaksiTgl(k), belum = W.pesananTgl(k).filter(function (p) { return !p.transaksi; }), tunai = t.filter(function (p) { return p.bayar.metode === 'tunai'; });
-    var uang = W.rentang(k, 7).map(function (d) { return W.jumlahkan(W.transaksiTgl(d)); }), puncak = Math.max.apply(null, uang) || 1;
+    var uang = W.rentang(k, 7).map(function (d) { return W.penjualan(W.transaksiTgl(d)); }), puncak = Math.max.apply(null, uang) || 1;
     $('mini').innerHTML = uang.map(function (u, i) { return '<i style="height:' + Math.max(4, u / puncak * 100) + '%;animation-delay:' + i * 40 + 'ms"></i>'; }).join('');
-    $('kTotal').textContent = W.rp(W.jumlahkan(t)); $('kTotal2').textContent = namaTgl(k);
+    var makanan = W.penjualan(t), masuk = W.jumlahkan(t), antar = t.filter(function (p) { return p.ongkir > 0; }).length;
+    $('kTotal').textContent = W.rp(makanan); $('kTotal2').textContent = 'Di luar ongkir ' + W.rp(masuk - makanan);
     $('kTrx').textContent = t.length; $('kTrx2').textContent = t.reduce(function (n, p) { return n + W.banyak(p.baris); }, 0) + ' porsi terjual';
     $('kTunai').textContent = W.rp(W.jumlahkan(tunai)); $('kTunai2').textContent = 'Uang di laci setelah kembalian';
     $('kTunggu').textContent = W.rp(W.jumlahkan(belum)); $('kTunggu2').textContent = belum.length + ' pesanan, di luar total';
-    $('perKanal').innerHTML = kelompok(t, W.KANAL, function (p) { return p.kanal; });
-    $('perMetode').innerHTML = kelompok(t, W.METODE, function (p) { return p.bayar.metode; });
-    $('sub').textContent = namaTgl(k) + ', ' + t.length + ' transaksi';
-    $('trx').innerHTML = t.map(function (p) { return '<tr><td><a class="t" href="receipt.html?id=' + p.id + '">' + p.transaksi.nota + '</a><small class="hp-info">' + W.jam(p.transaksi.waktu) + '</small></td><td class="mono">' + W.jam(p.transaksi.waktu) + '</td><td>' + esc(p.nama) + '<small class="hp-info">' + W.KANAL[p.kanal] + ', ' + W.METODE[p.bayar.metode] + '</small></td><td>' + W.kanal(p) + '</td><td><span class="kanal">' + IKON(p.bayar.metode) + W.METODE[p.bayar.metode] + '</span></td><td class="num">' + W.rp(p.total) + '</td></tr>'; }).join('') || '<tr><td colspan="6"><div class="kosong">' + IKON('kosong') + '<b>Belum ada transaksi</b>Pilih tanggal lain atau catat pembayaran dari daftar pesanan.</div></td></tr>';
+    $('perKanal').innerHTML = kelompok(t, W.KANAL, function (p) { return p.kanal; }, W.penjualan, [['Total penjualan', t.length, makanan], ['Ongkir', antar, masuk - makanan], ['Uang masuk', t.length, masuk]]);
+    $('perMetode').innerHTML = kelompok(t, W.METODE, function (p) { return p.bayar.metode; }, W.jumlahkan, [['Uang masuk', t.length, masuk]]);
+    $('cTgl').textContent = namaTgl(k); $('sub').textContent = namaTgl(k) + ', ' + t.length + ' transaksi';
+    $('trx').innerHTML = t.map(function (p) { return '<tr><td><a class="t" href="receipt.html?id=' + p.id + '">' + p.transaksi.nota + '</a><small class="hp-info">' + W.jam(p.transaksi.waktu) + '</small></td><td class="mono">' + W.jam(p.transaksi.waktu) + '</td><td>' + esc(p.nama) + '<small class="hp-info">' + W.KANAL[p.kanal] + ', ' + W.METODE[p.bayar.metode] + '</small></td><td>' + W.kanal(p) + '</td><td><span class="kanal">' + IKON(p.bayar.metode) + W.METODE[p.bayar.metode] + '</span></td><td class="num">' + W.rp(p.total) + (p.ongkir ? '<small class="ringan" style="display:block;font-weight:400">ongkir ' + W.rp(p.ongkir) + '</small>' : '') + '</td></tr>'; }).join('') || '<tr><td colspan="6"><div class="kosong">' + IKON('kosong') + '<b>Belum ada transaksi</b>Pilih tanggal lain atau catat pembayaran dari daftar pesanan.</div></td></tr>';
   }
   $('cetak').addEventListener('click', function () { window.print(); });
   tampil();
